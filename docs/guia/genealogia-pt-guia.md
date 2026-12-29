@@ -2782,6 +2782,13 @@ Nível de leitura: `imagem` (leu-se a digitalização), `registo` (índice ou tr
 | `casa-comum` | [Casa Comum · Diário de Lisboa](https://casacomum.org/arquivos?set=e_529) | Lisboa | `imagem` | 2026-12-29 |
 | `hemeroteca` | [Hemeroteca Digital de Lisboa](https://hemerotecadigital.cm-lisboa.pt/) | Lisboa | `bloqueado` | 2026-12-29 |
 | `lima` | [Arquivo Municipal de Ponte de Lima · jornais](https://arquivo.cm-pontedelima.pt/publicacoes/jornais-locais) | Viana do Castelo | `catálogo` | 2026-12-29 |
+| `ahdvr` | [Arquivo da Diocese de Vila Real](https://arquivo.diocese-vilareal.pt/r.php?id=233&t=f&r=0) | Vila Real | `catálogo` | 2026-12-29 |
+| `amdl` | [Arquivo e Museu Diocesano de Lamego](https://www.diocese-lamego.pt/images/downloads/arquivo-diocesano/instrumento-de-consulta-2019.pdf) | Lamego | `catálogo` | 2026-12-24 |
+| `aqualibri` | [AquaLibri · Biblioteca Digital do Cávado](https://aqualibri.cimcavado.pt/handle/20.500.12940/19991) | Braga | `imagem` | 2026-12-29 |
+| `genealogia-fb` | [Genealogia FB · índices de Vila Real](https://genealogiafb.blogspot.com/2015/04/indices-de-registos-paroquiais-distrito_12.html) | Vila Real | `registo` | 2026-12-29 |
+| `homem-cavado` | [Heróis do Homem e Cávado · Parada e Barbudo](https://origenshc.blogspot.com/2011/11/vila-verde-parada-e-barbudo-s-salvador_18.html) | Braga | `registo` | 2026-12-29 |
+| `arqgex` | [Arquivo Geral do Exército · ordens de serviço](https://arquivodigital.exercito.pt/descriptions/13275) | Portugal e Angola | `imagem` | 2026-12-27 |
+| `cicv` | [Comité Internacional da Cruz Vermelha · prisioneiros de guerra](https://grandeguerre.icrc.org/en/List/5754759/867/239/) | Europa | `imagem` | 2026-12-27 |
 | `ad-aveiro` | [Arquivo Distrital de Aveiro](https://digitarq.arquivos.pt/documentDetails/5857d857388b40918f525cf19e418b21) | Aveiro | `imagem` | 2026-12-29 |
 | `ad-beja` | [Arquivo Distrital de Beja](https://digitarq.arquivos.pt/documentDetails/df239a7de047410bbba8fee2746969c5) | Beja | `imagem` | 2026-12-29 |
 | `ad-braga` | [Arquivo Distrital de Braga — Universidade do Minho](https://pesquisa.adb.uminho.pt/) | Braga | `imagem` | 2026-12-29 |
@@ -2805,12 +2812,16 @@ Nível de leitura: `imagem` (leu-se a digitalização), `registo` (índice ou tr
 | `crav` | [CRAV · pedidos de reprodução da rede DGLAB](https://crav.arquivos.pt/) | Portugal | `informação` | 2026-12-29 |
 | `museu-imigracao` | [Museu da Imigração do Estado de São Paulo](https://museudaimigracao.org.br/) | Brasil | `informação` | 2026-12-29 |
 | `purl` | [Biblioteca Nacional Digital (bloqueado)](https://purl.pt/) | Portugal | `bloqueado` | 2026-12-29 |
+| `arca-retornos` | [ARCA · Arquivo Digital dos Retornos](https://www.arca-arquivo-digital-retornos-colonias-africanas.com/arquivo-distrital-porto-1976) | Portugal | `catálogo` | 2026-12-29 |
+| `mozdata` | [INE de Moçambique · divisões administrativas dos censos](https://mozdata.ine.gov.mz/index.php/catalog/97/download/782) | Moçambique | `imagem` | 2026-12-29 |
+| `ahm-mz` | [Arquivo Histórico de Moçambique](https://ahm.uem.mz/) | Moçambique | `informação` | 2026-12-29 |
 | `travessa` | [Travessa · pesquisa integrada dos Arquivos e Bibliotecas da Madeira](https://travessa-abm.madeira.gov.pt/) | Madeira | `catálogo` | 2026-12-29 |
 | `drabl` | [DRABL · índices de casamentos da Madeira](https://drabl.madeira.gov.pt/pesquisa/casamento/) | Madeira | `catálogo` | 2026-12-29 |
 | `abm-site` | [Arquivo e Biblioteca da Madeira · sítio institucional (bloqueado)](https://abm.madeira.gov.pt/) | Madeira | `bloqueado` | 2026-12-29 |
 | `repositorio-historico` | [Repositório Histórico · registos paroquiais (bloqueado)](https://www.repositoriohistorico.pt/pesquisar-registos-paroquiais) | Portugal | `bloqueado` | 2026-12-29 |
 | `acores-portal` | [Arquivos dos Açores · portal regional](https://arquivos.azores.gov.pt/) | Açores | `bloqueado` | 2026-12-29 |
 | `bparpd` | [Biblioteca Pública e Arquivo Regional de Ponta Delgada](https://bparpd.azores.gov.pt/) | Açores | `bloqueado` | 2026-12-29 |
+| `joram` | [Jornal Oficial da Região Autónoma da Madeira](https://joram.madeira.gov.pt/joram/1serie/Ano%20de%201990/ISerie-126-1990-07-25.pdf) | Madeira | `imagem` | 2026-12-29 |
 | `torre-tombo` | [Arquivo Nacional da Torre do Tombo](https://antt.dglab.gov.pt/) | Portugal | `informação` | 2026-12-29 |
 | `digitarq` | [Digitarq · rede DGLAB](https://digitarq.arquivos.pt/) | Portugal | `informação` | 2026-12-29 |
 | `memorias-paroquiais` | [Memórias Paroquiais de 1758](https://arquivo.pt/noFrame/replay/20221009054607/https://digitarq.arquivos.pt/details?id=4242402) | Portugal | `registo` | 2026-12-29 |
@@ -2822,6 +2833,9 @@ Nível de leitura: `imagem` (leu-se a digitalização), `registo` (índice ou tr
 | `registo-civil` | [Registo civil · certidões e conservatórias](https://www.gov.pt/servicos/pedir-uma-certidao-de-nascimento) | Portugal | `informação` | 2026-12-29 |
 | `mapa-conservatorias` | [Mapa de freguesias e conservatórias](https://tombo.pt/conteudo/mapa-de-freguesias-conservatorias-do-registo-civil-de-lisboa-porto-e-vila-nova-de-gaia) | Portugal | `informação` | 2026-12-29 |
 | `arquivo-pt` | [Arquivo.pt · páginas preservadas](https://github.com/arquivo/pwa-technologies/wiki/APIs) | Portugal | `registo` | 2026-12-29 |
+| `portal-arquivos` | [Portal Português de Arquivos](https://portal.arquivos.pt/search?q=Barbudo) | Portugal | `catálogo` | 2026-12-29 |
+| `diario-republica` | [Diário da República · II Série](https://files.diariodarepublica.pt/gratuitos/2s/1993/04/2S099A0000S00.pdf) | Portugal | `imagem` | 2026-12-29 |
+| `fpc` | [Arquivo Histórico da Fundação Portuguesa das Comunicações](https://www.fpc.pt/pt/arquivo-biblioteca/arquivo-historico/) | Portugal | `informação` | 2026-12-29 |
 
 
 ---

@@ -32,6 +32,20 @@ cobertura, como pesquisar, o que impede o acesso e a alternativa, está em `font
 | `purl` | Biblioteca Nacional Digital | Portugal | `bloqueado` | Tempo de ligação esgotado. |
 | `repositorio-historico` | Repositório Histórico | Portugal | `bloqueado` | Erro de certificado; não introduzir dados. |
 | `abm-site` | ABM (sítio institucional) | Madeira | `bloqueado` | DNS não resolve. |
+| `ahdvr` | Arquivo da Diocese de Vila Real | Vila Real | `catálogo` | Argeriz, pasta 022, maço 002. |
+| `amdl` | Arquivo e Museu Diocesano de Lamego | Lamego | `catálogo` | Róis de confessados por paróquia. |
+| `aqualibri` | AquaLibri · Biblioteca Digital do Cávado | Braga | `imagem` | Folha de Vila Verde por ano e número. |
+| `genealogia-fb` | Genealogia FB · índices de Vila Real | Vila Real | `registo` | Ver também as notas sobre batismos dispersos. |
+| `homem-cavado` | Heróis do Homem e Cávado · Parada e Barbudo | Braga | `registo` | Verificar onde termina cada transcrição. |
+| `arqgex` | Arquivo Geral do Exército · ordens de serviço | Portugal e Angola | `imagem` | Procurar os anexos pelo comando e pela data. |
+| `cicv` | Comité Internacional da Cruz Vermelha · prisioneiros de guerra | Europa | `imagem` | Seguir a referência da ficha até à lista. |
+| `portal-arquivos` | Portal Português de Arquivos | Portugal | `catálogo` | Filtrar pela entidade que guarda o documento. |
+| `diario-republica` | Diário da República · II Série | Portugal | `imagem` | Usar o sumário quando a pesquisa por nome falhar. |
+| `fpc` | Arquivo Histórico da Fundação Portuguesa das Comunicações | Portugal | `informação` | Começar pela entidade empregadora. |
+| `joram` | Jornal Oficial da Região Autónoma da Madeira | Madeira | `imagem` | Cruzar a data com o número da resolução. |
+| `arca-retornos` | ARCA · Arquivo Digital dos Retornos | Portugal | `catálogo` | Seguir a cota da legenda até ao arquivo. |
+| `mozdata` | INE de Moçambique · divisões administrativas dos censos | Moçambique | `imagem` | Usar a divisão administrativa da época. |
+| `ahm-mz` | Arquivo Histórico de Moçambique | Moçambique | `informação` | Consultar os inventários antes de pedir uma certidão. |
 
 Dezanove arquivos distritais estão em `fontes/distritos.json`, quase todos com nível `imagem` na
 listagem do Tombo.pt.

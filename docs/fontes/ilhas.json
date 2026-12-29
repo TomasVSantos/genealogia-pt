@@ -104,5 +104,20 @@
     "links": [
       "https://bparpd.azores.gov.pt/"
     ]
+  },
+  {
+    "id": "joram",
+    "name": "Jornal Oficial da Região Autónoma da Madeira",
+    "region": "Madeira",
+    "category": "Imprensa",
+    "url": "https://joram.madeira.gov.pt/joram/1serie/Ano%20de%201990/ISerie-126-1990-07-25.pdf",
+    "coverage": "Resoluções e atos do Governo Regional, incluindo provimentos de funcionários e expropriações.",
+    "search": "Escolha a série e a data. No sumário procure o serviço ou o lugar e siga o número da resolução.",
+    "access": "O PDF é público. A pesquisa de texto pode falhar em palavras com cedilhas e acentos.",
+    "api": "Não foi confirmada uma API pública.",
+    "fallback": "Use a data e o número da série para pedir o exemplar ao serviço do Jornal Oficial.",
+    "checked": "2026-12-29",
+    "level": "imagem",
+    "evidence": "Na primeira página da I Série, n.º 126, de 25 de julho de 1990, a Resolução n.º 768/90 adjudica a construção do terminal marítimo do Caniçal. O sumário identifica também os provimentos das resoluções 772/90 e 775/90."
   }
 ]

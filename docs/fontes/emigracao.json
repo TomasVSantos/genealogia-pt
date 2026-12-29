@@ -69,5 +69,50 @@
     "level": "bloqueado",
     "evidence": "ConnectTimeoutError em purl.pt e em bnd.bnportugal.gov.pt.",
     "links": []
+  },
+  {
+    "id": "arca-retornos",
+    "name": "ARCA · Arquivo Digital dos Retornos",
+    "region": "Portugal",
+    "category": "Emigração",
+    "url": "https://www.arca-arquivo-digital-retornos-colonias-africanas.com/arquivo-distrital-porto-1976",
+    "coverage": "Seleção de documentos sobre o retorno das antigas colónias africanas, incluindo o Instituto de Apoio ao Retorno de Nacionais no Porto.",
+    "search": "Escolha o arquivo e o ano. Copie a cota completa da legenda para localizar o processo de origem.",
+    "access": "Legendas públicas. A seleção não constitui um índice nominal de quem regressou.",
+    "api": "Não foi confirmada uma API pública.",
+    "fallback": "Peça a unidade de instalação ao Arquivo Distrital do Porto com a cota indicada.",
+    "checked": "2026-12-29",
+    "level": "catálogo",
+    "evidence": "A seleção de 1976 identifica a ata de 9 de julho da delegação do Porto em PT/ADPRT/AC/IARN-IARNPRT/ALJ/006/0091, cota G/21/2/2-8.5."
+  },
+  {
+    "id": "mozdata",
+    "name": "INE de Moçambique · divisões administrativas dos censos",
+    "region": "Moçambique",
+    "category": "Território",
+    "url": "https://mozdata.ine.gov.mz/index.php/catalog/97/download/782",
+    "coverage": "Divisão político-administrativa nos censos de 1960 a 1997. Ajuda a identificar o concelho ou a circunscrição de uma localidade à data do documento.",
+    "search": "Procure o ano do censo e depois o distrito. Leia a coluna correspondente e as alterações face ao censo anterior.",
+    "access": "O PDF abriu sem conta. Os quadros descrevem territórios, sem listas nominais.",
+    "api": "Não foi confirmada uma API pública.",
+    "fallback": "Peça ao INE o quadro da divisão administrativa para o censo mais próximo da data procurada.",
+    "checked": "2026-12-29",
+    "level": "imagem",
+    "evidence": "Na página 1, o quadro de 1960 coloca o concelho do Baixo Limpopo e a circunscrição do Guijá no distrito de Gaza."
+  },
+  {
+    "id": "ahm-mz",
+    "name": "Arquivo Histórico de Moçambique",
+    "region": "Moçambique",
+    "category": "Arquivos",
+    "url": "https://ahm.uem.mz/",
+    "coverage": "Instrumentos de pesquisa e serviços do arquivo para localizar documentação em Moçambique.",
+    "search": "Em Inventários, distinga Arquivos Permanentes de Iconoteca. Para uma pesquisa no catálogo, siga a ligação para o sistema ICA-AtoM.",
+    "access": "A página institucional abriu. Não confirmei uma ficha individual no catálogo.",
+    "api": "Não foi confirmada uma API pública.",
+    "fallback": "Contacte o serviço de certidões com o local, a data aproximada e o tipo de documento pretendido.",
+    "checked": "2026-12-29",
+    "level": "informação",
+    "evidence": "A página distingue os serviços de certidões e de reprografia e apresenta entradas para o sistema ICA-AtoM, os inventários e a iconoteca."
   }
 ]

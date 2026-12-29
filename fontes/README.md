@@ -1,6 +1,6 @@
 # Fontes
 
-Quarenta e nove entradas verificadas, organizadas por alcance. Não é uma lista de ligações: cada
+Sessenta e três entradas verificadas, organizadas por alcance. Não é uma lista de ligações: cada
 entrada diz **o que cobre**, **como se pesquisa**, **o que impede o acesso**, **o que fazer quando
 falha**, e **o que se conseguiu ler na data da verificação**.
 
@@ -8,11 +8,11 @@ falha**, e **o que se conseguiu ler na data da verificação**.
 
 | Ficheiro | Âmbito | Entradas |
 | --- | --- | --- |
-| [`nacional.json`](nacional.json) | Instituições e plataformas de âmbito nacional | 11 |
+| [`nacional.json`](nacional.json) | Instituições e plataformas de âmbito nacional | 14 |
 | [`distritos.json`](distritos.json) | Arquivos distritais e agregadores | 19 |
-| [`colecoes.json`](colecoes.json) | Fundos e colecções específicas, por tema ou região | 9 |
-| [`ilhas.json`](ilhas.json) | Madeira e Açores | 6 |
-| [`emigracao.json`](emigracao.json) | Passaportes, reprodução, destinos | 4 |
+| [`colecoes.json`](colecoes.json) | Fundos e colecções específicas, por tema ou região | 16 |
+| [`ilhas.json`](ilhas.json) | Madeira e Açores | 7 |
+| [`emigracao.json`](emigracao.json) | Passaportes, reprodução, destinos | 7 |
 
 ## Os campos
 
@@ -60,7 +60,7 @@ Duas consequências deste rigor:
   e Ponta Delgada. São estes que guardam as dispensas de impedimento, que são o melhor documento
   de parentesco que existe em Portugal. Falta verificar cada um.
 - **Fundos notariais** por distrito. Só um exemplo está descrito.
-- **Imprensa local** fora de Lisboa e de Ponte de Lima.
+- **Imprensa local** fora de Lisboa, de Ponte de Lima e de Vila Verde.
 - **Destinos de emigração** além do Brasil: Estados Unidos, Havaí, Venezuela, Guiana, Bermudas,
   Canadá, França, Alemanha.
 - **Arquivos municipais** que não usam Archeevo nem GISA.

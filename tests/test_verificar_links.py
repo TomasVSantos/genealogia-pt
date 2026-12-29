@@ -71,7 +71,7 @@ class Proposta(unittest.TestCase):
 class SemRede(unittest.TestCase):
     def test_o_plano_nao_faz_pedidos_nem_mexe_nos_dados(self):
         antes = [dict(fonte) for fonte in vl.recolher()]
-        self.assertEqual(49, len(antes))
+        self.assertEqual(63, len(antes))
         self.assertTrue(all(fonte['url'].startswith('http') for fonte in antes))
 
         falsa = lambda url: (403, {}, '')  # noqa: E731

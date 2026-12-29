@@ -204,5 +204,50 @@
       "https://arquivo.pt/noFrame/replay/20211022140747/https://ahmgermil-exercito.defesa.gov.pt/details?id=2413",
       "https://arquivo.pt/noFrame/replay/20220729000805/https://digitarq.adavr.arquivos.pt/details?id=1076296"
     ]
+  },
+  {
+    "id": "portal-arquivos",
+    "name": "Portal Português de Arquivos",
+    "region": "Portugal",
+    "category": "Catálogos",
+    "url": "https://portal.arquivos.pt/search?q=Barbudo",
+    "coverage": "Pesquisa conjunta da Rede Portuguesa de Arquivos. Permite distinguir resultados de vários arquivos para o mesmo topónimo.",
+    "search": "Substitua Barbudo pelo topónimo pretendido e filtre por entidade, datas e nível de descrição.",
+    "access": "A lista de resultados é pública. A presença de uma miniatura não garante acesso ao documento completo.",
+    "api": "Não foi confirmada uma API pública.",
+    "fallback": "Repita a pesquisa no catálogo da entidade detentora com o título e a referência encontrados.",
+    "checked": "2026-12-29",
+    "level": "catálogo",
+    "evidence": "A pesquisa por Barbudo devolveu 1783 resultados, incluindo dois fundos e cinco unidades de instalação. O filtro de datas começa em 1586."
+  },
+  {
+    "id": "diario-republica",
+    "name": "Diário da República · II Série",
+    "region": "Portugal",
+    "category": "Imprensa",
+    "url": "https://files.diariodarepublica.pt/gratuitos/2s/1993/04/2S099A0000S00.pdf",
+    "coverage": "Atos da Administração Pública úteis para seguir carreiras, nomeações e aposentações.",
+    "search": "Procure a entidade e o ano. Nos números digitalizados, use o sumário para chegar à página impressa do serviço.",
+    "access": "O PDF abriu sem conta. A extração automática de texto não devolveu conteúdo neste exemplar.",
+    "api": "Não foi confirmada uma API pública.",
+    "fallback": "Procure pela data, série e número no portal do Diário da República e leia a página digitalizada.",
+    "checked": "2026-12-29",
+    "level": "imagem",
+    "evidence": "No sumário do n.º 99, de 28 de abril de 1993, a 5.ª Repartição da Direção do Serviço de Pessoal do Exército remete para a página 4445."
+  },
+  {
+    "id": "fpc",
+    "name": "Arquivo Histórico da Fundação Portuguesa das Comunicações",
+    "region": "Portugal",
+    "category": "Arquivos",
+    "url": "https://www.fpc.pt/pt/arquivo-biblioteca/arquivo-historico/",
+    "coverage": "Documentação administrativa e técnica dos correios e telecomunicações, sobretudo a partir do século XIX.",
+    "search": "Em Arquivo Histórico, consulte Fundos e procure a entidade empregadora da época.",
+    "access": "A descrição institucional é pública. Não confirmei processos individuais de trabalhadores.",
+    "api": "Não foi confirmada uma API pública.",
+    "fallback": "Peça ao centro de documentação o inventário do serviço, indicando local e período de atividade.",
+    "checked": "2026-12-29",
+    "level": "informação",
+    "evidence": "A página indica 729,6 metros lineares e identifica a Administração Geral dos Correios, Telégrafos e Telefones, a Anglo-Portuguese Telephone e a APT/TLP."
   }
 ]
