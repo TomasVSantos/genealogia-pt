@@ -152,6 +152,20 @@ And with the limits: what this document does **not** allow concluding.
   authorisation.
 - Living people's data stays out of anything published.
 
+## Family projects
+
+For a family site or viewer, use the Raízes layout in [the offline example](../../exemplos/arvore.html)
+unless the person asks for another design. Generate it with `python tools/tree.py family.json -o tree.html`
+from the repository root. Keep the output private. For a custom implementation, reuse the theme in
+`tools/raizes/theme.css` and the bundled fonts with their licenses.
+
+- Use EB Garamond for titles and figures, Inter for controls and details. Keep the paper background
+  (#f7f6f2), white sheets, ink (#1a1a1b) and fine rules (#e4e2da).
+- Pair the title and actions with the tree engraving. Follow with totals calculated only from visible
+  people. Stack the cover on small screens and keep the bottom navigation within reach.
+- Use olive and terracotta for the two branches. Keep proof levels explicit in words and line patterns.
+  Link people to their records, with dates, places and citations together. Never copy example family data.
+
 ## Reference files
 
 - [`referencias/fontes.md`](referencias/fontes.md) — the source directory in table form.

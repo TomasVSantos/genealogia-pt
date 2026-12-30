@@ -6,7 +6,7 @@ Usage:
     python tools/tree.py minha-familia.json -o arvore.html --root P-0007
     python tools/tree.py minha-familia.json -o arvore.html --include-living
 
-The file has three views (fan, cards and timeline), with the CSS and
+The file has four views (cover, fan, cards and timeline), with the CSS and
 JavaScript embedded and no external requests. There is no map: the schema does not
 store coordinates and no latitude is invented.
 
@@ -24,6 +24,7 @@ are left out and counted in the footer. `--include-living` shows everything.
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import json
 import math
@@ -257,6 +258,18 @@ def _branch(slot: int, generation: int) -> str:
     return 'branch-0' if (slot - 2 ** generation) * 2 < 2 ** generation else 'branch-1'
 
 
+def fan_label(full_name: str, x: float, y: float, limit: int) -> str:
+    """Keep the full name in the SVG title and fit two lines inside the sector."""
+    words = full_name.split()
+    lines = [words[0], words[-1]] if len(words) > 1 else [full_name]
+    parts = []
+    for index, line in enumerate(lines):
+        label = line if len(line) <= limit else line[:limit - 1] + '…'
+        offset = (index - (len(lines) - 1) / 2) * 13
+        parts.append(f'<text x="{x:.1f}" y="{y + offset:.1f}">{esc(label)}</text>')
+    return ''.join(parts)
+
+
 def fan(family: dict, root: str, show: list[str], width: int = 780) -> str:
     """The fan of ancestors, in SVG generated here: no borrowed chart.
 
@@ -267,8 +280,10 @@ def fan(family: dict, root: str, show: list[str], width: int = 780) -> str:
     slots = ancestors(family, root)
     radius0, step = 54.0, 64.0
     center_x, center_y = width / 2, 356.0
-    pieces = [f'<svg class="fan" viewBox="0 0 {width} 380" role="img" '
-             'aria-label="Leque dos ascendentes">']
+    depth = max(slot.bit_length() - 1 for slot, pid in slots.items() if pid in show)
+    extent = radius0 + step * max(1, depth) + 10
+    pieces = [f'<svg class="fan" viewBox="{center_x - extent} {center_y - extent} '
+              f'{extent * 2} {extent + radius0 + 10}" role="group" aria-label="Leque dos ascendentes">']
     for slot in sorted(slots):
         generation = slot.bit_length() - 1
         if generation == 0:
@@ -283,27 +298,22 @@ def fan(family: dict, root: str, show: list[str], width: int = 780) -> str:
         outer = radius0 + step * generation
         link = status(family['people'][slots[slot // 2]], family['sources'])
         pieces.append(
-            f'<path class="slice {link} {_branch(slot, generation)}" '
+            f'<a href="#{esc(person["id"])}"><path class="slice {link} {_branch(slot, generation)}" '
             f'd="{_slice(inner, outer, a0, a1, center_x, center_y)}">'
             f'<title>{esc(name(person))} — ligação {STATUS_LABELS[link]}</title></path>')
         angle = (a0 + a1) / 2
         radius = (inner + outer) / 2
-        space = 2 * math.pi * radius / wide
-        limit = max(6, int(space / 6.4))
-        text = name(person)
-        text = text if len(text) <= limit else text[:limit - 1].rstrip() + '…'
-        if space >= 42:
-            pieces.append(f'<text class="name-in-fan" x="{center_x + radius * math.cos(angle):.1f}" '
-                         f'y="{center_y + radius * math.sin(angle):.1f}">{esc(text)}</text>')
+        x, y = center_x + radius * math.cos(angle), center_y + radius * math.sin(angle)
+        pieces.append(fan_label(name(person), x, y, 7))
+        pieces.append('</a>')
 
     person = family['people'][root]
     card = status(person, family['sources'])
-    pieces.append(f'<circle class="root branch-0 {card}" cx="{center_x:.1f}" '
+    pieces.append(f'<a href="#{esc(root)}"><circle class="root branch-0 {card}" cx="{center_x:.1f}" '
                  f'cy="{center_y:.1f}" r="{radius0:.1f}"><title>{esc(name(person))} — '
                  f'ficha {STATUS_LABELS[card]}</title></circle>')
-    pieces.append(f'<text class="name-in-root" x="{center_x:.1f}" y="{center_y:.1f}">'
-                 f'{esc(name(person))}</text>')
-    pieces.append('</svg>')
+    pieces.append(fan_label(name(person), center_x, center_y, 11))
+    pieces.append('</a></svg>')
     return '\n'.join(pieces)
 
 
@@ -431,8 +441,8 @@ def timeline(family: dict, show: list[str]) -> tuple[str, str]:
             f'<li class="life {person_status}" data-birth="{first}" '
             f'data-death="{death or ""}" data-name="{esc(name(person))}">'
             f'<a class="who" href="#{esc(person_id)}">{esc(name(person))}</a>'
-            f'<span class="bar bar--{person_status}" style="left:{left:.2f}%;'
-            f'width:{width:.2f}%"><span></span></span>'
+            f'<span class="bar bar--{person_status}"><span style="left:{left:.2f}%;'
+            f'width:{width:.2f}%"></span></span>'
             f'<span class="dates">{first}–{death or "?"}</span></li>')
 
     control = (f'<div class="control"><label for="year">Ano</label>'
@@ -448,97 +458,42 @@ def timeline(family: dict, show: list[str]) -> tuple[str, str]:
 
 # --------------------------------------------------------------------------- page
 
-CSS = """
-:root{--paper:#f8f3e8;--paper-high:#fffdf8;--ink:#1f1913;--ink-faint:#6f6252;
---blue:#1c3f6e;--seal:#96271c;--ochre:#8a6122;--green:#46543a;--line:#d8cbb2;
---serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
---sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif;
---mono:ui-monospace,Consolas,"Liberation Mono",monospace}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--serif)}
-header.header-bar{padding:1.5rem 1.2rem .9rem;border-bottom:1px solid var(--line)}
-header.header-bar h1{margin:0 0 .3rem;font-size:1.45rem}
-header.header-bar p{margin:.15rem 0 0;color:var(--ink-faint);font-family:var(--sans);font-size:.82rem}
-nav.views{display:flex;flex-wrap:wrap;gap:.4rem;padding:.9rem 1.2rem}
-nav.views button{font:inherit;font-family:var(--sans);font-size:.85rem;cursor:pointer;
-background:var(--paper-high);color:var(--blue);border:1px solid var(--line);
-border-radius:2px;padding:.4rem .8rem}
-nav.views button[aria-selected=true]{background:var(--blue);color:var(--paper-high);border-color:var(--blue)}
-main{padding:0 1.2rem 2.5rem;max-width:64rem}
-section[hidden]{display:none}
-h2{font-size:1.1rem;margin:1.6rem 0 .6rem}
-h3{font-size:1rem;margin:0 0 .2rem}
-h4{margin:0 0 .1rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;
-color:var(--ink-faint);font-family:var(--sans)}
-a{color:var(--blue)}
-.small{font-family:var(--sans);font-size:.78rem;color:var(--ink-faint)}
-.empty{font-family:var(--sans);font-size:.85rem;color:var(--ink-faint);font-style:italic}
-/* fan */
-.fan{width:100%;height:auto;max-width:46rem;display:block}
-.slice,.root{stroke:var(--ink);stroke-width:1.4;fill-opacity:.9;stroke-linejoin:round}
-.slice.probable,.root.probable{stroke-dasharray:7 4}
-.slice.hypothesis,.root.hypothesis{stroke-dasharray:2 3;fill-opacity:.55}
-.name-in-fan{font:600 11px var(--sans);fill:var(--paper-high);text-anchor:middle;
-dominant-baseline:middle;pointer-events:none}
-.name-in-root{font:600 11px var(--sans);fill:var(--paper-high);text-anchor:middle;
-dominant-baseline:middle;pointer-events:none}
-.branch-0{fill:#1c3f6e}.branch-1{fill:#96271c}
-.legend{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}
-.legend ul{list-style:none;margin:0 0 .8rem;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;
-font-family:var(--sans);font-size:.82rem}
-.legend .sample{display:inline-block;width:2.2rem;height:0;border-top:2.5px solid var(--ink);
-vertical-align:middle;margin-right:.4rem}
-.legend .sample.probable{border-top-style:dashed}
-.legend .sample.hypothesis{border-top-style:dotted}
-.legend .sample.branch-0,.legend .sample.branch-1{height:11px;border:0;border-radius:2px}
-/* cards */
-.card{background:var(--paper-high);border:1px solid var(--line);border-radius:2px;
-padding:.9rem 1rem;margin:0 0 .9rem}
-.status{font-family:var(--sans);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;
-padding:.12rem .45rem;border-radius:2px;border:1px solid;vertical-align:middle}
-.status--documented{color:var(--blue);border-color:var(--blue)}
-.status--probable{color:var(--seal);border-color:var(--seal)}
-.status--hypothesis{color:var(--ochre);border-color:var(--ochre)}
-table.facts{width:100%;border-collapse:collapse;margin:.6rem 0;font-family:var(--sans);font-size:.82rem}
-table.facts caption{text-align:left;font-size:.78rem;color:var(--ink-faint);padding-bottom:.2rem}
-table.facts th,table.facts td{text-align:left;vertical-align:top;padding:.35rem .5rem;
-border-top:1px solid var(--line)}
-table.facts th{font-weight:600;white-space:nowrap}
-.citation{max-width:22rem}
-.citation .level{font-family:var(--mono);font-size:.72rem;color:var(--ink-faint)}
-.relatives-row{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
-.relatives ul{list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:.84rem}
-/* timeline */
-.control{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;font-family:var(--sans);
-font-size:.85rem;margin:.4rem 0 1rem}
-.control input[type=range]{flex:1 1 18rem;accent-color:var(--blue)}
-.control output{font-family:var(--mono);font-weight:700;min-width:3.4rem}
-.control p{flex:1 0 100%;margin:0}
-.lives{list-style:none;margin:0;padding:0}
-.life{display:flex;align-items:center;gap:.6rem;padding:.18rem 0;font-family:var(--sans);font-size:.84rem}
-.life .who{flex:0 0 12rem;color:var(--ink);text-decoration:none;white-space:nowrap;
-overflow:hidden;text-overflow:ellipsis}
-.life .bar{position:relative;flex:1 1 auto;height:.7rem;background:var(--line);
-border-radius:2px;min-width:6rem}
-.life .bar span{position:absolute;top:0;bottom:0;border-radius:2px}
-.bar--documented span{background:var(--blue)}
-.bar--probable span{background:var(--seal);opacity:.55}
-.bar--hypothesis span{background:var(--ochre);opacity:.45}
-.life .dates{flex:0 0 5.5rem;text-align:right;color:var(--ink-faint);font-family:var(--mono);font-size:.76rem}
-.life.living .who{font-weight:700;color:var(--seal)}
-footer{border-top:1px solid var(--line);padding:1.2rem;font-family:var(--sans);
-font-size:.78rem;color:var(--ink-faint)}
-footer p{margin:.2rem 0}
-@media print{nav.views{display:none}section[hidden]{display:block}body{background:#fff}}
-"""
+THEME = ROOT / 'tools' / 'raizes'
+
+
+def stylesheet() -> str:
+    """Embed the theme, including both font licenses, in each offline export."""
+    css = (THEME / 'theme.css').read_text(encoding='utf-8')
+    for file, family, weights in [('inter', 'Inter', '100 900'), ('eb-garamond', 'EB Garamond', '400 800')]:
+        license_text = (THEME / f'{file}-OFL.txt').read_text(encoding='utf-8')
+        font = base64.b64encode((THEME / f'{file}.woff2').read_bytes()).decode('ascii')
+        css += (f'/* {license_text} */\n@font-face{{font-family:"{family}";font-weight:{weights};'
+                f'src:url(data:font/woff2;base64,{font}) format("woff2")}}\n')
+    image = base64.b64encode((THEME / 'tree.webp').read_bytes()).decode('ascii')
+    return css + f'.engraving{{background-image:url(data:image/webp;base64,{image})}}'
+
 
 JS = """
-const buttons = [...document.querySelectorAll('nav.views button')];
-const views = [...document.querySelectorAll('main section')];
-buttons.forEach(button => button.addEventListener('click', () => {
-  buttons.forEach(other => other.setAttribute('aria-selected', String(other === button)));
-  views.forEach(view => { view.hidden = view.id !== button.dataset.view; });
-}));
+const links = [...document.querySelectorAll('nav.views a')];
+const views = [...document.querySelectorAll('main > section')];
+function navigate() {
+  const target = document.getElementById(location.hash.slice(1));
+  const view = target?.closest('main > section') || views[0];
+  views.forEach(section => { section.hidden = section !== view; });
+  links.forEach(link => {
+    if (link.hash === '#' + view.id) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  if (!location.hash && document.activeElement === document.body) return;
+  const card = target?.closest('article');
+  const focus = card || view.querySelector('h1, h2');
+  focus.tabIndex = -1;
+  focus.focus({preventScroll: true});
+  if (card) card.scrollIntoView();
+  else window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', navigate);
+navigate();
 const year = document.getElementById('year');
 if (year) {
   const lives = [...document.querySelectorAll('.life')];
@@ -572,16 +527,22 @@ if (year) {
   year.addEventListener('input', update);
   update();
 }
-document.querySelectorAll('a[href^="#P-"]').forEach(link => {
-  link.addEventListener('click', () => {
-    const button = buttons.find(b => b.dataset.view === 'cards');
-    if (button) button.click();
-  });
-});
 """
 
 
 def page(title: str, body: str, footer: str) -> str:
+    icons = {
+        'home': 'M3 10 12 3l9 7v11h-7v-7h-4v7H3Z',
+        'fan': 'M12 5v5M5 15v-5h14v5M9 2h6v4H9zM2 15h6v6H2zM16 15h6v6h-6z',
+        'cards': 'M3 4h18v16H3zM7 9h10M7 14h6',
+        'timeline': 'M2 12h20M6 8v8M12 5v14M18 9v6',
+    }
+    navigation = ''.join(
+        f'<a href="#{key}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" '
+        f'stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">'
+        f'<path d="{icons[key]}"/></svg>{label}</a>'
+        for key, label in [('home', 'Início'), ('fan', 'Leque'), ('cards', 'Fichas'), ('timeline', 'Cronologia')]
+    )
     return f"""<!doctype html>
 <html lang="pt-PT">
 <head>
@@ -589,17 +550,19 @@ def page(title: str, body: str, footer: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{esc(title)}: árvore de ficheiro único, gerada por tools/tree.py, que abre sem internet.">
 <title>{esc(title)}</title>
-<style>{CSS}</style>
+<style>{stylesheet()}</style>
+<noscript><style>main section[hidden] {{ display: block }}</style></noscript>
 </head>
 <body>
-<header class="header-bar">
-<h1>{esc(title)}</h1>
-<p>Um ficheiro só. Abre sem internet, sem instalar nada e sem conta. O que não está provado, diz que não está.</p>
+<header>
+<a href="#home" class="brand"><svg viewBox="0 0 42 46" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<path d="M21 43C21 32 19 24 22 5M21 34Q8 31 4 22M21 25Q32 21 37 10M20 21L8 9M21 38Q30 34 36 25"/>
+<path fill="currentColor" d="M22 14Q16 7 24 0Q28 9 22 14M15 16Q6 16 5 5Q15 7 15 16M28 20Q27 10 39 7Q38 16 28 20M14 31Q4 32 1 19Q11 20 14 31M27 36Q28 26 39 22Q39 34 27 36"/>
+</svg>Raízes</a>
+<a href="#cards">Ver pessoas</a>
 </header>
-<nav class="views" role="tablist" aria-label="Vistas da árvore">
-<button role="tab" aria-selected="true" data-view="fan">Leque</button>
-<button role="tab" aria-selected="false" data-view="cards">Fichas</button>
-<button role="tab" aria-selected="false" data-view="timeline">Linha do tempo</button>
+<nav class="views" aria-label="Vistas da árvore">
+{navigation}
 </nav>
 <main>
 {body}
@@ -627,7 +590,30 @@ def generate(data: dict, today: dt.date, root: str | None = None,
         raise SystemExit(f'{chosen_root}: that root was requested, but the person is living or not in the file.')
 
     lives_list, control = timeline(family, show)
-    body = f"""<section id="fan">
+    title = data.get('title', '').split(':')[0].strip()[:90] or 'A história da nossa família'
+    facts = [fact for pid in show for fact in family['people'][pid].get('events', [])]
+    places = {fact['place'] for fact in facts if fact.get('place')}
+    sources = {fact['source'] for fact in facts if fact.get('source') in family['sources']}
+    body = f"""<section id="home">
+<div class="cover">
+<div>
+<h1>Raízes</h1>
+<p>{esc(title)}</p>
+<div class="actions">
+<a href="#fan" class="primary">Explorar a árvore <span aria-hidden="true">→</span></a>
+<a href="#timeline">Ver a cronologia</a>
+</div>
+</div>
+<div class="engraving" aria-hidden="true"></div>
+</div>
+<dl class="totals">
+<div><dt>Pessoas</dt><dd>{len(show)}</dd></div>
+<div><dt>Factos</dt><dd>{len(facts)}</dd></div>
+<div><dt>Lugares</dt><dd>{len(places)}</dd></div>
+<div><dt>Fontes citadas</dt><dd>{len(sources)}</dd></div>
+</dl>
+</section>
+<section id="fan" hidden>
 <h2>Leque dos ascendentes de {esc(name(family['people'][chosen_root]))}</h2>
 {fan(family, chosen_root, show)}
 {legend()}
@@ -655,7 +641,7 @@ documento não entra na árvore; fica na lista de pistas.</p>
               f'geocodificação e sem dados inventados. Nenhum pedido externo: o CSS e o '
               f'JavaScript estão neste ficheiro.</p>'
               '<p>Um leque não é uma prova. Abra a ficha, leia a citação, e vá à imagem.</p>')
-    return page(data.get('title', 'Árvore de família').split(':')[0].strip()[:90], body, footer)
+    return page(title, body, footer)
 
 
 def main(argv: list[str] | None = None) -> int:

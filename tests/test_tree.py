@@ -64,6 +64,15 @@ class File(unittest.TestCase):
 
 
 class Views(unittest.TestCase):
+    def test_cover_and_theme_travel_with_the_file(self):
+        text = tree.generate(load_json(EXAMPLE), TODAY)
+        self.assertEqual(2, text.count('data:font/woff2;base64,'))
+        self.assertIn('data:image/webp;base64,', text)
+        self.assertIn('SIL OPEN FONT LICENSE', text)
+        for view in ('home', 'fan', 'cards', 'timeline'):
+            self.assertIn(f'href="#{view}"', text)
+            self.assertIn(f'<section id="{view}"', text)
+
     def test_the_five_people_of_the_example(self):
         text = COMMITTED.read_text(encoding='utf-8')
         for name in NAMES:
@@ -109,6 +118,17 @@ class Views(unittest.TestCase):
 
 
 class Privacy(unittest.TestCase):
+    def test_cover_counts_only_visible_records_and_their_citations(self):
+        data = test_family([{'id': 'P-0002', 'name': 'Rita', 'events': [
+            {'type': 'birth', 'date': '1990', 'place': 'Local privado', 'source': '1'}]}])
+        data['sources'] = [{'id': '1', 'title': 'Fonte privada'}]
+        data['title'] = 'A & B <teste>'
+        text = tree.generate(data, TODAY)
+        self.assertIn('<p>A &amp; B &lt;teste&gt;</p>', text)
+        self.assertNotIn('Local privado', text)
+        self.assertNotIn('Fonte privada', text)
+        self.assertEqual(['1', '1', '0', '0'], re.findall(r'<dd>([0-9]+)</dd>', text))
+
     def test_living_people_are_left_out(self):
         data = test_family([{'id': 'P-0002', 'name': 'Rita', 'surname': 'Curió',
                                    'sex': 'F', 'events': [
