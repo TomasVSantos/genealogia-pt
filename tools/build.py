@@ -25,6 +25,7 @@ from markdown_it import MarkdownIt
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tools import demo
+from tools.journey import journey, PT
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / 'docs'
@@ -141,8 +142,26 @@ def render(text: str, source_rel: str) -> str:
 # --------------------------------------------------------------------------- pages
 
 def page(shell: str, *, title: str, description: str, body: str, depth: int,
-           lang: str = 'pt-PT', locale: str = 'pt_PT') -> str:
+           lang: str = 'pt-PT', locale: str = 'pt_PT', landing: bool = False) -> str:
     root = '../' * depth
+    shell = shell.replace('{{home}}', '#comecar' if landing else
+                          '{{root}}' + ('en/' if lang == 'en' else '') + 'index.html')
+    if lang == 'en':
+        shell = shell.replace('Saltar para o conteúdo', 'Skip to content').replace('Principal', 'Main')
+        shell = shell.replace('genealogia portuguesa, sem nomes inventados', 'Portuguese family history')
+        shell = re.sub(r'(<nav .*?>).*?</nav>', r"""\1
+      <a href="{{root}}en/index.html#comecar">Start</a>
+      <a href="{{root}}en/index.html#investigar">Research</a>
+      <a href="{{root}}en/index.html#continuar">Continue</a>
+      <a href="{{root}}metodo/en/index.html">Method</a>
+      <a href="{{root}}index.html" lang="pt-PT">Português</a></nav>""", shell, flags=re.S)
+        shell = re.sub(r'<footer .*?</footer>', """<footer class="site"><div class="wrap">
+      <a href="{{root}}metodo/en/08-privacidade.html">Privacy</a> ·
+      <a href="{{root}}metodo/en/12-roteiro.html">First hour</a> ·
+      <a href="{{github}}">Open source · MIT</a></div></footer>""", shell, flags=re.S)
+    if landing:
+        local_home = '{{root}}' + ('en/' if lang == 'en' else '') + 'index.html'
+        shell = shell.replace(local_home + '#', '#')
     return (shell
             .replace('{{title}}', html.escape(title))
             .replace('{{description}}', html.escape(description))
@@ -170,22 +189,6 @@ def alternates(rel: str) -> str:
             return (f'<link rel="alternate" hreflang="pt-PT" href="{address(portuguese)}">\n'
                     f'<link rel="alternate" hreflang="en" href="{address(english)}">\n')
     return ''
-
-
-def index_row(file: str, number: str, title: str, text: str) -> str:
-    """An index entry: number, title, dotted rule, description."""
-    return (f'<li><a href="{html.escape(file)}">'
-            f'<span class="index__num">{html.escape(number)}</span>'
-            f'<span class="index__title">{html.escape(title)}</span>'
-            f'<span class="index__guide" aria-hidden="true"></span>'
-            f'<span class="index__desc">{html.escape(text)}</span></a></li>')
-
-
-def case_card(file: str, title: str, label: str) -> str:
-    """A case entry: the question on top, the label below."""
-    return (f'<a class="case" href="{html.escape(file)}">'
-            f'<h3>{html.escape(title)}</h3>'
-            f'<p class="label">{html.escape(label)}</p></a>')
 
 
 # --------------------------------------------------------------------------- guide
@@ -324,149 +327,14 @@ def thousands(characters: int) -> str:
     return f'{characters // 1000:.0f} mil'
 
 
-def home(shell: str, sources: list[dict]) -> str:
-    the_block = start_block()
-    total_mod = len(MODULES)
-    read_count = sum(1 for f in sources if f['level'] == 'image')
-    blocked = sum(1 for f in sources if f['level'] == 'blocked')
-    index = ''.join(index_row(f'metodo/{slug}.html', slug.split('-')[0], title, description)
-                     for slug, title, description in CARD_MAP)
-    cases = ''.join(case_card(f'casos/{slug}.html', title, label)
-                    for slug, title, label in CASES)
-    body = f'''
-<section class="wrap hero">
-  <div class="hero__text">
-    <h1>Raízes</h1>
-    <p class="subtitle">Descubra a sua ascendência portuguesa.</p>
-    <p class="lead">Pesquise com o ChatGPT ou o Claude e confira cada nome nos documentos. Pode começar no telemóvel, com uma conta gratuita.</p>
-    <div class="actions">
-      <a class="btn" href="comecar/index.html">Começar em três minutos →</a>
-      <a class="btn-text" href="#bloco">Copiar o bloco</a>
-    </div>
-    <p class="motto">Nenhum nome entra na árvore sem rasto.</p>
-  </div>
-  <img class="engraving" src="assets/tree.webp" width="660" height="546" alt="">
-  <aside class="imprint" aria-label="O que está aqui dentro">
-    <dl>
-      <div><dt>módulos de método</dt><dd>{total_mod}</dd></div>
-      <div><dt>fontes com data</dt><dd>{len(sources)}</dd></div>
-      <div><dt>casos reais</dt><dd>{len(CASES)}</dd></div>
-    </dl>
-  </aside>
-</section>
-
-<section class="wrap section" aria-labelledby="problema">
-  <h2 id="problema">O problema que isto resolve</h2>
-  <div class="dual">
-    <div>
-      <h3>Os guias antigos</h3>
-      <p>Partem do princípio de que o leitor sabe o que é um fundo documental, tem cartão de
-      investigador e paciência para visualizadores dos anos 2000.</p>
-    </div>
-    <div>
-      <h3>Os guias de IA</h3>
-      <p>Partem do princípio de que a IA sabe onde estão os documentos. Não sabe. E quando não sabe,
-      inventa uma cota com muita segurança.</p>
-    </div>
-  </div>
-  <p class="closing">O resultado é sempre o mesmo: uma árvore com trinta nomes, nenhuma citação, e três
-  pessoas que nunca existiram. Este projeto faz o contrário — ensina o assistente a conduzir a
-  investigação e a parar quando não sabe.</p>
-</section>
-
-<section class="wrap section" aria-labelledby="tres">
-  <h2 id="tres">Em três minutos</h2>
-  <ol class="steps">
-    <li><h3>Abra uma conversa</h3>
-      <p>No ChatGPT ou no Claude. Uma conversa por ramo: juntos, os avós paternos e os maternos
-      começam a trocar pessoas.</p></li>
-    <li><h3>Mande isto</h3>
-      <p>O endereço do repositório e o que abrir lá dentro. Proíbe invenções e pede uma pergunta de
-      cada vez.</p></li>
-    <li><h3>Responda a uma pergunta</h3>
-      <p>Só a uma. Lugares e pessoas primeiro; as datas vêm depois, e vêm mal.</p></li>
-  </ol>
-  <div class="promptbox" id="bloco">
-    <button class="copy" data-copy="#o-bloco">Copiar</button>
-    <pre id="o-bloco">{html.escape(the_block, quote=False)}</pre>
-  </div>
-  <div class="actions">
-    <a class="btn btn--seal" href="PROTOCOLO.html">Ver o protocolo que ele segue</a>
-    <a class="btn-text" href="guia/genealogia-pt-guia.md">ou descarregar o guia em Markdown</a>
-  </div>
-  <p class="more">Sabe a paróquia e um ano aproximado, mas não lê a letra antiga?
-  <a href="exemplos/ler-um-assento.html">Veja como chegar a uma transcrição conferida</a>.</p>
-</section>
-
-<section class="wrap section" aria-labelledby="metodo">
-  <h2 id="metodo">O método, módulo a módulo</h2>
-  <p class="sub">Treze módulos, na ordem em que se usam — do que perguntar em casa ao ficheiro que
-  não se perde.</p>
-  <ol class="index">
-    {index}
-  </ol>
-  <p class="more"><a href="metodo/index.html">Índice dos módulos, com um exemplo em cada</a></p>
-</section>
-
-<section class="wrap section" aria-labelledby="cases">
-  <h2 id="cases">Seis investigações reais</h2>
-  <p class="sub">Não são exemplos ilustrativos: são o trabalho de campo que gerou o método, com as
-  falhas incluídas e as datas de consulta.</p>
-  <div class="cases">
-    {cases}
-  </div>
-</section>
-
-<section class="wrap section" aria-labelledby="fontes">
-  <h2 id="fontes">Fontes verificadas, com nível de leitura</h2>
-  <p class="sub">São {len(sources)} fontes registadas, e cada uma diz o que cobre, como se pesquisa, o
-  que impede o acesso, e <strong>o que se conseguiu ler</strong> — com data. Uma fonte bloqueada fica
-  no diretório: um código 200 não prova acesso.</p>
-  <dl class="numbers">
-    <div><dt>fontes registadas</dt><dd>{len(sources)}</dd></div>
-    <div><dt>lidas na imagem</dt><dd>{read_count}</dd></div>
-    <div><dt>bloqueadas, com data</dt><dd>{blocked}</dd></div>
-  </dl>
-  <div class="actions"><a class="btn btn--ghost" href="fontes/index.html">Explorar as fontes</a></div>
-</section>
-
-<section class="wrap section" aria-labelledby="honesto">
-  <h2 id="honesto">O que este projeto não faz</h2>
-  <dl class="refusal">
-    <div><dt>Não promete registos</dt>
-      <dd>«Não encontrei» é o que se escreve. «Não existe» exige provas que raramente existem.</dd></div>
-    <div><dt>Não confia no nome</dt>
-      <dd>Duas pessoas com o mesmo nome são duas pessoas até haver duas coincidências independentes,
-      uma delas não sendo o nome.</dd></div>
-    <div><dt>Não substitui o arquivo</dt>
-      <dd>Um email bem escrito resolve o que nenhum sítio resolve. Há modelo para copiar.</dd></div>
-    <div><dt>Não redistribui imagens</dt>
-      <dd>Cita e liga. As condições de reprodução variam, e algumas exigem autorização.</dd></div>
-  </dl>
-</section>
-'''
-    return page(shell, title='Raízes · genealogia portuguesa sem inventar nomes',
-                  description='Método de investigação para descobrir a ascendência portuguesa com '
-                            'ChatGPT ou Claude. Fontes verificadas, casos reais, GEDCOM, privacidade.',
-                  body=body, depth=0)
-
-
-CARD_MAP = [
-    ('00-como-usar', 'Como usar', 'O que mandar, e como não perder o fio entre sessões.'),
-    ('01-entrevista', 'Entrevista', 'O que perguntar em casa antes de tocar num arquivo.'),
-    ('02-territorio', 'Território', 'De «Vale dos Pinheiros» até ao livro certo.'),
-    ('03-nomes', 'Nomes', 'Porque o mesmo avô aparece com quatro apelidos.'),
-    ('04-paleografia', 'Paleografia', 'Como ler a letra e o que não inventar.'),
-    ('05-prova', 'Prova', 'Quando dois documentos discordam.'),
-    ('06-diario', 'Diário', 'Onde escrever o que falhou.'),
-    ('07-arvore', 'Árvore e GEDCOM', 'Transformar isto num ficheiro que não se perde.'),
-    ('08-privacidade', 'Privacidade', 'O que não se publica, e porquê.'),
-    ('09-bloqueios', 'Bloqueios', 'Porque o documento existe e o sítio não abre.'),
-    ('10-emigrantes', 'Emigrantes', 'Atravessar a fronteira quando o nome muda de forma.'),
-    ('11-ilhas', 'Ilhas', 'Madeira e Açores: índices por nome, menos arquivos.'),
-    ('12-roteiro', 'Roteiro', 'Dez passos, uma hora, um nome documentado.'),
-    ('13-imigrantes', 'Imigrantes', 'Da primeira notícia em Portugal à terra de origem.'),
-]
+def home(shell: str, sources: list[dict], en=False) -> str:
+    if en:
+        return page(shell, title='Raízes · Find Portuguese family records',
+                    description='Trace your family to a Portuguese parish, find archives and keep a private research notebook.',
+                    body=journey(sources, True), landing=True, depth=1, lang='en', locale='en_GB')
+    return page(shell, title='Raízes · Genealogia portuguesa e arquivos de família',
+                description='Procure batismos, casamentos e óbitos em Portugal. Compare documentos e guarde a pesquisa na sua Caderneta.',
+                body=journey(sources, False), landing=True, depth=0)
 
 
 # --------------------------------------------------------------------------- sources
@@ -543,47 +411,12 @@ def start_page(shell: str, characters: int) -> str:
 <section class="wrap doc narrow">
   <p class="breadcrumb"><a href="../index.html">Início</a> › Começar</p>
   <h1>Começar em três minutos</h1>
-  <p>Sem chaves de API, sem terminal, sem instalar nada. Uma conta gratuita do ChatGPT ou do Claude
-  chega, e o telemóvel também.</p>
-
-  <h2>1. Abra uma conversa nova</h2>
-  <p>Uma por linha de família. Se estiver a fazer os avós paternos e os maternos, use duas conversas:
-  as conversas longas começam a confundir pessoas com o mesmo nome.</p>
-
-  <h2>2. Mande isto, tal e qual</h2>
-  <p>É a única coisa que há para mandar. Começa pelo endereço; o resto diz ao assistente o
-  que abrir lá dentro — as regras, o protocolo, o índice dos catorze módulos e a competência para
-  agentes.</p>
-  <div class="promptbox">
-    <button class="copy" data-copy="#bloco-arranque">Copiar</button>
-    <pre id="bloco-arranque">{html.escape(start_block(), quote=False)}</pre>
-  </div>
-
-  <h2>3. Responda a uma pergunta</h2>
-  <p>Só a uma. Comece pelo lugar e pelas pessoas: «a minha avó era de Oleiros, a mãe dela chamava-se
-  Ana de Jesus». As datas vêm depois, e vêm mal — quase ninguém se lembra do ano, e quem se lembra
-  costuma errar dois ou três.</p>
-
-  <h2>Se ele resumir o repositório em vez de perguntar</h2>
-  <p>Escreva «não resumas: faz a primeira pergunta». Um assistente que abre o repositório e depois
-  resume não seguiu o protocolo, e o protocolo é a parte que interessa. Para saber se leu mesmo,
-  pergunte o que ele faz quando não consegue abrir uma ligação: a resposta certa é pedir-lhe o texto,
-  não descrever o que não viu.</p>
-
-  <h2>Se a conta não abrir ligações</h2>
-  <p>As aplicações de telemóvel e algumas contas gratuitas não abrem endereços. Nesse caso o
-  assistente di-lo-á na primeira linha, e resta o <a href="../guia/index.html">guia num ficheiro
-  só</a>: descarregue o Markdown, que tem cerca de {thousands(characters)} caracteres, e cole-o por
-  partes, dizendo sempre o que está a colar.</p>
-  <blockquote><p>Vou colar-te a parte I do método, em três mensagens. Lê-as e responde apenas
-  «lido» entre elas.</p></blockquote>
-
-  <h2>Se não houver espaço nem para isso</h2>
-  <p>Fica a linha que resolve metade do problema:</p>
-  <blockquote><p>Não tens acesso aos arquivos portugueses. Quando precisares de um documento que não
-  consegues abrir, pede-me para eu copiar o texto, e nunca inventes uma cota, um livro ou uma data.
-  Faz-me uma pergunta de cada vez.</p></blockquote>
-
+  <p>Copie a mensagem e cole-a numa conversa nova no assistente que preferir. Basta uma pista sobre alguém já falecido. Deixe de fora pessoas vivas e menores.</p>
+  <div class="promptbox"><button class="copy" data-copy="#starter">Copiar</button><pre id="starter">{PT}</pre></div>
+  <p>Se o assistente não abrir um documento, envie apenas um excerto sem dados privados. Peça a Caderneta no fim e <a href="../index.html#continuar">guarde as notas</a>.</p>
+  <details><summary>Para assistentes com acesso ao GitHub</summary>
+  <div class="promptbox"><button class="copy" data-copy="#bloco-arranque">Copiar</button>
+  <pre id="bloco-arranque">{html.escape(start_block(), quote=False)}</pre></div></details>
   <h2>Depois disso</h2>
   <p>Se já sabe a paróquia e um ano aproximado, mas não consegue ler a letra antiga, siga
   <a href="../exemplos/ler-um-assento.html">o percurso até uma transcrição conferida</a>, feito com o
@@ -595,8 +428,8 @@ def start_page(shell: str, characters: int) -> str:
 </section>
 '''
     return page(shell, title='Começar · Raízes',
-                  description='Comece a investigar a sua família portuguesa em três minutos: mande o '
-                            'endereço do repositório e o bloco que o acompanha.',
+                  description='Comece a investigar a sua família portuguesa em três minutos: use a '
+                            'mensagem pronta a copiar.',
                   body=body, depth=1)
 
 
@@ -692,60 +525,6 @@ def about_page(shell: str, sources: list[dict]) -> str:
                   body=body, depth=1)
 
 
-def english_home_page(shell: str, sources: list[dict]) -> str:
-    body = f'''
-<section class="wrap hero">
-  <div class="hero__text">
-    <h1>Raízes</h1>
-    <p class="subtitle">Explore your Portuguese ancestry.</p>
-    <p class="lead">Research your family with ChatGPT or Claude and check each name against the records. Start on your phone with a free account.</p>
-    <div class="actions">
-      <a class="btn" href="../index.html#bloco">The block to send</a>
-      <a class="btn-text" href="../index.html">Read it in Portuguese</a>
-    </div>
-    <p class="motto">No name enters the tree without a trail.</p>
-  </div>
-  <img class="engraving" src="../assets/tree.webp" width="660" height="546" alt="">
-  <aside class="imprint" aria-label="What is in here">
-    <dl>
-      <div><dt>method modules</dt><dd>{len(MODULES)}</dd></div>
-      <div><dt>sources with a date</dt><dd>{len(sources)}</dd></div>
-      <div><dt>real cases</dt><dd>{len(CASES)}</dd></div>
-    </dl>
-  </aside>
-</section>
-
-<section class="wrap section" aria-labelledby="what">
-  <h2 id="what">What this is</h2>
-  <p class="sub">Most Portuguese genealogy guides assume you have a reader's card and enjoy viewers
-  built in 2007. Most AI genealogy guides assume the model knows where the documents are. Neither is
-  true. This project teaches the assistant to run the investigation and to stop when it does not
-  know.</p>
-  <div class="notice"><strong>English editions are working editions.</strong> The Portuguese pages are
-  the source of truth. Where the two disagree, the Portuguese wins.</div>
-</section>
-
-<section class="wrap section" aria-labelledby="read">
-  <h2 id="read">Three modules to start with</h2>
-  <ol class="index">
-    {index_row('../metodo/en/01-entrevista.html', '01', 'Interview',
-                  'What to ask at home before touching an archive.')}
-    {index_row('../metodo/en/02-territorio.html', '02', 'Territory',
-                  'From a hamlet name to the right book.')}
-    {index_row('../metodo/en/05-prova.html', '05', 'Evidence',
-                  'When two documents disagree.')}
-  </ol>
-  <p class="more"><a href="../metodo/en/index.html">All fourteen modules</a></p>
-</section>
-'''
-    return page(shell, title='Raízes · Portuguese genealogy without invented names',
-                  description='A method for tracing Portuguese ancestry with ChatGPT or Claude. '
-                            'Verified sources, real cases, GEDCOM, privacy.',
-                  body=body, depth=1, lang='en', locale='en_GB')
-
-
-# --------------------------------------------------------------------------- build
-
 def write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding='utf-8', newline='\n')
@@ -780,7 +559,7 @@ def build(destination: Path = DOCS) -> dict:
         generated.append(target)
 
     # assets
-    for name in ('style.css', 'app.js', 'marca.svg', 'social.png'):
+    for name in ('style.css', 'app.js', 'finder.js', 'notebook.js', 'marca.svg', 'social.png'):
         source_path = ROOT / 'tools' / 'assets' / name
         if not source_path.exists():
             raise FileNotFoundError(f'missing asset tools/assets/{name}')
@@ -836,7 +615,7 @@ def build(destination: Path = DOCS) -> dict:
     emit('guia/index.html', guide_page(shell, len(guide), len(sources)))
     emit('sobre/index.html', about_page(shell, sources))
     emit('fontes/index.html', sources_page(shell, sources))
-    emit('en/index.html', english_home_page(shell, sources))
+    emit('en/index.html', home(shell, sources, en=True))
 
     emit('exemplos/demo.html', demo.render())
 

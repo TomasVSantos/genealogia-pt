@@ -21,3 +21,6 @@ reports/
 
 # Local research observation journals
 *.json.jsonl
+
+# Local research notebook downloads
+raizes-caderneta-v*.json

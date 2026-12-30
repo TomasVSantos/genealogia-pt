@@ -65,23 +65,26 @@
       };
       var failed = function () {
         button.textContent = labels.failed;
+        var panel = target.closest("details");
+        if (panel) panel.open = true;
+        window.getSelection().selectAllChildren(target);
+        target.scrollIntoView({ block: "nearest" });
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () {
-          var area = document.createElement("textarea");
-          area.value = text;
-          document.body.appendChild(area);
-          area.select();
-          try { document.execCommand("copy"); done(); } catch (e) { failed(); }
-          document.body.removeChild(area);
-        });
-      } else {
+      function fallback() {
         var area = document.createElement("textarea");
         area.value = text;
         document.body.appendChild(area);
         area.select();
-        try { document.execCommand("copy"); done(); } catch (e) { failed(); }
-        document.body.removeChild(area);
+        var copied = false;
+        try { copied = document.execCommand("copy"); } catch (e) { /* Manual selection below. */ }
+        area.remove();
+        if (copied) done();
+        else failed();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
       }
     });
   });

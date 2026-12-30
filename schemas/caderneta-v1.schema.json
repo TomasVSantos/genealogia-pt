@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Raízes Caderneta v1",
+  "description": "UTF-8 notes for one research journey. Each field is plain text. Use an empty string for unknowns. Keep identifiers for related claims and citations in the text. Do not include living people or minors. Structural validation cannot verify historical claims.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version", "hypotheses", "confirmed", "evidence", "citations", "searches", "contradictions", "next"],
+  "properties": {
+    "format": {"const": "raizes-caderneta"},
+    "version": {"const": 1},
+    "hypotheses": {"type": "string"},
+    "confirmed": {"type": "string"},
+    "evidence": {"type": "string"},
+    "citations": {"type": "string"},
+    "searches": {"type": "string"},
+    "contradictions": {"type": "string"},
+    "next": {"type": "string"}
+  }
+}

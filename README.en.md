@@ -1,9 +1,12 @@
 # Raízes
 
-**Trace your Portuguese ancestry with the ChatGPT or Claude you already have.**
+[Start with a family memory](https://tomasvsantos.github.io/genealogia-pt/en/#comecar),
+[find an archive](https://tomasvsantos.github.io/genealogia-pt/en/#investigar) or
+[resume with your Caderneta](https://tomasvsantos.github.io/genealogia-pt/en/#continuar).
 
-No API keys. No terminal. No installation. No recurring cost. It works on a free account, on a
-phone.
+Copy one message into your preferred assistant, even if it cannot open links. Raízes needs no
+account or API key. Keep living people and minors out of your notes. Download your private
+notebook before leaving. Pasting notes into a chat shares them with that provider.
 
 > **No name enters the tree without a trail.**
 
@@ -25,7 +28,7 @@ This project does the opposite. It teaches a chat assistant to run a Portuguese 
 interview, territory, names, palaeography, evidence, research log, GEDCOM — and teaches it to stop
 when it does not know.
 
-## Start in three minutes
+## Advanced option for assistants that can open GitHub
 
 1. **Open a new chat** in ChatGPT or Claude.
 2. **Send this, as it is.** It starts with the address; the rest tells the assistant what to open

@@ -1,9 +1,12 @@
 # Raízes
 
-**Descubra a sua ascendência portuguesa com o ChatGPT ou o Claude que já tem.**
+[Começar com uma memória](https://tomasvsantos.github.io/genealogia-pt/#comecar),
+[investigar nos arquivos](https://tomasvsantos.github.io/genealogia-pt/#investigar) ou
+[continuar com a Caderneta](https://tomasvsantos.github.io/genealogia-pt/#continuar).
 
-Sem chaves de API. Sem terminal. Sem instalar nada. Sem custos recorrentes. Funciona numa conta
-gratuita e no telemóvel.
+Copie uma mensagem para o assistente que preferir, mesmo que não abra ligações. O Raízes dispensa
+conta e chaves de API. Deixe de fora pessoas vivas e menores. Descarregue a Caderneta antes de sair.
+Ao colar notas numa conversa, partilha-as com esse serviço.
 
 > **Nenhum nome entra na árvore sem rasto.**
 
@@ -26,7 +29,7 @@ Este projeto faz o contrário. Ensina um assistente de conversa a conduzir uma i
 portuguesa — entrevista, território, nomes, paleografia, prova, diário, GEDCOM — e ensina-o a parar
 quando não sabe.
 
-## Começar em três minutos
+## Opção avançada para assistentes que abrem o GitHub
 
 1. **Abra uma conversa nova** no ChatGPT ou no Claude.
 2. **Mande isto, tal e qual.** Começa pelo endereço; o resto diz ao assistente o que abrir
