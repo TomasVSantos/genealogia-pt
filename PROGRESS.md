@@ -14,7 +14,7 @@
 - **Seis casos** (`casos/`): Oleiros (rural), Lisboa (urbano), Monção (identidade ambígua), sinal de exposto (documento contraditório), Madeira e Açores (índices insulares), passaporte (emigrante). Os quatro primeiros já existiam; os dois últimos foram escritos nesta sessão.
 - **Sessenta e três fontes verificadas** (`fontes/`), em cinco ficheiros, cada uma com cobertura, pesquisa, acesso, alternativa, nível e data. `fontes/a-verificar.md` lista as pistas por confirmar.
 - **Esquemas, exemplos e ferramentas**: cinco esquemas JSON, GEDCOM 5.5.1 gerado e validado a partir de `exemplos/familia.json`, transcrição, diário e citações.
-- **Sítio estático** gerado em `docs/` por `tools/build.py`, com identidade portuguesa — papel, gravura e tipografia — e marca **Raízes**. Inclui diretório de fontes filtrável, páginas de método, casos, protocolo e guia de ficheiro único com cerca de 167 mil caracteres.
+- **Sítio estático** gerado em `docs/` por `tools/build.py`, com identidade portuguesa — papel, azulejo, lacre — e marca **Caderneta**. Inclui diretório de fontes filtrável, páginas de método, casos, protocolo e guia de ficheiro único com cerca de 167 mil caracteres.
 - **Competência para agentes** (`skills/genealogia-pt/`) e **servidor MCP de leitura** sem dependências (`integrations/mcp/`).
 - **Setenta e um testes**: esquemas, frescura de `docs/`, ligações internas, GEDCOM, paridade português/inglês, frontmatter da competência, servidor MCP e ausência de marcadores por preencher.
 - **Materiais de lançamento** (`launch/`), já publicados: metadados, anúncios em português e inglês, roteiro de contribuição a seis meses e checklist.
@@ -47,7 +47,7 @@
 
 - **Não traduzir «exposto» para linguagem moderna** dentro de uma transcrição. O documento diz o que diz.
 - **Recusar «não existe»** quando a pesquisa falhou. Escreve-se «não encontrei».
-- **Chamar ao projeto Raízes** e deixar o repositório com o nome descritivo. Um nome que se diz em voz alta e um nome que se encontra numa pesquisa são coisas diferentes.
+- **Chamar ao sítio Caderneta** e deixar o repositório com o nome descritivo. Um nome que se diz em voz alta e um nome que se encontra numa pesquisa são coisas diferentes.
 - **Não redistribuir imagens de arquivo.** Citar e ligar, porque as condições de reprodução variam e algumas exigem autorização.
 - **Dizer o nível de leitura em cada entrada.** É a única forma de um leitor saber se está a ver um documento ou uma descrição de documento.
 
@@ -59,6 +59,10 @@
 - **Cada bloco de código passou a ter botão de copiar**, acrescentado por JavaScript. Havia dois blocos com botão escrito à mão e trinta e quatro sem ele no guia de ficheiro único — exactamente o documento que as pessoas colam numa conversa.
 - Medi o que se pode medir: nenhum estouro horizontal em oitenta e quatro páginas entre 320 e 1920 px. O cabeçalho estourava a 360 px por causa do lema ao lado da marca e passou a escondê-lo abaixo de 384. Duas páginas estouravam 22 px por causa de uma cota do DigitArq e de um endereço do Arquivo.pt sem pontos de quebra — anterior a esta sessão, corrigido com `overflow-wrap`.
 - Saíram os cartões, as grelhas, o selo rodado e o fundo de dois gradientes. O CSS ficou com menos regras do que tinha, e não entrou nenhuma dependência externa nem fonte descarregada.
+
+## 30 de dezembro de 2026
+
+- O projeto passou a chamar-se **Raízes**. O sítio e a árvore de família partilham a gravura da árvore e as fontes EB Garamond e Inter. O repositório mantém o nome `genealogia-pt`.
 
 ## Próxima sessão
 
