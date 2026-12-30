@@ -89,3 +89,36 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(cohort({'laureates': [person, dict(person, death={}),
                                               dict(person, birth={'year': '1950'}), {}]}),
                          [('1', 'A', 'Ana')])
+
+    def test_illegible_parent_does_not_promote_unrelated_person(self):
+        target = {'name': 'Ana Silva', 'mother': '[…]'}
+        candidates = [{'name': 'Rui Costa', 'mother': '[…]'},
+                      {'name': 'Ana Silva', 'mother': 'Maria'}]
+        result = plan(dict(deceased=True, target=target, candidates=candidates))
+        self.assertEqual(result['candidates'][0]['candidate'], candidates[1])
+        for row in result['candidates']:
+            self.assertIn('mother', row['unknown'])
+
+    def test_imported_rejections_require_evidence(self):
+        entry = dict(status='rejected', query='A', date='1900-01-01', note='Different parents')
+        for change in (dict(note=' '), dict(date='invalid'), dict(query='missing')):
+            with self.assertRaises(ValueError):
+                plan(dict(self.case, history=[dict(entry, **change)]))
+        for key in ('date', 'note'):
+            with self.assertRaises(ValueError):
+                plan(dict(self.case, history=[{k: v for k, v in entry.items() if k != key}]))
+
+    def test_latest_search_state(self):
+        query = plan(self.case)['pending'][0]
+        self.case['history'] = []
+        for status in ('searched', 'blocked', 'transcribe', 'blocked', 'found'):
+            self.case['history'].append(dict(query=query, date='1900-01-01', note='test', status=status))
+            result = plan(self.case)
+            self.assertEqual(bool(result['retry']), status == 'blocked')
+            self.assertNotIn(query, result['pending'])
+
+    def test_tied_wrong_names_are_a_miss(self):
+        result = evaluate([('1', 'A Silva', 'Rui Costa'), ('2', 'Ana Silva', 'Ana Silva'),
+                           ('3', 'Artur Silva', 'Artur Silva')])
+        self.assertEqual(result['wrong_first'], 1)
+        self.assertEqual(result['tied_first'], 0)

@@ -98,7 +98,7 @@ def compare(target, candidate, forms):
     matches, conflicts, unknown = [], [], []
     for field in FIELDS[1:]:
         a, b = target.get(field), candidate.get(field)
-        if not a or not b:
+        if not known(a) or not known(b):
             unknown.append(field)
             continue
         same = (abs(int(a)-int(b)) <= target.get('margin', 0) if field == 'year'
@@ -121,6 +121,21 @@ def rank(target, candidates):
     return sorted(rows, key=priority)
 
 
+def validate_observation(case, entry):
+    if entry.get('status') not in ('searched', 'found', 'blocked', 'rejected', 'transcribe',
+                                   'conflict', 'lead') or not all(
+            isinstance(entry.get(k), str) and entry[k].strip() for k in ('query', 'note', 'date')):
+        raise ValueError('Supply a query, status date and explanatory note')
+    if entry['status'] == 'rejected' and not any(
+            c.get('id') == entry['query'] for c in case.get('candidates', [])):
+        raise ValueError('Rejection requires a known candidate ID')
+    date.fromisoformat(entry['date'])
+
+
+def known(value):
+    return bool(value and fold(str(value)))
+
+
 def plan(case):
     people = [case, case['target'], *case.get('network', []), *case.get('candidates', [])]
     if case.get('deceased') is not True or any(
@@ -129,13 +144,16 @@ def plan(case):
     target = case['target']
     forms = variants(target['name'], target.get('languages', []), target.get('aliases', []))
     history = case.get('history', [])
+    for entry in history:
+        validate_observation(case, entry)
     rejected = {h['query'] for h in history if h['status'] == 'rejected'}
     candidates = case.get('candidates', [])
     ids = [c['id'] for c in candidates if 'id' in c]
     if len(set(ids)) != len(ids) or any(not isinstance(i, str) or not i.strip() for i in ids):
         raise ValueError('Candidate IDs must be unique non-empty strings')
     rows = rank(target, [c for c in candidates if c.get('id') not in rejected])
-    done = {h['query'] for h in history if h['status'] in ('searched', 'found')}
+    # Journal order resolves same-day transitions. Candidate IDs are not search queries.
+    latest = {h['query']: h for h in history if h['status'] != 'rejected'}
     queries = []
     for search in case.get('searches', []):
         for name in forms:
@@ -145,16 +163,15 @@ def plan(case):
                 raise ValueError('Unknown network role')
             queries.append(' | '.join([person['name'], person['role'], search['collection'],
                                        search['place'], search['years']]))
-    blocked = {h['query']: h for h in history if h['status'] == 'blocked'}
     result = dict(variants=forms, candidates=rows, history=history,
                   rejected=[c for c in candidates if c.get('id') in rejected],
-                  pending=[q for q in dict.fromkeys(queries) if q not in done and q not in blocked],
-                  retry=[h for q, h in blocked.items() if q not in done])
+                  pending=[q for q in dict.fromkeys(queries) if q not in latest or latest[q]['status'] in ('lead', 'conflict')],
+                  retry=[h for h in latest.values() if h['status'] == 'blocked'])
     # Choose one discriminating field, keeping unresolved conflicts visible.
     fields = ['birthplace', 'mother', 'father', 'spouse', 'year', 'occupation']
     different = [f for f in fields if len({fold(str(r['candidate'][f])) for r in rows
-                                           if r['candidate'].get(f)}) > 1]
-    result['check_next'] = next(iter(different or [f for f in fields if not target.get(f)]),
+                                           if known(r['candidate'].get(f))}) > 1]
+    result['check_next'] = next(iter(different or [f for f in fields if not known(target.get(f))]),
                                 'original record')
     result['record_to_check'] = {
         'birthplace': 'marriage file', 'mother': 'birth or baptism', 'father': 'birth or baptism',
@@ -176,15 +193,7 @@ def resume(path, entry=None):
         history.extend(json.loads(line) for line in log.read_text(encoding='utf-8').splitlines())
     if entry is None:
         return plan(case)
-    if entry.get('status') not in ('searched', 'found', 'blocked', 'rejected', 'transcribe',
-                                   'conflict', 'lead') or not all(
-            isinstance(entry.get(k), str) and entry[k].strip() for k in ('query', 'note')):
-        raise ValueError('Supply a query, status and explanatory note')
-    if entry['status'] == 'rejected' and not any(
-            c.get('id') == entry['query'] for c in case.get('candidates', [])):
-        raise ValueError('Rejection requires a known candidate ID')
     entry.setdefault('date', date.today().isoformat())
-    date.fromisoformat(entry['date'])
     history.append(entry)
     result = plan(case)
     if not log.exists():

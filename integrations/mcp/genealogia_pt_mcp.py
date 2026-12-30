@@ -92,7 +92,7 @@ TOOLS = [
                                           'aliases': {'type': 'array', 'items': {'type': 'string'}}}},
                 'request': {'type': 'object', 'required': ['language', 'place', 'years', 'event']},
                 **{key: {'type': 'array', 'items': {'type': 'object', 'required': fields}}
-                   for key, fields in {'candidates': ['name'], 'history': ['query', 'status'],
+                   for key, fields in {'candidates': ['name'], 'history': ['query', 'status', 'date', 'note'],
                                        'network': ['name', 'role'],
                                        'searches': ['collection', 'place', 'years']}.items()},
             }, 'additionalProperties': False,

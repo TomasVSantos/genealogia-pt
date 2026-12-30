@@ -35,6 +35,7 @@ def evaluate(people):
         best = rows[0]['name_similarity']
         tied = sum(r['name_similarity'] == best for r in rows) > 1
         position = next(i for i, r in enumerate(rows) if labels[id(r['candidate'])] == expected)
+        tied = tied and rows[position]['name_similarity'] == best
         totals['cases'] += 1
         totals['first'] += position == 0 and not tied
         totals['wrong_first'] += position != 0 and not tied

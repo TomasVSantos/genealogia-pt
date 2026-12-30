@@ -177,6 +177,6 @@ Não consulta arquivos nem decide parentescos.
 No [ensaio de pesquisa por nome](README.en.md#reproduce-the-name-retrieval-benchmark) usámos
 dados da [API dos Prémios Nobel](https://api.nobelprize.org/2.1/laureates?limit=1000).
 Entre 286 falecidos nascidos antes de 1900, houve 141 nomes de uso diferentes dos nomes completos.
-Em 134 pesquisas a pessoa certa ficou isolada em primeiro, em quatro ficou outra pessoa e em três
+Em 134 pesquisas a pessoa certa ficou isolada em primeiro, em cinco ficou outra pessoa e em dois
 houve empate. Em 139 ficou nos cinco primeiros. Estes dados ajudaram a afinar a leitura de iniciais.
 O ensaio não mede a capacidade de provar uma ligação familiar.

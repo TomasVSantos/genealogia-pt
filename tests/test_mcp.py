@@ -134,5 +134,13 @@ class PlannerIntegrationTests(unittest.TestCase):
         self.assertEqual(result['candidates'][0]['candidate']['id'], 'B')
 
 
+    def test_rejection_without_reason_or_date(self):
+        case = json.loads((ROOT / 'exemplos/pesquisa.json').read_text(encoding='utf-8'))
+        case['history'] = [{'status': 'rejected', 'query': 'A'}]
+        response, = converse([{'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call',
+                               'params': {'name': 'plan_research', 'arguments': case}}])
+        self.assertIn('error', response)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -186,7 +186,7 @@ Only deceased individuals born before 1900 with both names enter the pool. The f
 differing English known/full name pairs in string ID order are eligible. The ranker receives
 only the known name and shuffled full names. API IDs are reserved for evaluation. Ties count
 separately and a top-five hit must fit within five including ties. In the development run,
-134 of 141 queries ranked the correct person uniquely first among 286 names, four ranked a
-different person first and three tied. 139 were in the top five. Initial handling was refined
+134 of 141 queries ranked the correct person uniquely first among 286 names, five ranked a
+different person first and two tied. 139 were in the top five. Initial handling was refined
 during development on these data. This sample of public figures cannot estimate genealogical
 success rates or the reliability of parentage claims.
