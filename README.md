@@ -71,7 +71,7 @@ um próximo passo escrito — que é mais do que a maioria das árvores tem.
 | --- | --- |
 | [`metodo/`](metodo/) | O método em treze módulos. É o produto. |
 | [`PROTOCOLO.md`](PROTOCOLO.md) | Como o assistente trabalha: uma pergunta de cada vez, nenhuma cota inventada. |
-| [`fontes/`](fontes/) | 63 fontes portuguesas verificadas, com nível de leitura e data. |
+| [`fontes/`](fontes/) | 66 fontes portuguesas verificadas, com nível de leitura e data. |
 | [`casos/`](casos/) | Seis investigações reais, com as falhas incluídas. |
 | [`schemas/`](schemas/) | Esquemas JSON para fontes, pessoas, citações e diário. |
 | [`exemplos/`](exemplos/) | GEDCOM, transcrição, fichas e diário, para copiar. |
@@ -120,7 +120,7 @@ Não são exemplos inventados para ilustrar o método. São o trabalho de campo 
 
 ## As fontes, e o que significa «verificado»
 
-[`fontes/`](fontes/) tem 63 entradas: Torre do Tombo e DigitArq, os arquivos distritais, GeneaPT,
+[`fontes/`](fontes/) tem 66 entradas: Torre do Tombo e DigitArq, os arquivos distritais, GeneaPT,
 Tombo.pt, FamilySearch, Arquivo.pt, GERMIL, a Santa Casa de Lisboa, a Casa Comum, a Travessa e o
 DRABL da Madeira, os arquivos dos Açores, e os registos de passaportes.
 

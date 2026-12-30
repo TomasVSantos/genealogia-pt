@@ -5,16 +5,18 @@
     "region": "Portugal",
     "category": "Military",
     "url": "https://ahmgermil-exercito.defesa.gov.pt/",
-    "coverage": "Livros Mestres ou de matrícula, em particular dos séculos XVIII e XIX. O militar pode estar registado longe da naturalidade.",
-    "search": "Comece pelo corpo e unidade. Dentro da coleção PT/AHM/G/LM escolha a arma e o período. Experimente praça, posto, naturalidade e variantes do nome.",
-    "access": "O site atual pediu verificação de navegador (513). A referência foi lida numa captura do Arquivo.pt, sem acesso ao livro.",
+    "coverage": "Livros Mestres ou de matrícula, em particular dos séculos XVIII e XIX. O militar pode estar registado longe da naturalidade. A coleção inclui a série Corpos de Milícias.",
+    "search": "Comece pelo corpo e pela unidade. Dentro da coleção PT/AHM/G/LM, procure a arma e o período. Para milícias, a série é PT/AHM/G/LM/L. Experimente praça, posto, naturalidade e variantes do nome.",
+    "access": "A ficha da série abriu numa captura do Arquivo.pt. A consulta direta ao GERMIL devolveu HTTP 517 e não consegui consultar um livro da série.",
     "api": "Não foi confirmada uma API pública para esta consulta.",
-    "fallback": "Entregue ao AHM unidade, recrutamento estimado e filiação. Para um recruta sem unidade, comece nos recenseamentos militares municipais.",
-    "checked": "2026-12-29",
+    "fallback": "Indique ao AHM a unidade, a data aproximada de recrutamento e a filiação. Sem unidade conhecida, comece nos recenseamentos militares municipais. Para milícias, pesquise também pelo nome do regimento no catálogo geral do AHM.",
+    "checked": "2026-12-30",
     "level": "catalog",
-    "evidence": "A descrição preservada de 22/10/2021 identifica o AHM, o código da coleção e os grupos B, Infantaria, e E, Cavalaria.",
+    "evidence": "A descrição preservada da coleção identifica os grupos B, Infantaria, e E, Cavalaria. A ficha preservada em 6 de dezembro de 2025 identifica Corpos de Milícias como série PT/AHM/G/LM/L.",
     "links": [
       "https://arquivo.pt/noFrame/replay/20211022140747/https://ahmgermil-exercito.defesa.gov.pt/details?id=2413",
+      "https://arquivo.pt/noFrame/replay/20251206142332/https://ahmgermil-exercito.defesa.gov.pt/details?id=33",
+      "https://arquivo.pt/noFrame/replay/20251125010606/https://ahm-exercito.defesa.gov.pt/details?id=41787",
       "https://ahm-exercito.defesa.gov.pt/"
     ]
   },
@@ -32,6 +34,25 @@
     "checked": "2026-12-29",
     "level": "catalog",
     "evidence": "Subsérie PT/BCM-AH/30A/01/001-009, 1752 a 1858, quatro livros em papel. Há um nível específico para o Livro Mestre IV."
+  },
+  {
+    "id": "justificacoes-ultramarinas",
+    "name": "Juízo das Justificações Ultramarinas · Torre do Tombo",
+    "region": "Portugal",
+    "category": "Catalogs",
+    "url": "https://arquivo.pt/noFrame/replay/20220729003215/https://digitarq.arquivos.pt/details?id=4211646",
+    "coverage": "Secção PT/TT/JIM-JJU, do século XVIII a 1833. Inclui processos de habilitação a heranças de pessoas falecidas no ultramar. As petições podem indicar parentescos e os processos podem reunir depoimentos, certidões paroquiais e testamentos.",
+    "search": "Escolha a série pelo território. Na série Brasil, PT/TT/JIM-JJU/002, consulte na ficha da série a lista de maços, ordenada pelo primeiro nome do justificante ou habilitante.",
+    "access": "As descrições da secção e da série Brasil foram lidas em capturas do Arquivo.pt. A ligação antiga da secção redirecionou para uma ficha que ficou em «A atualizar dados».",
+    "api": "Não foi confirmada uma API pública para esta consulta.",
+    "fallback": "Se a ficha atual não abrir, use a descrição preservada para identificar a série e o maço. Peça à Torre do Tombo a referência do processo com o nome do habilitante, o território e as datas aproximadas.",
+    "checked": "2026-12-30",
+    "level": "catalog",
+    "evidence": "Li as fichas da secção PT/TT/JIM-JJU e da série Brasil PT/TT/JIM-JJU/002. A última descreve 528 maços e explicita a ordenação pelo primeiro nome. A verificação ficou pelas descrições arquivísticas.",
+    "links": [
+      "https://arquivo.pt/noFrame/replay/20230218150702/http://digitarq.arquivos.pt/details?id=4212175",
+      "https://digitarq.arquivos.pt/"
+    ]
   },
   {
     "id": "fermedo",
@@ -67,6 +88,24 @@
     "evidence": "Observei os sinais n.º 1103 de 1790 e n.º 708 de 1791, este com um pequeno objeto e uma fita.",
     "links": [
       "https://scml.pt/cultura/arquivo-historico/"
+    ]
+  },
+  {
+    "id": "saidas-roda-porto",
+    "name": "Casa da Roda do Porto · Saídas",
+    "region": "Porto",
+    "category": "Catalogs",
+    "url": "https://arquivo.pt/noFrame/replay/20230317005959/https://pesquisa.adporto.arquivos.pt/details?id=1453257",
+    "coverage": "Série PT/ADPRT/ACD/CRPRT/AE/003 do Arquivo Distrital do Porto, de 1689 a 1930. Regista a saída de crianças do edifício da Roda para as casas das amas de fora.",
+    "search": "Localize o livro pela data aproximada da saída. Se souber o nome da ama, procure o índice onomástico no livro. No livro n.º 157, o índice das amas está nos fólios 1v a 8.",
+    "access": "A ficha preservada assinala uma representação digital. O visualizador preservado lista os ficheiros. A ligação antiga da ficha redireciona para a pesquisa geral do DigitArq.",
+    "api": "Não foi confirmada uma API pública para esta consulta.",
+    "fallback": "Pesquise o código da série ou do livro no DigitArq. Se não chegar à imagem, peça ao Arquivo Distrital do Porto a referência do assento, indicando a data aproximada e o nome da criança ou da ama que já conhece.",
+    "checked": "2026-12-30",
+    "level": "catalog",
+    "evidence": "Li a descrição do livro PT/ADPRT/ACD/CRPRT/AE/003/0258, que abrange 10 de novembro de 1814 a 15 de janeiro de 1815. A ficha indica a cota A/18/1/3 - 16 e localiza o índice das amas. A verificação ficou pela ficha.",
+    "links": [
+      "https://digitarq.arquivos.pt/"
     ]
   },
   {

@@ -2999,10 +2999,12 @@ Nível de leitura: `imagem` (leu-se a digitalização), `registo` (índice ou tr
 
 | id | Fonte | Região | Nível | Verificada |
 | --- | --- | --- | --- | --- |
-| `germil` | [GERMIL · Arquivo Histórico Militar](https://ahmgermil-exercito.defesa.gov.pt/) | Portugal | `catálogo` | 2026-12-29 |
+| `germil` | [GERMIL · Arquivo Histórico Militar](https://ahmgermil-exercito.defesa.gov.pt/) | Portugal | `catálogo` | 2026-12-30 |
 | `marinha` | [Arquivo Histórico da Marinha · Archeevo](https://arquivohistorico.marinha.pt/details?id=41092) | Portugal | `catálogo` | 2026-12-29 |
+| `justificacoes-ultramarinas` | [Juízo das Justificações Ultramarinas · Torre do Tombo](https://arquivo.pt/noFrame/replay/20220729003215/https://digitarq.arquivos.pt/details?id=4211646) | Portugal | `catálogo` | 2026-12-30 |
 | `fermedo` | [Cartório Notarial de Fermedo](https://arquivo.pt/noFrame/replay/20220729000805/https://digitarq.adavr.arquivos.pt/details?id=1076296) | Aveiro | `catálogo` | 2026-12-29 |
 | `scml` | [Santa Casa de Lisboa · sinais de expostos](https://scml.pt/cultura/arquivo-historico/sinais-de-expostos/) | Lisboa | `imagem` | 2026-12-29 |
+| `saidas-roda-porto` | [Casa da Roda do Porto · Saídas](https://arquivo.pt/noFrame/replay/20230317005959/https://pesquisa.adporto.arquivos.pt/details?id=1453257) | Porto | `catálogo` | 2026-12-30 |
 | `gisa-porto` | [Arquivo Municipal do Porto · GISA](https://gisaweb.cm-porto.pt/) | Porto | `catálogo` | 2026-12-29 |
 | `archeevo` | [Arquivo Municipal Alfredo Pimenta · Archeevo](https://archeevo.amap.pt/) | Braga | `catálogo` | 2026-12-29 |
 | `casa-comum` | [Casa Comum · Diário de Lisboa](https://casacomum.org/arquivos?set=e_529) | Lisboa | `imagem` | 2026-12-29 |
@@ -3035,6 +3037,7 @@ Nível de leitura: `imagem` (leu-se a digitalização), `registo` (índice ou tr
 | `ad-viseu` | [Arquivo Distrital de Viseu](https://digitarq.arquivos.pt/documentDetails/3dfac57c70d5437598ad721d3d5d8a51) | Viseu | `imagem` | 2026-12-29 |
 | `tombo-pt` | [Tombo.pt](https://tombo.pt/) | Portugal | `catálogo` | 2026-12-29 |
 | `passaportes` | [Registos de passaportes · Governo Civil de Lisboa (ANTT)](https://digitarq.arquivos.pt/details?id=5782943) | Portugal | `catálogo` | 2026-12-29 |
+| `passaportes-aveiro` | [Registos de passaportes · Governo Civil de Aveiro](https://arquivo.pt/noFrame/replay/20200621084856/https://digitarq.adavr.arquivos.pt/details?id=1314159) | Aveiro | `catálogo` | 2026-12-30 |
 | `crav` | [CRAV · pedidos de reprodução da rede DGLAB](https://crav.arquivos.pt/) | Portugal | `informação` | 2026-12-29 |
 | `museu-imigracao` | [Museu da Imigração do Estado de São Paulo](https://museudaimigracao.org.br/) | Brasil | `informação` | 2026-12-29 |
 | `purl` | [Biblioteca Nacional Digital (bloqueado)](https://purl.pt/) | Portugal | `bloqueado` | 2026-12-29 |
@@ -3054,7 +3057,7 @@ Nível de leitura: `imagem` (leu-se a digitalização), `registo` (índice ou tr
 | `caop` | [Carta Administrativa Oficial de Portugal](https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop) | Portugal | `informação` | 2026-12-29 |
 | `geneapt` | [GeneaPT · registos paroquiais e civis](https://paroquiais.genea.pt/pt/) | Portugal | `registo` | 2026-12-29 |
 | `nos-portugueses` | [NÓS Portugueses](https://nosportugueses.pt/pt) | Portugal | `catálogo` | 2026-12-29 |
-| `familysearch` | [FamilySearch · catálogo e coleções](https://www.familysearch.org/pt/search/catalog) | Portugal | `informação` | 2026-12-29 |
+| `familysearch` | [FamilySearch · catálogo e coleções](https://www.familysearch.org/pt/search/catalog) | Portugal | `informação` | 2026-12-30 |
 | `geneall` | [Geneall · fórum e índices](https://geneall.net/pt/) | Portugal | `informação` | 2026-12-29 |
 | `registo-civil` | [Registo civil · certidões e conservatórias](https://www.gov.pt/servicos/pedir-uma-certidao-de-nascimento) | Portugal | `informação` | 2026-12-29 |
 | `mapa-conservatorias` | [Mapa de freguesias e conservatórias](https://tombo.pt/conteudo/mapa-de-freguesias-conservatorias-do-registo-civil-de-lisboa-porto-e-vila-nova-de-gaia) | Portugal | `informação` | 2026-12-29 |

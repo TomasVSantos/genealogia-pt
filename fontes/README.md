@@ -1,6 +1,6 @@
 # Fontes
 
-Sessenta e três entradas verificadas, organizadas por alcance. Não é uma lista de ligações: cada
+Sessenta e seis entradas verificadas, organizadas por alcance. Não é uma lista de ligações: cada
 entrada diz **o que cobre**, **como se pesquisa**, **o que impede o acesso**, **o que fazer quando
 falha**, e **o que se conseguiu ler na data da verificação**.
 
@@ -10,9 +10,9 @@ falha**, e **o que se conseguiu ler na data da verificação**.
 | --- | --- | --- |
 | [`nacional.json`](nacional.json) | Instituições e plataformas de âmbito nacional | 14 |
 | [`distritos.json`](distritos.json) | Arquivos distritais e agregadores | 19 |
-| [`colecoes.json`](colecoes.json) | Fundos e colecções específicas, por tema ou região | 16 |
+| [`colecoes.json`](colecoes.json) | Fundos e colecções específicas, por tema ou região | 18 |
 | [`ilhas.json`](ilhas.json) | Madeira e Açores | 7 |
-| [`emigracao.json`](emigracao.json) | Passaportes, reprodução, destinos | 7 |
+| [`emigracao.json`](emigracao.json) | Passaportes, reprodução, destinos | 8 |
 
 ## Os campos
 

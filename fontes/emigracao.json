@@ -19,6 +19,26 @@
     ]
   },
   {
+    "id": "passaportes-aveiro",
+    "name": "Registos de passaportes · Governo Civil de Aveiro",
+    "region": "Aveiro",
+    "category": "Emigration",
+    "url": "https://arquivo.pt/noFrame/replay/20200621084856/https://digitarq.adavr.arquivos.pt/details?id=1314159",
+    "coverage": "Série PT/ADAVR/AC/GCAVR/H-D/001, de 1882 a 1966. Segundo o Arquivo Distrital de Aveiro, os registos de emissão passaram a incluir a fotografia do requerente a partir de 19 de agosto de 1927.",
+    "search": "Comece pelo índice nominal publicado pelo Arquivo Distrital de Aveiro. Use o livro e o número do registo para localizar a imagem no DigitArq. Sem resultado no índice, procure o volume pela data na ficha da série.",
+    "access": "A nota institucional preservada dá acesso ao índice de 121 381 registos, relativo a 71 livros digitalizados. A ficha preservada do livro n.º 58 assinala representação digital e lista registos individuais.",
+    "api": "Não foi confirmada uma API pública para esta consulta.",
+    "fallback": "Se o visualizador não abrir, procure o código do livro no DigitArq ou peça a reprodução ao Arquivo Distrital de Aveiro. Indique a referência, a data e o número do registo, se o tiver.",
+    "checked": "2026-12-30",
+    "level": "catalog",
+    "evidence": "Li a descrição da série e a do livro n.º 58, PT/ADAVR/AC/GCAVR/H-D/001/0047, de dezembro de 1927 a janeiro de 1929. A nota do arquivo confirma a data de introdução das fotografias e o alcance do índice.",
+    "links": [
+      "https://arquivo.pt/noFrame/replay/20240126185943/https://adavr.dglab.gov.pt/2022/11/14/indice-do-registo-de-passaportes-emitidos-pelo-governo-civil-de-aveiro-1882-1966/",
+      "https://arquivo.pt/noFrame/replay/20250307214552/http://digitarq.adavr.arquivos.pt/details?id=1314206",
+      "https://digitarq.arquivos.pt/"
+    ]
+  },
+  {
     "id": "crav",
     "name": "CRAV · pedidos de reprodução da rede DGLAB",
     "region": "Portugal",

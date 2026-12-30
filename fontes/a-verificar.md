@@ -34,13 +34,13 @@ em [`nacional.json`](nacional.json) nem nos outros ficheiros.
 
 ## Outros fundos
 
-- **Casa Pia de Lisboa** e as rodas dos expostos fora de Lisboa.
+- **Casa Pia de Lisboa** e outras rodas dos expostos fora de Lisboa e do Porto.
 - **Misericórdias** distritais: livros de expostos, testamentos, irmandades.
 - **Arquivos municipais** sem Archeevo: muitos têm apenas um inventário em PDF.
 - **Fundos notariais**: escrituras de compra, testamentos, procurações e inventários. São a fonte
   mais subaproveitada da genealogia portuguesa.
 - **Imprensa local**: participações de falecimento, embarques, feiras, listas de emigrantes.
-- **Registos de passaportes** nos governos civis de distritos além de Lisboa.
+- **Registos de passaportes** nos governos civis de outros distritos além de Lisboa e Aveiro.
 - **Arquivo Histórico do Ministério dos Negócios Estrangeiros**: registos consulares.
 
 ## Como fechar uma linha desta lista

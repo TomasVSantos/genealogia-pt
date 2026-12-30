@@ -11,19 +11,22 @@ cobertura, como pesquisar, o que impede o acesso e a alternativa, está em `font
 | `memorias-paroquiais` | Memórias Paroquiais 1758 | Portugal | `registo` | PT/TT/MPRQ/42/61; útil para oragos, termos e anexas. |
 | `geneapt` | GeneaPT | Portugal | `registo` | Fichas de assentos com filiação; confiança indica origem, não correção. |
 | `nos-portugueses` | NÓS Portugueses | Portugal | `catálogo` | Mapa de freguesias com ligação ao visualizador. |
-| `familysearch` | FamilySearch | Portugal | `informação` | Colecções por distrito; algumas imagens só em centro de história familiar. |
+| `familysearch` | FamilySearch | Portugal | `informação` | Coleções por distrito; «Texto completo» pesquisa transcrições automáticas de algumas coleções. |
 | `arquivo-pt` | Arquivo.pt | Portugal | `registo` | `textsearch` e `noFrame/replay` para páginas que hoje não abrem. |
 | `crav` | CRAV | Portugal | `informação` | Pedidos de reprodução da rede DGLAB. |
 | `passaportes` | Registos de passaportes (ANTT) | Portugal | `catálogo` | Indexados item a item: requerente, destino, número. |
+| `passaportes-aveiro` | Registos de passaportes do Governo Civil de Aveiro | Aveiro | `catálogo` | Índice nominal; fotografias a partir de 19 de agosto de 1927. |
 | `museu-imigracao` | Museu da Imigração SP | Brasil | `informação` | Hospedaria dos Imigrantes; base de dados não verificada. |
 | `travessa` | Travessa (ABM) | Madeira | `catálogo` | Pesquisa integrada; inclui processos de passaportes. |
 | `drabl` | DRABL | Madeira | `catálogo` | Casamentos 1539–1911 e civis 1911–1962; aviso: pós-1860 não conferido. |
 | `acores-portal` | Arquivos dos Açores | Açores | `bloqueado` | Desafio de segurança; acesso por navegador. |
 | `bparpd` | BPARPD (Ponta Delgada) | Açores | `bloqueado` | Desafio de segurança. |
+| `saidas-roda-porto` | Casa da Roda do Porto · Saídas | Porto | `catálogo` | Procure pelo ano da saída ou pelo nome da ama no índice do livro. |
 | `scml` | Santa Casa de Lisboa | Lisboa | `imagem` | Sinais de expostos; leitura de fotografia na página. |
 | `casa-comum` | Casa Comum | Lisboa | `imagem` | Diário de Lisboa; reutilização pode exigir autorização. |
 | `hemeroteca` | Hemeroteca Digital | Lisboa | `bloqueado` | 403 em duas tentativas. |
-| `germil` | GERMIL (Arquivo Histórico Militar) | Portugal | `catálogo` | Archeevo; livros mestres. |
+| `justificacoes-ultramarinas` | Juízo das Justificações Ultramarinas | Portugal | `catálogo` | Habilitações a heranças; na série Brasil, procure pelo primeiro nome do habilitante. |
+| `germil` | GERMIL (Arquivo Histórico Militar) | Portugal | `catálogo` | Livros Mestres; Corpos de Milícias em `PT/AHM/G/LM/L`. |
 | `marinha` | Arquivo Histórico da Marinha | Portugal | `catálogo` | Archeevo. |
 | `gisa-porto` | Arquivo Municipal do Porto | Porto | `catálogo` | GISA. |
 | `archeevo` | Arquivo Municipal Alfredo Pimenta | Braga | `catálogo` | Archeevo de Guimarães. |

@@ -508,7 +508,7 @@ def sources_page(shell: str, sources: list[dict]) -> str:
 </section>
 '''
     return page(shell, title='Fontes verificadas · Caderneta',
-                  description='63 fontes portuguesas verificadas com nível de leitura: Torre do Tombo, '
+                  description=f'{len(sources)} fontes portuguesas verificadas com nível de leitura: Torre do Tombo, '
                             'DigitArq, GeneaPT, Tombo.pt, arquivos distritais, ilhas, emigração.',
                   body=body, depth=1)
 
@@ -577,7 +577,7 @@ def start_page(shell: str, characters: int) -> str:
                   body=body, depth=1)
 
 
-def guide_page(shell: str, characters: int) -> str:
+def guide_page(shell: str, characters: int, source_count: int) -> str:
     body = f'''
 <section class="wrap doc narrow">
   <p class="breadcrumb"><a href="../index.html">Início</a> › Guia</p>
@@ -617,7 +617,7 @@ def guide_page(shell: str, characters: int) -> str:
     <li>Parte II — O protocolo, e o bloco que se manda ao assistente.</li>
     <li>Parte III — Os seis casos.</li>
     <li>Parte IV — Exemplos: transcrição, diário, citação.</li>
-    <li>Parte V — Tabela das 63 fontes verificadas, com nível e data.</li>
+    <li>Parte V — Tabela das {source_count} fontes verificadas, com nível e data.</li>
   </ul>
 </section>
 '''
@@ -808,7 +808,7 @@ def build(destination: Path = DOCS) -> dict:
     guide = guide_markdown()
     emit('index.html', home(shell, sources))
     emit('comecar/index.html', start_page(shell, len(guide)))
-    emit('guia/index.html', guide_page(shell, len(guide)))
+    emit('guia/index.html', guide_page(shell, len(guide), len(sources)))
     emit('sobre/index.html', about_page(shell, sources))
     emit('fontes/index.html', sources_page(shell, sources))
     emit('en/index.html', english_home_page(shell, sources))

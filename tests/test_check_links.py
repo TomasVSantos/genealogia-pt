@@ -71,7 +71,7 @@ class Proposal(unittest.TestCase):
 class NoNetwork(unittest.TestCase):
     def test_plan_makes_no_requests_and_does_not_change_data(self):
         before = [dict(source) for source in cl.collect()]
-        self.assertEqual(63, len(before))
+        self.assertEqual(66, len(before))
         self.assertTrue(all(source['url'].startswith('http') for source in before))
 
         fake = lambda url: (403, {}, '')  # noqa: E731
