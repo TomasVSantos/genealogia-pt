@@ -107,7 +107,7 @@ Full directory, with coverage and access notes: [`referencias/fontes.md`](refere
 - **Dispensations and marriage qualifications** — diocesan archives; they describe kinship in
   writing, with the common ancestors named.
 
-## Where to go next — the thirteen modules
+## Where to go next — the fourteen modules
 
 One row per module. Open the one that matches the person's situation.
 
@@ -126,6 +126,7 @@ One row per module. Open the one that matches the person's situation.
 | 10 | Following someone who left the country | [10-emigrantes](../../metodo/10-emigrantes.md) |
 | 11 | Madeira and the Azores, which have their own paths | [11-ilhas](../../metodo/11-ilhas.md) |
 | 12 | One hour, ten steps, no theory | [12-roteiro](../../metodo/12-roteiro.md) |
+| 13 | Foreign origins, variants, associates and competing identities | [13-imigrantes](../../metodo/13-imigrantes.md) |
 
 Found an archive that is not in the directory? [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md) says
 which file it belongs in and what the record has to contain; the issue form asks for the same two
@@ -171,3 +172,8 @@ from the repository root. Keep the output private. For a custom implementation, 
 - [`referencias/fontes.md`](referencias/fontes.md) — the source directory in table form.
 - [`referencias/paleografia.md`](referencias/paleografia.md) — letter confusions, months, formulas,
   Latin.
+
+When an origin abroad appears, follow module 13. Ask for the earliest linked event in Portugal
+if missing. Keep aliases as queries, compare competing families and check the most discriminating
+record first. Use plan_research when available with deceased subjects only. Review prior attempts
+before suggesting another search. Never promote a ranked lead to the tree.

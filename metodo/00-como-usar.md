@@ -34,7 +34,7 @@ Abre estes ficheiros, por esta ordem:
 
 1. AGENTS.md — as regras, e onde está a verdade.
 2. PROTOCOLO.md — como falar comigo.
-3. metodo/README.md — o método e o índice dos treze módulos.
+3. metodo/README.md — o método e o índice dos catorze módulos.
 4. skills/genealogia-pt/SKILL.md — a competência, se fores um agente com acesso a ficheiros.
 
 Com acesso a ficheiros em bruto, troca o endereço por

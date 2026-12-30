@@ -83,7 +83,7 @@ corrigir este documento. É para isso que serve um repositório.
 
 ## O que muda no método
 
-O método dos treze módulos aplica-se igual. Três adaptações:
+O método dos catorze módulos aplica-se igual. Três adaptações:
 
 1. **Comece pelo índice, não pelo livro.** Nas ilhas há índices por nome que no continente não
    existem. Inverta a ordem: índice → ficha → livro.

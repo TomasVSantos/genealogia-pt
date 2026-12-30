@@ -41,7 +41,7 @@ Abre estes ficheiros, por esta ordem:
 
 1. AGENTS.md — as regras, e onde está a verdade.
 2. PROTOCOLO.md — como falar comigo.
-3. metodo/README.md — o método e o índice dos treze módulos.
+3. metodo/README.md — o método e o índice dos catorze módulos.
 4. skills/genealogia-pt/SKILL.md — a competência, se fores um agente com acesso a ficheiros.
 
 Com acesso a ficheiros em bruto, troca o endereço por
@@ -66,7 +66,7 @@ um próximo passo escrito — que é mais do que a maioria das árvores tem.
 
 | Diretório | O que é |
 | --- | --- |
-| [`metodo/`](metodo/) | O método em treze módulos. É o produto. |
+| [`metodo/`](metodo/) | O método em catorze módulos. É o produto. |
 | [`PROTOCOLO.md`](PROTOCOLO.md) | Como o assistente trabalha: uma pergunta de cada vez, nenhuma cota inventada. |
 | [`fontes/`](fontes/) | 66 fontes portuguesas verificadas, com nível de leitura e data. |
 | [`casos/`](casos/) | Seis investigações reais, com as falhas incluídas. |
@@ -78,7 +78,7 @@ um próximo passo escrito — que é mais do que a maioria das árvores tem.
 | [`docs/`](docs/) | O sítio publicado no GitHub Pages (gerado). |
 | [`launch/`](launch/) | Metadados, imagem social e anúncios. Ainda não publicados. |
 
-## O método em treze módulos
+## O método em catorze módulos
 
 Cada módulo resolve um problema concreto, e nenhum deles é «pedir à IA para fazer a árvore».
 
@@ -97,6 +97,7 @@ Cada módulo resolve um problema concreto, e nenhum deles é «pedir à IA para 
 | 10 | [Emigrantes](metodo/10-emigrantes.md) | Seguir quem saiu do país. |
 | 11 | [Ilhas](metodo/11-ilhas.md) | Madeira e Açores, que têm índices melhores do que o continente. |
 | 12 | [O primeiro passo, hoje](metodo/12-roteiro.md) | Uma hora, dez passos, sem teoria. |
+| 13 | [Imigrantes](metodo/13-imigrantes.md) | Como descobrir a terra de origem de quem chegou a Portugal? |
 
 ## Casos reais
 
@@ -166,3 +167,16 @@ novo e trata fontes portuguesas.
 
 Código e texto sob [licença MIT](LICENSE). As imagens de arquivo citadas pertencem aos respetivos
 detentores e **não** são redistribuídas.
+
+## Pesquisa internacional
+
+Siga o [percurso dos imigrantes](metodo/13-imigrantes.md) e experimente a
+[ficha fictícia](exemplos/README.md). O planeador local ordena pistas fornecidas pela pessoa.
+Não consulta arquivos nem decide parentescos.
+
+No [ensaio de pesquisa por nome](README.en.md#reproduce-the-name-retrieval-benchmark) usámos
+dados da [API dos Prémios Nobel](https://api.nobelprize.org/2.1/laureates?limit=1000).
+Entre 286 falecidos nascidos antes de 1900, houve 141 nomes de uso diferentes dos nomes completos.
+Em 134 pesquisas a pessoa certa ficou isolada em primeiro, em quatro ficou outra pessoa e em três
+houve empate. Em 139 ficou nos cinco primeiros. Estes dados ajudaram a afinar a leitura de iniciais.
+O ensaio não mede a capacidade de provar uma ligação familiar.

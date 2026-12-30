@@ -34,8 +34,8 @@ LIMIT_MARKERS = (
 
 
 class MethodTests(unittest.TestCase):
-    def test_thirteen_modules_exist(self):
-        self.assertEqual(13, len(MODULES), [m.name for m in MODULES])
+    def test_fourteen_modules_exist(self):
+        self.assertEqual(14, len(MODULES), [m.name for m in MODULES])
 
     def test_modules_have_title_and_length(self):
         for file in MODULES:
@@ -204,9 +204,9 @@ class ProtocolTests(unittest.TestCase):
     def test_skill_points_to_the_protocol(self):
         self.assertIn('../../PROTOCOLO.md', self.SKILL.read_text(encoding='utf-8'))
 
-    def test_routing_table_has_the_thirteen_modules(self):
+    def test_routing_table_has_the_fourteen_modules(self):
         skill = self.SKILL.read_text(encoding='utf-8')
-        self.assertEqual([f'{number:02d}' for number in range(13)],
+        self.assertEqual([f'{number:02d}' for number in range(14)],
                          re.findall(r'^\| (\d\d) \|', skill, re.M))
         for module in MODULES:
             with self.subTest(module=module.name):

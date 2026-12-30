@@ -40,7 +40,7 @@ Open these files, in this order:
 
 1. AGENTS.md — the rules, and where the truth lives.
 2. PROTOCOLO.md — how to talk to me.
-3. metodo/README.md — the method and the index of the thirteen modules.
+3. metodo/README.md — the method and the index of the fourteen modules.
 4. skills/genealogia-pt/SKILL.md — the skill, if you are an agent with file access.
 
 With raw file access, replace the address with
@@ -66,7 +66,7 @@ written next step — which is more than most trees have.
 
 | Directory | What it is |
 | --- | --- |
-| [`metodo/`](metodo/) | The method in thirteen modules, in European Portuguese. |
+| [`metodo/`](metodo/) | The method in fourteen modules, in European Portuguese. |
 | [`metodo/en/`](metodo/en/) | English working editions of every module. |
 | [`PROTOCOLO.md`](PROTOCOLO.md) | How the assistant works: one question at a time, no invented call numbers. |
 | [`fontes/`](fontes/) | 66 verified Portuguese sources, with access level and check date. |
@@ -162,3 +162,31 @@ written anew and deals with Portuguese sources.
 
 Code and text under the [MIT licence](LICENSE). Archive images referenced here belong to their
 holders and are **not** redistributed.
+
+## International people search
+
+Start with the [immigration guide and local example](metodo/en/13-imigrantes.md).
+The offline planner compares supplied candidates and prepares queries. It cannot retrieve
+archive records or establish family relationships.
+
+### Reproduce the name retrieval benchmark
+
+Use the [Nobel Prize API](https://api.nobelprize.org/2.1/laureates?limit=1000)
+under its [terms](https://www.nobelprize.org/about/terms-of-use-for-api-nobelprize-org-and-data-nobelprize-org/).
+The two pages below covered 1,028 entries at the time of testing. Follow pagination if it changes.
+
+```bash
+mkdir -p .scratch
+curl -fsSL 'https://api.nobelprize.org/2.1/laureates?limit=1000' -o .scratch/page1
+curl -fsSL 'https://api.nobelprize.org/2.1/laureates?offset=1000&limit=1000' -o .scratch/page2
+python tools/benchmark.py .scratch/page1 .scratch/page2
+```
+
+Only deceased individuals born before 1900 with both names enter the pool. The first 150
+differing English known/full name pairs in string ID order are eligible. The ranker receives
+only the known name and shuffled full names. API IDs are reserved for evaluation. Ties count
+separately and a top-five hit must fit within five including ties. In the development run,
+134 of 141 queries ranked the correct person uniquely first among 286 names, four ranked a
+different person first and three tied. 139 were in the top five. Initial handling was refined
+during development on these data. This sample of public figures cannot estimate genealogical
+success rates or the reliability of parentage claims.

@@ -1,0 +1,14 @@
+{
+  "deceased": true,
+  "target": {
+    "name": "João Frederico Müller", "languages": ["de", "fr", "la"],
+    "aliases": ["João Frederico Miler"], "year": 1860, "margin": 2, "mother": "Ana"
+  },
+  "candidates": [
+    {"id": "A", "name": "João Frederico Müller", "year": 1860, "mother": "Rosa"},
+    {"id": "B", "name": "Johann Friedrich Mueller", "year": 1861, "mother": "Ana"}
+  ],
+  "network": [{"name": "Maria Müller", "role": "sibling"}],
+  "searches": [{"collection": "Casamentos", "place": "Lisboa", "years": "1888–1892"}],
+  "request": {"language": "pt", "event": "o casamento", "place": "Lisboa", "years": "1888–1892"}
+}

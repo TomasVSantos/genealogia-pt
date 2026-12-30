@@ -31,7 +31,7 @@ leads. The list of leads is useful: it is tomorrow's work.
 
 `bloqueado` is not a defeat. It is a result. Whoever comes next saves half an hour.
 
-## The thirteen modules
+## The fourteen modules
 
 | # | Module | Answers |
 | --- | --- | --- |
@@ -48,6 +48,7 @@ leads. The list of leads is useful: it is tomorrow's work.
 | 10 | [Emigrants](10-emigrantes.md) | Following someone who left the country. |
 | 11 | [Islands](11-ilhas.md) | Madeira and the Azores, which have better indexes. |
 | 12 | [The first hour](12-roteiro.md) | One hour, ten steps, no theory. |
+| 13 | [Immigrants](13-imigrantes.md) | Where did someone who settled in Portugal come from? |
 
 ## Vocabulary
 

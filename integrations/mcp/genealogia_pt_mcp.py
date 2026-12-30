@@ -33,6 +33,9 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from tools.research import plan
+
 PROTOCOL_VERSION = '2025-06-18'
 NAME = 'genealogia-pt'
 
@@ -74,6 +77,28 @@ def _modules() -> list[dict[str, str]]:
 
 TOOLS = [
     {
+        'name': 'plan_research',
+        'title': 'Plan a search for a deceased person',
+        'description': 'Offline leads only. Include only deceased people. Compare candidates, '
+                       'expand names, plan associate searches and draft an archive request. '
+                       'See module 13 for fields. No records retrieved or files written.',
+        'inputSchema': {
+            'type': 'object', 'required': ['deceased', 'target'],
+            'properties': {
+                'deceased': {'const': True},
+                'target': {'type': 'object', 'required': ['name'],
+                           'properties': {'name': {'type': 'string'},
+                                          'languages': {'type': 'array', 'items': {'type': 'string'}},
+                                          'aliases': {'type': 'array', 'items': {'type': 'string'}}}},
+                'request': {'type': 'object', 'required': ['language', 'place', 'years', 'event']},
+                **{key: {'type': 'array', 'items': {'type': 'object', 'required': fields}}
+                   for key, fields in {'candidates': ['name'], 'history': ['query', 'status'],
+                                       'network': ['name', 'role'],
+                                       'searches': ['collection', 'place', 'years']}.items()},
+            }, 'additionalProperties': False,
+        },
+    },
+    {
         'name': 'list_sources',
         'title': 'List verified sources',
         'description': 'List the verified Portuguese sources, with reading level and date. '
@@ -114,7 +139,7 @@ TOOLS = [
     {
         'name': 'list_modules',
         'title': 'List method modules',
-        'description': 'List the thirteen method modules, with title and path.',
+        'description': 'List the fourteen method modules, with title and path.',
         'inputSchema': {'type': 'object', 'properties': {}, 'additionalProperties': False},
     },
     {
@@ -243,6 +268,7 @@ def tool_get_case(args: dict[str, Any]) -> dict[str, Any]:
 
 
 HANDLERS = {
+    'plan_research': lambda args: _text(json.dumps(plan(args), ensure_ascii=False)),
     'list_sources': tool_list_sources,
     'get_source': tool_get_source,
     'search_sources': tool_search_sources,

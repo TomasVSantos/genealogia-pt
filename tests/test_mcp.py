@@ -124,5 +124,15 @@ class MCPTests(unittest.TestCase):
         self.assertEqual([{'jsonrpc': '2.0', 'id': 2, 'result': {}}], responses[3:])
 
 
+class PlannerIntegrationTests(unittest.TestCase):
+    def test_read_only_plan(self):
+        case = json.loads((ROOT / 'exemplos/pesquisa.json').read_text(encoding='utf-8'))
+        response, = converse([{'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call',
+                               'params': {'name': 'plan_research', 'arguments': case}}])
+        result = json.loads(response['result']['content'][0]['text'])
+        self.assertEqual(result['check_next'], 'mother')
+        self.assertEqual(result['candidates'][0]['candidate']['id'], 'B')
+
+
 if __name__ == '__main__':
     unittest.main()

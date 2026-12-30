@@ -98,6 +98,31 @@ mulher e filho, e é assim que deve ficar.</li>
 </ol>
 <p>O segundo caso é o teste mais importante do gerador: se ele inventar um pai para preencher a família,
 está errado.</p>
+<h2>Pesquisa internacional</h2>
+<p>A <a href="pesquisa.json">ficha fictícia</a> mostra duas pessoas com nomes parecidos. O planeador sugere ler
+a filiação no nascimento ou batismo. Para experimentar no computador, a partir da raiz do projeto,</p>
+<pre><code class="language-bash">mkdir -p private
+cp exemplos/pesquisa.json private/caso.json
+python tools/research.py private/caso.json
+</code></pre>
+<p>Trabalhe apenas com falecidos, incluindo as testemunhas. A declaração <code>deceased</code> abrange toda a
+ficha. A pasta <code>private</code> fica fora do Git. O diário é texto simples no disco. Guarde-o com a ficha
+e proteja as cópias. Nunca ponha dados familiares na pasta de exemplos, que é publicada no sítio.</p>
+<p>Copie uma pesquisa de <code>pending</code> para <code>query</code> num ficheiro <code>private/nota.json</code>. Exemplo fictício,</p>
+<pre><code class="language-json">{&quot;query&quot;:&quot;João Frederico Müller | Casamentos | Lisboa | 1888–1892&quot;,&quot;status&quot;:&quot;blocked&quot;,&quot;note&quot;:&quot;O visualizador não abriu.&quot;}
+</code></pre>
+<pre><code class="language-bash">python tools/research.py private/caso.json --record private/nota.json
+python tools/research.py private/caso.json
+</code></pre>
+<p>Cada nota recebe uma data e fica em <code>private/caso.json.jsonl</code>. Use <code>searched</code> para uma pesquisa
+concluída, <code>found</code> para um resultado, <code>blocked</code> para voltar a tentar, <code>transcribe</code> para uma imagem
+pendente, <code>conflict</code> para uma divergência e <code>lead</code> para uma pista. Para retirar um candidato da
+comparação use <code>rejected</code> com o identificador único em <code>query</code> e explique a razão em <code>note</code>.
+Conserve a fonte, o nível de leitura e a transcrição com o facto a que dizem respeito.</p>
+<p>As línguas dos nomes são <code>pt es fr en de it la</code>. Há um pequeno vocabulário de nomes próprios
+e uma conversão parcial do cirílico. Acrescente leituras fonéticas, outros alfabetos e nomes de
+casamento em <code>aliases</code>. Os papéis da rede são <code>sibling godparent witness neighbour employer companion compatriot</code>. Para um rascunho use <code>request</code> com o ato já escrito na língua escolhida
+(português, espanhol, francês, inglês, italiano ou alemão). O programa não envia pedidos.</p>
 </section>
 </main>
 <footer class="site">

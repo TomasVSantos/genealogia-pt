@@ -43,7 +43,8 @@ localização.
 | `list_sources` | `region?`, `level?` | Lista com identificador, região, nível e data. |
 | `get_source` | `id` | Ficha completa: cobertura, pesquisa, acesso, alternativa, evidência. |
 | `search_sources` | `term` | Fontes cujo texto contém o termo. |
-| `list_modules` | — | Os treze módulos. |
+| `list_modules` | — | Os catorze módulos. |
+| `plan_research` | Ficha de [pesquisa](../../exemplos/pesquisa.json) | Variantes, candidatos, rede e minuta. Só falecidos. |
 | `get_module` | `slug` | Texto completo do módulo. |
 | `list_cases` | — | Os seis casos. |
 | `get_case` | `slug` | Texto completo do caso. |

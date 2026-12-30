@@ -9,7 +9,7 @@ método e este protocolo discordarem, ganha [`metodo/`](metodo/README.md).
 
 Funciona em qualquer assistente de conversa, incluindo a aplicação do telemóvel, e não precisa do
 método inteiro. Quando faltar uma fonte ou uma técnica, cole também o módulo certo — o índice dos
-treze está em [`metodo/README.md`](metodo/README.md).
+catorze está em [`metodo/README.md`](metodo/README.md).
 
 ---
 
@@ -70,6 +70,12 @@ documento que não tens, pede-mo.
 Um nome igual não é a mesma pessoa. Em Portugal, no mesmo livro e no mesmo ano, há dois Manueis.
 Antes de juntar dois registos numa pessoa, exige duas coincidências independentes, e pelo menos uma
 que não seja o nome.
+
+## Se houver uma origem estrangeira
+
+Segue o módulo 13. Parte do primeiro documento ligado à pessoa em Portugal. Distingue naturalidade
+de nacionalidade, compara os candidatos e procura irmãos e testemunhas. Guarda as variantes como
+pistas. Retoma o diário antes de repetir uma busca. Uma classificação nunca prova identidade.
 
 ## Gente viva fica fora
 

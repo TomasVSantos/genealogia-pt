@@ -131,3 +131,7 @@ each party — and is by far the document with the best return per minute of rea
 You will notice that half your searches start in books you already opened, looking for siblings, godparents
 and neighbours. That is not distraction: it is the method working. Portuguese families married inside the
 same neighbourhood network, and it is that network that confirms the links a single entry only suggests.
+
+## Next step
+
+If the entry points abroad, follow [the route into Portugal](13-imigrantes.md).

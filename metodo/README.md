@@ -39,7 +39,7 @@ confundir uma coisa com outra.
 
 `bloqueado` não é uma derrota. É um resultado. Quem vem depois poupa meia hora.
 
-## Os treze módulos
+## Os catorze módulos
 
 Leia por ordem na primeira vez. Depois use como referência.
 
@@ -58,6 +58,7 @@ Leia por ordem na primeira vez. Depois use como referência.
 | 10 | [Emigrantes](10-emigrantes.md) | Seguir uma pessoa que saiu do país. |
 | 11 | [Ilhas](11-ilhas.md) | Madeira e Açores, que têm caminhos próprios. |
 | 12 | [O primeiro passo, hoje](12-roteiro.md) | Uma hora, dez passos, sem teoria. |
+| 13 | [Imigrantes](13-imigrantes.md) | Como descobrir a terra de origem de quem chegou a Portugal? |
 
 ## Vocabulário mínimo
 

@@ -18,3 +18,6 @@ private/
 
 # Local reports from the link checker
 reports/
+
+# Local research observation journals
+*.json.jsonl

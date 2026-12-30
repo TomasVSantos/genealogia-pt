@@ -47,6 +47,7 @@ MODULES = [
     ('10-emigrantes', 'Emigrantes'),
     ('11-ilhas', 'Ilhas'),
     ('12-roteiro', 'O primeiro passo, hoje'),
+    ('13-imigrantes', 'Imigrantes'),
 ]
 
 CASES = [
@@ -244,6 +245,7 @@ def guide_markdown() -> str:
         ('metodo/10-emigrantes.md', ''),
         ('metodo/11-ilhas.md', ''),
         ('metodo/12-roteiro.md', ''),
+        ('metodo/13-imigrantes.md', ''),
         ('PROTOCOLO.md', 'Parte II — Protocolo'),
         ('casos/README.md', 'Parte III — Casos'),
         ('casos/oleiros.md', ''),
@@ -463,6 +465,7 @@ CARD_MAP = [
     ('10-emigrantes', 'Emigrantes', 'Atravessar a fronteira quando o nome muda de forma.'),
     ('11-ilhas', 'Ilhas', 'Madeira e Açores: índices por nome, menos arquivos.'),
     ('12-roteiro', 'Roteiro', 'Dez passos, uma hora, um nome documentado.'),
+    ('13-imigrantes', 'Imigrantes', 'Da primeira notícia em Portugal à terra de origem.'),
 ]
 
 
@@ -549,7 +552,7 @@ def start_page(shell: str, characters: int) -> str:
 
   <h2>2. Mande isto, tal e qual</h2>
   <p>É a única coisa que há para mandar. Começa pelo endereço; o resto diz ao assistente o
-  que abrir lá dentro — as regras, o protocolo, o índice dos treze módulos e a competência para
+  que abrir lá dentro — as regras, o protocolo, o índice dos catorze módulos e a competência para
   agentes.</p>
   <div class="promptbox">
     <button class="copy" data-copy="#bloco-arranque">Copiar</button>
@@ -587,7 +590,7 @@ def start_page(shell: str, characters: int) -> str:
   caso de Oleiros.</p>
   <p>Siga o <a href="../metodo/12-roteiro.html">roteiro da primeira hora</a>: dez passos, uma hora, e
   no fim tem um nome documentado e um próximo passo escrito. Se quiser o método completo antes de
-  começar, o <a href="../metodo/index.html">método</a> tem treze módulos, e o
+  começar, o <a href="../metodo/index.html">método</a> tem catorze módulos, e o
   <a href="../PROTOCOLO.html">protocolo</a> é o que o assistente segue.</p>
 </section>
 '''
@@ -633,7 +636,7 @@ def guide_page(shell: str, characters: int, source_count: int) -> str:
 
   <h2>O que está lá dentro</h2>
   <ul>
-    <li>Parte I — O método, treze módulos.</li>
+    <li>Parte I — O método, catorze módulos.</li>
     <li>Parte II — O protocolo, e o bloco que se manda ao assistente.</li>
     <li>Parte III — Os seis casos.</li>
     <li>Parte IV — Exemplos: transcrição, diário, citação.</li>
@@ -732,7 +735,7 @@ def english_home_page(shell: str, sources: list[dict]) -> str:
     {index_row('../metodo/en/05-prova.html', '05', 'Evidence',
                   'When two documents disagree.')}
   </ol>
-  <p class="more"><a href="../metodo/en/index.html">All thirteen modules</a></p>
+  <p class="more"><a href="../metodo/en/index.html">All fourteen modules</a></p>
 </section>
 '''
     return page(shell, title='Raízes · Portuguese genealogy without invented names',
@@ -794,7 +797,7 @@ def build(destination: Path = DOCS) -> dict:
         'metodo/en/03-nomes.md', 'metodo/en/04-paleografia.md', 'metodo/en/05-prova.md',
         'metodo/en/06-diario.md', 'metodo/en/07-arvore.md', 'metodo/en/08-privacidade.md',
         'metodo/en/09-bloqueios.md', 'metodo/en/10-emigrantes.md', 'metodo/en/11-ilhas.md',
-        'metodo/en/12-roteiro.md',
+        'metodo/en/12-roteiro.md', 'metodo/en/13-imigrantes.md',
     ]
     markdown_sources += [f'metodo/{slug}.md' for slug, _ in MODULES]
     markdown_sources += [f'casos/{slug}.md' for slug, _, _ in CASES]

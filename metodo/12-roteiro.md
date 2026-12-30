@@ -143,3 +143,7 @@ Vai notar uma coisa: metade das suas buscas começa a ser em livros que já abri
 irmãos, padrinhos e vizinhos. Isso não é distração — é o método a funcionar. As famílias
 portuguesas casavam dentro da mesma rede de vizinhança, e é essa rede que confirma as ligações que
 um único assento só sugere.
+
+## Próximo passo
+
+Se o assento aponta para outro país, siga o [percurso de quem chegou a Portugal](13-imigrantes.md).
