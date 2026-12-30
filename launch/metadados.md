@@ -4,9 +4,7 @@
 
 `genealogia-pt`
 
-O sítio tem marca própria — **Caderneta** — porque um repositório chamado «genealogia-pt» não é um
-nome que se diga em voz alta. A marca aparece no sítio e nos anúncios; o repositório fica com o nome
-que descreve o que é.
+O projeto chama-se **Raízes**. O repositório mantém o nome `genealogia-pt`.
 
 ## Descrição curta (campo About do GitHub)
 
@@ -30,8 +28,9 @@ Ordem de prioridade: `genealogia`, `portugal`, `genealogy`, `family-history`, `a
 
 ## Imagem social
 
-[`../tools/assets/social.png`](../tools/assets/social.png) — 1200 × 630, fundo papel, faixa de
-azulejo, régua tipográfica e o selo «sem rasto». É a mesma imagem referida pelo `og:image` do sítio.
+A [imagem social](../tools/assets/social.png) mede 1200 × 630 píxeis. À esquerda, lê-se «Raízes»,
+«Genealogia portuguesa» e «Nenhum nome entra na árvore sem rasto.». À direita, vê-se a gravura
+de uma árvore. É a mesma imagem referida pelo `og:image` do sítio.
 
 Para o GitHub, carregue-a em Settings → Social preview. É o único passo do lançamento que não tem
 API: tem de ser feito na interface.

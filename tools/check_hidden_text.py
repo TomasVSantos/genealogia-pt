@@ -160,8 +160,8 @@ def main() -> int:
     for problem in problems:
         print(problem)
     if problems:
-        print(f'\n{len(problems)} to look at in {read_count} ficheiros. '
-              'Leia a linha antes de a apagar: pode ser um exemplo dentro de código.')
+        print(f'\n{len(problems)} to look at in {read_count} files. '
+              'Read the line before deleting it: it may be an example inside code.')
         return 1
     print(f'All good: {read_count} files, no invisible letter, no order for AI, '
           'no hidden text, no pipe to the shell')

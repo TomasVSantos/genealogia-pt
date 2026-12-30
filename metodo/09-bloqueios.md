@@ -133,7 +133,7 @@ a margem, digitalização de 2007 a 72 dpi. Antes de desistir:
 
 ## Lição de método
 
-Três dos quatro casos deste projecto tropeçaram num bloqueio real: um visualizador parado, uma
+Três dos quatro primeiros casos deste projeto tropeçaram num bloqueio real: um visualizador parado, uma
 notícia com a data repartida no fim da linha, e duas inscrições que se contradizem. Nos três, a
 conclusão honesta foi mais estreita do que a pergunta inicial — e nos três ficou escrito **o que
 falta fazer**. É isso que torna o trabalho transmissível.

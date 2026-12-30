@@ -77,7 +77,8 @@ Os párocos abreviavam para poupar tinta e tempo. As formas mais comuns:
 | `Mz` | Martins |
 | `Ant.ᵒ` | António |
 | `M.ᵉ` | Manuel / Maria (pelo contexto) |
-| `8bro`, `9bro`, `10bro`, `Xbro` | Outubro, Novembro, Dezembro |
+| `7bro`, `8bro`, `9bro` | Setembro, Outubro, Novembro |
+| `10bro`, `Xbro` | Dezembro |
 
 Regra de ouro: **abreviatura não é sistema, é hábito**. Confirme pelo contexto antes de a
 expandir, e escreva no diário a forma que viu. Se o documento diz `Fr.ᵒ` e você escreve
@@ -116,8 +117,7 @@ do país de destino, é frequente:
 
 - a ordem dos apelidos inverter-se («Ferreira Santos» em vez de «Santos Ferreira»);
 - um apelido cair e outro ficar («Manuel dos Santos» passa a «Manuel Santos»);
-- a grafia simplificar-se («Rodrigues» → «Rodrigues», «Gonçalves» → «Goncalves», «Simões» →
-  «Simoens»);
+- a grafia simplificar-se («Gonçalves» → «Goncalves», «Simões» → «Simoens»);
 - o nome ser traduzido («João» → «John», «José» → «Joseph», «Manuel» → «Emanuel»);
 - a idade declarada variar em três ou quatro anos.
 

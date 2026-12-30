@@ -192,7 +192,7 @@ def guide_markdown() -> str:
     """Concatenate the essentials into a single file, with absolute links."""
     parts: list[str] = []
     header = [
-        '# Genealogia PT — guia completo',
+        '# Raízes — guia completo',
         '',
         'Versão portátil de ficheiro único. Pode ser lida num editor de texto, impressa, ou colada numa',
         'conversa com o ChatGPT ou o Claude (em partes, porque é longa).',
@@ -312,19 +312,17 @@ def home(shell: str, sources: list[dict]) -> str:
     body = f'''
 <section class="wrap hero">
   <div class="hero__text">
-    <p class="eyebrow">Genealogia portuguesa · com ChatGPT ou Claude</p>
-    <h1>Descubra a sua ascendência sem inventar um único nome.</h1>
-    <p class="lead">Um método de investigação escrito para ser usado numa conversa normal com o
-    ChatGPT ou o Claude. Conta gratuita, telemóvel serve. Sem chaves de API, sem terminal, sem
-    custos.</p>
+    <h1>Raízes</h1>
+    <p class="subtitle">Descubra a sua ascendência portuguesa.</p>
+    <p class="lead">Pesquise com o ChatGPT ou o Claude e confira cada nome nos documentos. Pode começar no telemóvel, com uma conta gratuita.</p>
     <div class="actions">
-      <a class="btn" href="comecar/index.html">Começar em três minutos</a>
-      <a class="btn-text" href="#bloco">ou copiar o bloco</a>
+      <a class="btn" href="comecar/index.html">Começar em três minutos →</a>
+      <a class="btn-text" href="#bloco">Copiar o bloco</a>
     </div>
     <p class="motto">Nenhum nome entra na árvore sem rasto.</p>
   </div>
+  <img class="engraving" src="assets/tree.webp" width="660" height="546" alt="">
   <aside class="imprint" aria-label="O que está aqui dentro">
-    <p class="label">O que está aqui dentro</p>
     <dl>
       <div><dt>módulos de método</dt><dd>{total_mod}</dd></div>
       <div><dt>fontes com data</dt><dd>{len(sources)}</dd></div>
@@ -423,7 +421,7 @@ def home(shell: str, sources: list[dict]) -> str:
   </dl>
 </section>
 '''
-    return page(shell, title='Caderneta · genealogia portuguesa sem inventar nomes',
+    return page(shell, title='Raízes · genealogia portuguesa sem inventar nomes',
                   description='Método de investigação para descobrir a ascendência portuguesa com '
                             'ChatGPT ou Claude. Fontes verificadas, casos reais, GEDCOM, privacidade.',
                   body=body, depth=0)
@@ -507,7 +505,7 @@ def sources_page(shell: str, sources: list[dict]) -> str:
   <code>level: "blocked"</code> e o erro exacto. Corra os testes antes de propor a alteração.</p>
 </section>
 '''
-    return page(shell, title='Fontes verificadas · Caderneta',
+    return page(shell, title='Fontes verificadas · Raízes',
                   description=f'{len(sources)} fontes portuguesas verificadas com nível de leitura: Torre do Tombo, '
                             'DigitArq, GeneaPT, Tombo.pt, arquivos distritais, ilhas, emigração.',
                   body=body, depth=1)
@@ -571,7 +569,7 @@ def start_page(shell: str, characters: int) -> str:
   <a href="../PROTOCOLO.html">protocolo</a> é o que o assistente segue.</p>
 </section>
 '''
-    return page(shell, title='Começar · Caderneta',
+    return page(shell, title='Começar · Raízes',
                   description='Comece a investigar a sua família portuguesa em três minutos: mande o '
                             'endereço do repositório e o bloco que o acompanha.',
                   body=body, depth=1)
@@ -621,7 +619,7 @@ def guide_page(shell: str, characters: int, source_count: int) -> str:
   </ul>
 </section>
 '''
-    return page(shell, title='Guia completo · Caderneta',
+    return page(shell, title='Guia completo · Raízes',
                   description='Descarregue todo o método, protocolo, casos e fontes num único '
                             'ficheiro Markdown autónomo.',
                   body=body, depth=1)
@@ -664,8 +662,8 @@ def about_page(shell: str, sources: list[dict]) -> str:
   genealogia que não tem forma de ser corrigido não é um projeto comunitário.</p>
 </section>
 '''
-    return page(shell, title='Sobre · Caderneta',
-                  description='Crédito, licença e estado do projeto Genealogia PT.',
+    return page(shell, title='Sobre · Raízes',
+                  description='Crédito, licença e estado do projeto Raízes.',
                   body=body, depth=1)
 
 
@@ -673,18 +671,17 @@ def english_home_page(shell: str, sources: list[dict]) -> str:
     body = f'''
 <section class="wrap hero">
   <div class="hero__text">
-    <p class="eyebrow">Portuguese genealogy · with ChatGPT or Claude</p>
-    <h1>Trace your Portuguese ancestry without inventing a single name.</h1>
-    <p class="lead">A research method written to be used inside an ordinary chat with ChatGPT or
-    Claude. Free accounts and phones included. No API keys, no terminal, no recurring cost.</p>
+    <h1>Raízes</h1>
+    <p class="subtitle">Explore your Portuguese ancestry.</p>
+    <p class="lead">Research your family with ChatGPT or Claude and check each name against the records. Start on your phone with a free account.</p>
     <div class="actions">
       <a class="btn" href="../index.html#bloco">The block to send</a>
       <a class="btn-text" href="../index.html">Read it in Portuguese</a>
     </div>
     <p class="motto">No name enters the tree without a trail.</p>
   </div>
+  <img class="engraving" src="../assets/tree.webp" width="660" height="546" alt="">
   <aside class="imprint" aria-label="What is in here">
-    <p class="label">What is in here</p>
     <dl>
       <div><dt>method modules</dt><dd>{len(MODULES)}</dd></div>
       <div><dt>sources with a date</dt><dd>{len(sources)}</dd></div>
@@ -716,7 +713,7 @@ def english_home_page(shell: str, sources: list[dict]) -> str:
   <p class="more"><a href="../metodo/en/index.html">All thirteen modules</a></p>
 </section>
 '''
-    return page(shell, title='Caderneta · Portuguese genealogy without invented names',
+    return page(shell, title='Raízes · Portuguese genealogy without invented names',
                   description='A method for tracing Portuguese ancestry with ChatGPT or Claude. '
                             'Verified sources, real cases, GEDCOM, privacy.',
                   body=body, depth=1, lang='en', locale='en_GB')
@@ -753,6 +750,13 @@ def build(destination: Path = DOCS) -> dict:
     if destination.exists():
         shutil.rmtree(destination)
     destination.mkdir(parents=True)
+
+    # Share the offline theme assets and distribute the font licenses alongside them.
+    for name in ('tree.webp', 'inter.woff2', 'eb-garamond.woff2', 'inter-OFL.txt', 'eb-garamond-OFL.txt'):
+        target = destination / 'assets' / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / 'tools' / 'raizes' / name, target)
+        generated.append(target)
 
     # assets
     for name in ('style.css', 'app.js', 'marca.svg', 'social.png'):
@@ -799,7 +803,7 @@ def build(destination: Path = DOCS) -> dict:
         output = rel[:-3] + '.html'
         if output.endswith('README.html'):
             output = output.replace('README.html', 'index.html')
-        emit(output, page(shell, title=title + ' · Caderneta',
+        emit(output, page(shell, title=title + ' · Raízes',
                            description=f'{title} — método de genealogia portuguesa.',
                            body=f'<section class="wrap doc">{body}</section>',
                            depth=depth, lang=lang, locale=locale))
@@ -835,7 +839,7 @@ def build(destination: Path = DOCS) -> dict:
 
     emit('404.html', page(
         shell,
-        title='Página não encontrada · Caderneta',
+        title='Página não encontrada · Raízes',
         description='Esta página não existe. Volte ao início ou procure nas fontes verificadas.',
         body='<section class="wrap doc narrow"><h1>Esta página não existe</h1>'
               '<p>Pode ter mudado de endereço, ou nunca ter existido. Nada aqui é inventado, '
@@ -848,7 +852,7 @@ def build(destination: Path = DOCS) -> dict:
     # single-file guide
     emit('guia/genealogia-pt-guia.md', guide)
     emit('guia/genealogia-pt-guia.html',
-         page(shell, title='Guia completo · Caderneta',
+         page(shell, title='Guia completo · Raízes',
                 description='Guia completo de genealogia portuguesa num ficheiro.',
                 body='<section class="wrap doc">' + render(guide, 'guia.md') + '</section>',
                 depth=1))

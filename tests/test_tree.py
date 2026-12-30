@@ -64,6 +64,15 @@ class File(unittest.TestCase):
 
 
 class Views(unittest.TestCase):
+    def test_cover_and_theme_travel_with_the_file(self):
+        text = tree.generate(load_json(EXAMPLE), TODAY)
+        self.assertEqual(2, text.count('data:font/woff2;base64,'))
+        self.assertIn('data:image/webp;base64,', text)
+        self.assertIn('SIL OPEN FONT LICENSE', text)
+        for view in ('home', 'fan', 'cards', 'timeline'):
+            self.assertIn(f'href="#{view}"', text)
+            self.assertIn(f'<section id="{view}"', text)
+
     def test_the_five_people_of_the_example(self):
         text = COMMITTED.read_text(encoding='utf-8')
         for name in NAMES:
@@ -83,6 +92,11 @@ class Views(unittest.TestCase):
         self.assertEqual({'P-0001': 'probable', 'P-0002': 'hypothesis', 'P-0004': 'documented'},
                          statuses)
 
+    def test_surname_already_in_the_name_is_not_repeated(self):
+        self.assertEqual('Ana Crespo', tree.name({'name': 'Ana Crespo', 'surname': 'Crespo'}))
+        self.assertEqual('Ana Crespo', tree.name({'name': 'Ana', 'surname': 'Crespo'}))
+        self.assertEqual('Ana', tree.name({'name': 'Ana'}))
+
     def test_fan_centres_on_the_chosen_person(self):
         data = load_json(EXAMPLE)
         family = tree.model(data)
@@ -96,10 +110,44 @@ class Views(unittest.TestCase):
         self.assertIn('Leque dos ascendentes de João', text)
         self.assertIn('Ana de Jesus — ligação documentado', text)
 
+    def test_timeline_axis_reaches_the_last_document(self):
+        data = test_family()
+        data['people'][0]['events'].append({'type': 'other', 'gedcom': 'EVEN', 'date': '1950'})
+        text = tree.generate(data, TODAY)
+        left, width = map(float, re.search(r'left:([\d.]+)%;width:([\d.]+)%', text).groups())
+        self.assertLessEqual(left + width, 100)
+        self.assertIn('max="1952"', text)
+
+    def test_dated_baptism_counts_when_the_birth_has_no_date(self):
+        data = test_family()
+        data['people'][0]['events'] = [
+            {'type': 'birth', 'gedcom': 'BIRT', 'place': 'Oleiros'},
+            {'type': 'baptism', 'gedcom': 'BAPM', 'date': '1880-05-09'}]
+        text = tree.generate(data, TODAY)
+        self.assertIn('data-birth="1880"', text)
+        self.assertNotIn('Sem datas conhecidas', text)
+
     def test_timeline_has_a_year_control(self):
         text = COMMITTED.read_text(encoding='utf-8')
         self.assertRegex(text, r'<input type="range" id="year" min="\d{4}" max="\d{4}"')
         self.assertIn('data-birth="1875"', text)
+
+    def test_marriage_is_on_both_cards_and_counts_once(self):
+        data = test_family(
+            [{'id': 'P-0002', 'name': 'Rita', 'events': [
+                {'type': 'death', 'gedcom': 'DEAT', 'date': '1950'}]}],
+            [{'id': 'F-0001', 'husband_id': 'P-0001', 'wife_id': 'P-0002',
+              'marriage': {'date': '1905-06-07', 'place': 'Oleiros', 'source': '1'}}])
+        data['sources'] = [{'id': '1', 'title': 'Livro de casamentos', 'note': 'Nível: imagem'}]
+        self.assertEqual([], tree.validate(data))
+        text = tree.generate(data, TODAY)
+        self.assertEqual(2, text.count('<td>07/06/1905</td>'))
+        self.assertEqual(2, text.count('Livro de casamentos'))
+        self.assertLess(text.index('<th>Casamento</th>', text.index('id="P-0002"')),
+                        text.index('<th>Óbito</th>'))
+        self.assertEqual(['2', '3', '1', '1'], re.findall(r'<dd>([0-9]+)</dd>', text))
+        data['sources'] = []
+        self.assertTrue(any('F-0001' in problem for problem in tree.validate(data)))
 
     def test_no_map_because_there_are_no_coordinates(self):
         """There is no map view: the schema does not store coordinates."""
@@ -109,6 +157,17 @@ class Views(unittest.TestCase):
 
 
 class Privacy(unittest.TestCase):
+    def test_cover_counts_only_visible_records_and_their_citations(self):
+        data = test_family([{'id': 'P-0002', 'name': 'Rita', 'events': [
+            {'type': 'birth', 'date': '1990', 'place': 'Local privado', 'source': '1'}]}])
+        data['sources'] = [{'id': '1', 'title': 'Fonte privada'}]
+        data['title'] = 'A & B <teste>'
+        text = tree.generate(data, TODAY)
+        self.assertIn('<p>A &amp; B &lt;teste&gt;</p>', text)
+        self.assertNotIn('Local privado', text)
+        self.assertNotIn('Fonte privada', text)
+        self.assertEqual(['1', '1', '0', '0'], re.findall(r'<dd>([0-9]+)</dd>', text))
+
     def test_living_people_are_left_out(self):
         data = test_family([{'id': 'P-0002', 'name': 'Rita', 'surname': 'Curió',
                                    'sex': 'F', 'events': [
@@ -120,6 +179,16 @@ class Privacy(unittest.TestCase):
         self.assertIn('1 pessoa viva não é mostrada', text)
         with_living = tree.generate(data, TODAY, include_living=True)
         self.assertIn('Rita', with_living)
+
+    def test_marriage_to_someone_left_out_is_left_out(self):
+        data = test_family(
+            [{'id': 'P-0002', 'name': 'Rita', 'events': []}],
+            [{'id': 'F-0001', 'husband_id': 'P-0001', 'wife_id': 'P-0002',
+              'marriage': {'date': '1955', 'place': 'Local privado', 'source': '1'}}])
+        data['sources'] = [{'id': '1', 'title': 'Casamento de Bento e Rita'}]
+        self.assertNotIn('Local privado', tree.generate(data, TODAY))
+        self.assertNotIn('Rita', tree.generate(data, TODAY))
+        self.assertIn('Local privado', tree.generate(data, TODAY, include_living=True))
 
     def test_parent_of_someone_born_over_the_limit_counts_as_deceased(self):
         data = test_family([{'id': 'P-0002', 'name': 'Rita', 'sex': 'F', 'events': []}],
@@ -145,6 +214,20 @@ class Data(unittest.TestCase):
         self.assertEqual((1866, 1866, 'cerca de 1866'), tree.read_date('1866', 'approximate'))
         self.assertEqual((1893, 1895, '1893–1895'), tree.read_date('1893-1895'))
         self.assertEqual((None, None, ''), tree.read_date(''))
+
+    def test_impossible_date_is_an_error(self):
+        def problems(date):
+            data = test_family(families=[{'id': 'F-0001', 'husband_id': 'P-0001',
+                                          'marriage': {'date': date}}])
+            data['people'][0]['events'][0]['date'] = date
+            return tree.validate(data)
+        for date in ('31/02/1900', '1900-02-29', '1875-13-01', '00/05/1875', '1895-1893'):
+            with self.subTest(date=date):
+                self.assertEqual([f'P-0001: impossible date {date}',
+                                  f'F-0001: impossible date {date}'], problems(date))
+        for date in ('29/02/1896', '29/02/1500', '1893-1895', '1893-1893', '1875', 'Março de 1875'):
+            with self.subTest(date=date):
+                self.assertEqual([], problems(date))
 
     def test_reference_to_missing_source_is_an_error(self):
         data = {'people': [{'id': 'P-0001', 'name': 'Bento', 'events': [

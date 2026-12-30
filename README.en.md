@@ -1,4 +1,4 @@
-# Genealogia PT
+# Raízes
 
 **Trace your Portuguese ancestry with the ChatGPT or Claude you already have.**
 
@@ -6,9 +6,6 @@ No API keys. No terminal. No installation. No recurring cost. It works on a free
 phone.
 
 > **No name enters the tree without a trail.**
-
-The site published from here is called **Caderneta** — a field notebook, with the pages you searched.
-The repository keeps the descriptive name.
 
 [Versão portuguesa](README.md) · [Method](metodo/en/) · [Sources](fontes/) · [Cases](casos/) ·
 [Protocol](PROTOCOLO.md)

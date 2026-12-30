@@ -17,6 +17,10 @@ class DateTests(unittest.TestCase):
     def test_date_with_slashes(self):
         self.assertEqual('26 NOV 1899', gedcom.gedcom_date('26/11/1899'))
 
+    def test_range_cannot_end_before_it_starts(self):
+        with self.assertRaises(ValueError):
+            gedcom.gedcom_date('1895-1893')
+
     def test_iso_date(self):
         self.assertEqual('27 MAR 1875', gedcom.gedcom_date('1875-03-27'))
 
@@ -91,6 +95,19 @@ class ValidationTests(unittest.TestCase):
         data['families'].append({'id': 'F-0004', 'children': []})
         self.assertTrue(any('without any spouse' in p for p in gedcom.validate(data)))
 
+    def test_detects_missing_source(self):
+        data = json.loads(json.dumps(DATA))
+        data['people'][0]['events'][0]['source'] = '99'
+        data['families'][0]['marriage'] = {'source': '98'}
+        self.assertEqual(['F-0001: cites source 98, which is not in the file',
+                          'P-0001: cites source 99, which is not in the file'],
+                         gedcom.validate(data))
+
+    def test_detects_invalid_marriage_date(self):
+        data = json.loads(json.dumps(DATA))
+        data['families'][0]['marriage'] = {'date': '31/02/1874'}
+        self.assertEqual(['F-0001: invalid day: 31/02/1874'], gedcom.validate(data))
+
 
 class GenerationTests(unittest.TestCase):
     @classmethod
@@ -103,6 +120,12 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual('0 TRLR', self.lines[-2])
         self.assertIn('1 CHAR UTF-8', self.lines)
         self.assertIn('2 VERS 5.5.1', self.lines)
+
+    def test_header_names_a_submitter_and_no_made_up_date(self):
+        header = self.ged.split('\r\n0 ')[0]
+        self.assertIn('1 SUBM @U1@', header)
+        self.assertIn('0 @U1@ SUBM\r\n1 NAME ', self.ged)
+        self.assertNotIn('1 DATE', header)
 
     def test_levels_are_consecutive(self):
         previous = 0
@@ -129,14 +152,45 @@ class GenerationTests(unittest.TestCase):
         self.assertNotIn('1 HUSB', block)
         self.assertNotIn('UNKNOWN', self.ged)
 
+    def test_generic_event_says_what_it_is(self):
+        data = {'people': [{'id': 'P-0001', 'name': 'Ana', 'events': [
+            {'type': 'exposure', 'gedcom': 'EVEN', 'date': '1790-10-12'},
+            {'type': 'baptism', 'gedcom': 'BAPM', 'date': '1790-10-13'}]}]}
+        ged = gedcom.generate(data)
+        self.assertIn('1 EVEN\r\n2 TYPE exposição\r\n2 DATE 12 OCT 1790\r\n', ged)
+        self.assertEqual(1, ged.count('2 TYPE'))
+
     def test_source_linked_to_the_baptism(self):
         self.assertIn('2 SOUR @S2@', self.ged)
         self.assertIn('3 PAGE fl. 1v', self.ged)
+
+    def test_marriage_known_only_by_its_source_is_kept(self):
+        data = json.loads(json.dumps(DATA))
+        data['families'][0]['marriage'] = {'source': '1'}
+        self.assertIn('1 MARR\r\n2 SOUR @S1@\r\n', gedcom.generate(data))
 
     def test_repository_file_is_up_to_date(self):
         current = (ROOT / 'exemplos' / 'familia.ged').read_text(encoding='utf-8')
         self.assertEqual(self.ged.replace(chr(13), ''), current.replace(chr(13), ''),
                          'exemplos/familia.ged desactualizado: corra tools/gedcom.py')
+
+    def test_long_note_is_continued_without_losing_text(self):
+        note = 'Assento lido na imagem, com o nome da avó materna. ' * 12 + 'arquivo@exemplo.pt ' * 30
+        data = json.loads(json.dumps(DATA))
+        data['sources'][0]['note'] = note
+        lines = gedcom.generate(data).split('\r\n')
+        self.assertLessEqual(max(map(len, lines)), 255)
+        start = next(i for i, line in enumerate(lines) if line.startswith('1 NOTE'))
+        parts = [lines[start].removeprefix('1 NOTE ')]
+        for line in lines[start + 1:]:
+            if not line.startswith('2 CONC '):
+                break
+            parts.append(line.removeprefix('2 CONC '))
+        self.assertGreater(len(parts), 2)
+        for part in parts:
+            self.assertEqual(part.strip(), part)
+            self.assertEqual(0, part.count('@') % 2)
+        self.assertEqual(note.strip(), ''.join(parts).replace('@@', '@'))
 
 
 if __name__ == '__main__':

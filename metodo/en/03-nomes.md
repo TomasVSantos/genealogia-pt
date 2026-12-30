@@ -63,7 +63,8 @@ first, maternal second**, and the grandparents husband–wife.
 | `Alz` | Álvares |
 | `Frz` | Fernandes |
 | `Mz` | Martins |
-| `8bro`, `9bro`, `10bro`, `Xbro` | October, November, December |
+| `7bro`, `8bro`, `9bro` | September, October, November |
+| `10bro`, `Xbro` | December |
 
 Golden rule: **abbreviation is habit, not system**. Confirm by context and record the form you saw. If
 the document says `Fr.o` and you write "Francisco", you have added information.

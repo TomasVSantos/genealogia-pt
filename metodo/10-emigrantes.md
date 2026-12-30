@@ -146,7 +146,7 @@ casos especialmente difíceis:
   conditione» por dúvida sobre o batismo anterior.
 - A mulher aparece em Portugal como casada e no Brasil como viúva — de outro marido.
 
-O método não muda: etiquetas, duas coincidências independentes, e registro do conflito. Só o
+O método não muda: etiquetas, duas coincidências independentes, e registo do conflito. Só o
 espaço de pesquisa é maior.
 
 ## A pergunta que orienta tudo

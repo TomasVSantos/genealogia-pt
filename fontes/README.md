@@ -24,7 +24,7 @@ Todos os ficheiros usam o mesmo esquema, definido em
 | `id` | Identificador estável, usado nas citações e no diário. |
 | `name` | Nome da instituição ou plataforma. |
 | `region` | Distrito, região autónoma, país ou `Portugal`. |
-| `category` | `Catalogs`, `Indexes`, `Archives`, `Press`, `Emigration`, `Services`, `Blocked`, `Territory`. |
+| `category` | `Catalogs`, `Indexes`, `Archives`, `Parish`, `Civil`, `Press`, `Emigration`, `Services`, `Blocked`, `Territory`, `Military`, `Notarial`, `Community`. |
 | `url` | Endereço de entrada. |
 | `coverage` | Que anos, que fundos, que território. |
 | `search` | Como se pesquisa, em concreto. |
@@ -39,13 +39,14 @@ Todos os ficheiros usam o mesmo esquema, definido em
 ## O que significa «verificado»
 
 Não significa «o sítio existe». Significa que **se abriu a página, se leu o conteúdo e se registou
-o que se conseguiu alcançar**, com data. A escala é a de [`../metodo/README.md`](../metodo/README.md):
+o que se conseguiu alcançar**, com data. A escala é a de [`../metodo/README.md`](../metodo/README.md). Entre parênteses está o
+valor a escrever no campo `level`:
 
-- `imagem` — leu-se a página digitalizada.
-- `registo` — leu-se uma transcrição ou ficha de índice.
-- `catálogo` — leu-se a descrição arquivística.
-- `informação` — leu-se informação institucional.
-- `bloqueado` — tentou-se e não se conseguiu; fica registado para poupar tempo a outros.
+- `imagem` (`image`) — leu-se a página digitalizada.
+- `registo` (`record`) — leu-se uma transcrição ou ficha de índice.
+- `catálogo` (`catalog`) — leu-se a descrição arquivística.
+- `informação` (`information`) — leu-se informação institucional.
+- `bloqueado` (`blocked`) — tentou-se e não se conseguiu; fica registado para poupar tempo a outros.
 
 Duas consequências deste rigor:
 
@@ -75,7 +76,7 @@ lista de trabalho, não uma lista de fontes.
 2. Preencha **todos** os campos. Um campo vazio é uma pergunta que fica sem resposta.
 3. Verifique de facto: abra a página, procure uma ficha concreta, tente a pesquisa.
 4. Escreva em `evidence` o que viu, com nomes e datas. «Parece bom» não é evidência.
-5. Se não conseguiu entrar, use `level: "bloqueado"` e descreva o erro exacto. É uma contribuição
+5. Se não conseguiu entrar, use `level: "blocked"` e descreva o erro exacto. É uma contribuição
    tão válida como as outras.
 6. Corra os testes: `python -m unittest discover -s tests`.
 

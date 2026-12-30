@@ -13,7 +13,7 @@ Passei os últimos tempos a construir uma forma de responder a isso com as ferra
 já têm: uma conta gratuita do ChatGPT ou do Claude. Sem chaves de API, sem instalar programas, sem
 custos mensais.
 
-Chama-se Caderneta, e é um método — não um serviço.
+Chama-se Raízes, e é um método — não um serviço.
 
 O que aprendi no caminho, e que está escrito no projeto:
 

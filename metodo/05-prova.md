@@ -83,7 +83,7 @@ o seu diário sabe exactamente o que fazer a seguir.
 
 Confusão permanente, e que estraga idades em toda a árvore.
 
-- O **assento de batismo** registra a data do sacramento. Nos livros antigos, essa é muitas vezes
+- O **assento de batismo** regista a data do sacramento. Nos livros antigos, essa é muitas vezes
   a única data.
 - A **data de nascimento** só aparece com regularidade a partir do século XIX. Nos assentos de
   Oleiros de 1900, aparece: «nascido a vinte e seis de Novembro».

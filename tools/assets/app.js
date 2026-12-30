@@ -24,6 +24,11 @@
     });
   }
 
+  // The English pages share this script with the Portuguese ones.
+  var labels = document.documentElement.lang === "en"
+    ? { copy: "Copy", block: "Copy this block", done: "Copied", failed: "Select and copy" }
+    : { copy: "Copiar", block: "Copiar este bloco", done: "Copiado", failed: "Seleccione e copie" };
+
   // Every code block is a prompt: give it a copy button.
   // Hand-written blocks already sit inside .promptbox and stay as they are.
   var counter = 0;
@@ -38,8 +43,8 @@
     button.type = "button";
     button.className = "copy";
     button.setAttribute("data-copy", "#" + block.id);
-    button.setAttribute("aria-label", "Copiar este bloco");
-    button.textContent = "Copiar";
+    button.setAttribute("aria-label", labels.block);
+    button.textContent = labels.copy;
     box.appendChild(button);
   });
 
@@ -51,7 +56,7 @@
       var text = target.innerText || target.textContent || "";
       var done = function () {
         var before = button.textContent;
-        button.textContent = "Copiado";
+        button.textContent = labels.done;
         button.setAttribute("data-state", "done");
         setTimeout(function () {
           button.textContent = before;
@@ -59,7 +64,7 @@
         }, 1800);
       };
       var failed = function () {
-        button.textContent = "Seleccione e copie";
+        button.textContent = labels.failed;
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, function () {

@@ -21,12 +21,18 @@ from pathlib import Path
 MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN',
          'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
 
+# EVEN says nothing about what happened: GEDCOM 5.5.1 asks for a TYPE below it.
+EVENT_TYPES = {'exposure': 'exposição', 'other': 'outro'}
+
 QUALIFIERS = {
     'exact': '',
     'approximate': 'ABT ',
     'before': 'BEF ',
     'after': 'AFT ',
 }
+
+# Leaves room for the level and the tag within the 255 characters of a line.
+MAX_VALUE = 240
 
 
 def _month(number: int) -> str:
@@ -69,6 +75,8 @@ def gedcom_date(text: str, qualifier: str = 'exact') -> str:
     # Explicit range: "1893-1895"
     m = re.fullmatch(r'(\d{4})\s*[–-]\s*(\d{4})', text)
     if m:
+        if m.group(1) > m.group(2):
+            raise ValueError(f'range ends before it starts: {text}')
         return f'BET {m.group(1)} AND {m.group(2)}'
 
     raise ValueError(f'unrecognised date: {text!r}')
@@ -80,8 +88,25 @@ def _xref(identifier: str) -> str:
 
 
 def _clean(text: str) -> str:
-    """GEDCOM 5.5.1 does not like line breaks inside values."""
-    return ' '.join(str(text).split())
+    """GEDCOM 5.5.1 does not like line breaks inside values, and an @ is written twice."""
+    return ' '.join(str(text).split()).replace('@', '@@')
+
+
+def _long_value(level: int, tag: str, text: str) -> list[str]:
+    """Continue a long value with CONC: a GEDCOM 5.5.1 line has at most 255 characters.
+
+    Readers may drop spaces at the edge of a line and read @@ as a pair, so no cut
+    falls next to a space or an @.
+    """
+    value = _clean(text)
+    parts = []
+    while len(value) > MAX_VALUE:
+        cut = next((i for i in range(MAX_VALUE, 0, -1)
+                    if not {value[i - 1], value[i]} & {' ', '@'}), MAX_VALUE)
+        parts.append(value[:cut])
+        value = value[cut:]
+    parts.append(value)
+    return [f'{level} {tag} {parts[0]}'] + [f'{level + 1} CONC {part}' for part in parts[1:]]
 
 
 def _gedcom_name(person: dict) -> str:
@@ -110,6 +135,17 @@ def validate(data: dict) -> list[str]:
             problems.append(f'invalid identifier: {i!r}')
 
     known = set(ids)
+    sources = {str(source.get('id')) for source in data.get('sources', [])}
+
+    def check_event(owner: str, event: dict) -> None:
+        if event.get('date'):
+            try:
+                gedcom_date(event['date'], event.get('qualifier', 'exact'))
+            except ValueError as error:
+                problems.append(f'{owner}: {error}')
+        if event.get('source') and str(event['source']) not in sources:
+            problems.append(f'{owner}: cites source {event["source"]}, which is not in the file')
+
     families_per_child: dict[str, int] = {}
     for family in families:
         family_id = family.get('id', '?')
@@ -125,6 +161,7 @@ def validate(data: dict) -> list[str]:
             families_per_child[child] = families_per_child.get(child, 0) + 1
         if not family.get('husband_id') and not family.get('wife_id'):
             problems.append(f'{family_id}: family without any spouse')
+        check_event(family_id, family.get('marriage') or {})
 
     for person, n in families_per_child.items():
         if n > 1:
@@ -132,11 +169,7 @@ def validate(data: dict) -> list[str]:
 
     for person in people:
         for event in person.get('events', []):
-            if 'date' in event:
-                try:
-                    gedcom_date(event['date'], event.get('qualifier', 'exact'))
-                except ValueError as error:
-                    problems.append(f'{person.get("id")}: {error}')
+            check_event(person.get('id'), event)
     return problems
 
 
@@ -158,24 +191,26 @@ def generate(data: dict) -> str:
         '0 HEAD',
         '1 SOUR genealogia-pt',
         '2 VERS 1.0',
-        '2 NAME Genealogia PT',
+        '2 NAME Raízes',
         '1 GEDC',
         '2 VERS 5.5.1',
         '2 FORM LINEAGE-LINKED',
         '1 CHAR UTF-8',
-        f'1 DATE {gedcom_date("2026-12-29")}',
+        '1 SUBM @U1@',
+        '0 @U1@ SUBM',
+        '1 NAME genealogia-pt',
     ]
 
     for source in sources:
         lines.append(f'0 {_xref("S" + str(source["id"]))} SOUR')
         if source.get('title'):
-            lines.append(f'1 TITL {_clean(source["title"])}')
+            lines += _long_value(1, 'TITL', source['title'])
         if source.get('author'):
-            lines.append(f'1 AUTH {_clean(source["author"])}')
+            lines += _long_value(1, 'AUTH', source['author'])
         if source.get('publication'):
-            lines.append(f'1 PUBL {_clean(source["publication"])}')
+            lines += _long_value(1, 'PUBL', source['publication'])
         if source.get('note'):
-            lines.append(f'1 NOTE {_clean(source["note"])}')
+            lines += _long_value(1, 'NOTE', source['note'])
 
     for person in people:
         lines.append(f'0 {_xref(person["id"])} INDI')
@@ -184,6 +219,9 @@ def generate(data: dict) -> str:
             lines.append(f'1 SEX {person["sex"]}')
         for event in person.get('events', []):
             lines.append(f'1 {event["gedcom"]}')
+            if event['gedcom'] == 'EVEN':
+                kind = event.get('type', 'other')
+                lines.append(f'2 TYPE {EVENT_TYPES.get(kind, kind)}')
             if event.get('date'):
                 lines.append(f'2 DATE {gedcom_date(event["date"], event.get("qualifier", "exact"))}')
             if event.get('place'):
@@ -206,7 +244,7 @@ def generate(data: dict) -> str:
         for child in family.get('children', []):
             lines.append(f'1 CHIL {_xref(child)}')
         marriage = family.get('marriage') or {}
-        if marriage.get('date') or marriage.get('place'):
+        if marriage.get('date') or marriage.get('place') or marriage.get('source'):
             lines.append('1 MARR')
             if marriage.get('date'):
                 lines.append(f'2 DATE {gedcom_date(marriage["date"])}')

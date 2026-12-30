@@ -60,6 +60,10 @@
 - Medi o que se pode medir: nenhum estouro horizontal em oitenta e quatro páginas entre 320 e 1920 px. O cabeçalho estourava a 360 px por causa do lema ao lado da marca e passou a escondê-lo abaixo de 384. Duas páginas estouravam 22 px por causa de uma cota do DigitArq e de um endereço do Arquivo.pt sem pontos de quebra — anterior a esta sessão, corrigido com `overflow-wrap`.
 - Saíram os cartões, as grelhas, o selo rodado e o fundo de dois gradientes. O CSS ficou com menos regras do que tinha, e não entrou nenhuma dependência externa nem fonte descarregada.
 
+## 30 de dezembro de 2026
+
+- O projeto passou a chamar-se **Raízes**. O sítio e a árvore de família partilham a gravura da árvore e as fontes EB Garamond e Inter. O repositório mantém o nome `genealogia-pt`.
+
 ## Próxima sessão
 
 1. Abrir os arquivos diocesanos, começando por Braga e Portalegre, com uma dispensa de impedimento citada como exemplo.

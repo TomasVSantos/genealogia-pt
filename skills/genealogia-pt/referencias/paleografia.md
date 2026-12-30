@@ -18,7 +18,7 @@
 `Fr.ᵒ` Francisco ou Frei · `Roiz` Rodrigues · `Gz` Gonçalves · `Pz` Peres/Pires · `Alz` Álvares ·
 `Frz` Fernandes · `Mz` Martins · `Ant.ᵒ` António · `q̃` que · `ñ` não · `dº` dito · `S.ᵗᵒ` Santo.
 
-Meses: `8bro` Outubro · `9bro` Novembro · `10bro` e `Xbro` Dezembro.
+Meses: `7bro` Setembro (não Julho) · `8bro` Outubro · `9bro` Novembro · `10bro` e `Xbro` Dezembro.
 
 ## Esqueleto do assento de batismo
 

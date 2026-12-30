@@ -3,11 +3,11 @@ name: genealogia-pt
 description: Load this skill when researching Portuguese ancestry or family history — parishes, archives, Torre do Tombo, Digitarq, GeneaPT, Tombo.pt, parish registers, handwriting in Portuguese records, emigrants, or Madeira and Azores branches. It supplies the verified Portuguese source directory, the reading levels, and the rules that stop a family tree from being built on invented records.
 license: MIT
 metadata:
-  display-name: Genealogia PT
+  display-name: Raízes
   short-description: Portuguese genealogy research method with verified sources
 ---
 
-# Genealogia PT
+# Raízes
 
 A method for Portuguese family history: interview, territory, names, palaeography, evidence, research
 log, GEDCOM. It exists to prevent the failure mode of AI genealogy — a tree with thirty names, no
@@ -151,6 +151,20 @@ And with the limits: what this document does **not** allow concluding.
 - Archive images are cited and linked, never redistributed: reuse conditions vary and some require
   authorisation.
 - Living people's data stays out of anything published.
+
+## Family projects
+
+For a family site or viewer, use the Raízes layout in [the offline example](../../exemplos/arvore.html)
+unless the person asks for another design. Generate it with `python tools/tree.py family.json -o tree.html`
+from the repository root. Keep the output private. For a custom implementation, reuse the theme in
+`tools/raizes/theme.css` and the bundled fonts with their licenses.
+
+- Use EB Garamond for titles and figures, Inter for controls and details. Keep the paper background
+  (#f7f6f2), white sheets, ink (#1a1a1b) and fine rules (#e4e2da).
+- Pair the title and actions with the tree engraving. Follow with totals calculated only from visible
+  people. Stack the cover on small screens and keep the bottom navigation within reach.
+- Use olive and terracotta for the two branches. Keep proof levels explicit in words and line patterns.
+  Link people to their records, with dates, places and citations together. Never copy example family data.
 
 ## Reference files
 

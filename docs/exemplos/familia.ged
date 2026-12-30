@@ -1,12 +1,14 @@
 0 HEAD
 1 SOUR genealogia-pt
 2 VERS 1.0
-2 NAME Genealogia PT
+2 NAME Raízes
 1 GEDC
 2 VERS 5.5.1
 2 FORM LINEAGE-LINKED
 1 CHAR UTF-8
-1 DATE 29 DEC 2026
+1 SUBM @U1@
+0 @U1@ SUBM
+1 NAME genealogia-pt
 0 @S1@ SOUR
 1 TITL Assentos de baptismos de 1875, Paróquia de Monção (Santa Maria dos Anjos)
 1 AUTH Arquivo Distrital de Viana do Castelo
