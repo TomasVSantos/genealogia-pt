@@ -316,14 +316,14 @@ def fan_label(full_name: str, x: float, y: float, limit: int) -> str:
     return ''.join(parts)
 
 
-def fan(family: dict, root: str, show: list[str], width: int = 780) -> str:
+def fan(family: dict, root: str, show: list[str], width: int = 780, generations: int = GENERATIONS) -> str:
     """The fan of ancestors, in SVG generated here: no borrowed chart.
 
     The line of a slice says what is known about the link to the child one
     generation below, not about the person's record: it is the child's entry that names them as
     father or mother, and it is that entry that has to be read.
     """
-    slots = ancestors(family, root)
+    slots = ancestors(family, root, generations)
     radius0, step = 54.0, 64.0
     center_x, center_y = width / 2, 356.0
     depth = max(slot.bit_length() - 1 for slot, pid in slots.items() if pid in show)
@@ -350,7 +350,14 @@ def fan(family: dict, root: str, show: list[str], width: int = 780) -> str:
         angle = (a0 + a1) / 2
         radius = (inner + outer) / 2
         x, y = center_x + radius * math.cos(angle), center_y + radius * math.sin(angle)
-        pieces.append(fan_label(name(person), x, y, 7))
+        if generation >= 4:
+            rotation = math.degrees(angle) - (180 if angle < 1.5 * math.pi else 360)
+            pieces.append(f'<g transform="translate({x:.1f} {y:.1f}) rotate({rotation:.1f})">')
+            label = person['name'].split()[0] if generation >= 5 else name(person)
+            pieces.append(fan_label(label, 0, 0, 7))
+            pieces.append('</g>')
+        else:
+            pieces.append(fan_label(name(person), x, y, 7))
         pieces.append('</a>')
 
     person = family['people'][root]
@@ -576,7 +583,7 @@ if (year) {
 """
 
 
-def page(title: str, body: str, footer: str) -> str:
+def page(title: str, body: str, footer: str, fictional: bool = False) -> str:
     icons = {
         'home': 'M3 10 12 3l9 7v11h-7v-7h-4v7H3Z',
         'fan': 'M12 5v5M5 15v-5h14v5M9 2h6v4H9zM2 15h6v6H2zM16 15h6v6h-6z',
@@ -589,6 +596,15 @@ def page(title: str, body: str, footer: str) -> str:
         f'<path d="{icons[key]}"/></svg>{label}</a>'
         for key, label in [('home', 'Início'), ('fan', 'Leque'), ('cards', 'Fichas'), ('timeline', 'Cronologia')]
     )
+    demo_style = '''
+.fan { max-height: 65dvh; max-width: 100% }
+.legend { margin-top: 6rem }
+@media (max-width: 420px) {
+  header { gap: 4px }
+  header small { font-size: 11px }
+  header a:last-child { padding: 6px; font-size: 12px }
+}
+''' if fictional else ''
     return f"""<!doctype html>
 <html lang="pt-PT">
 <head>
@@ -596,7 +612,7 @@ def page(title: str, body: str, footer: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{esc(title)}: árvore de ficheiro único, gerada por tools/tree.py, que abre sem internet.">
 <title>{esc(title)}</title>
-<style>{stylesheet()}</style>
+<style>{stylesheet()}{demo_style}</style>
 <noscript><style>main section[hidden] {{ display: block }}</style></noscript>
 </head>
 <body>
@@ -604,7 +620,7 @@ def page(title: str, body: str, footer: str) -> str:
 <a href="#home" class="brand"><svg viewBox="0 0 42 46" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
 <path d="M21 43C21 32 19 24 22 5M21 34Q8 31 4 22M21 25Q32 21 37 10M20 21L8 9M21 38Q30 34 36 25"/>
 <path fill="currentColor" d="M22 14Q16 7 24 0Q28 9 22 14M15 16Q6 16 5 5Q15 7 15 16M28 20Q27 10 39 7Q38 16 28 20M14 31Q4 32 1 19Q11 20 14 31M27 36Q28 26 39 22Q39 34 27 36"/>
-</svg>Raízes</a>
+</svg>Raízes</a>{'<small>Família fictícia</small>' if fictional else ''}
 <a href="#cards">Ver pessoas</a>
 </header>
 <nav class="views" aria-label="Vistas da árvore">
@@ -623,7 +639,7 @@ def page(title: str, body: str, footer: str) -> str:
 
 
 def generate(data: dict, today: dt.date, root: str | None = None,
-          include_living: bool = False) -> str:
+          include_living: bool = False, *, fictional: bool = False) -> str:
     family = model(data)
     show, omitted = visible(family, today, include_living)
     if not show:
@@ -664,7 +680,7 @@ def generate(data: dict, today: dt.date, root: str | None = None,
 </section>
 <section id="fan" hidden>
 <h2>Leque dos ascendentes de {esc(name(family['people'][chosen_root]))}</h2>
-{fan(family, chosen_root, show)}
+{fan(family, chosen_root, show, generations=6 if fictional else GENERATIONS)}
 {legend()}
 </section>
 <section id="cards" hidden>
@@ -690,7 +706,9 @@ documento não entra na árvore; fica na lista de pistas.</p>
               f'geocodificação e sem dados inventados. Nenhum pedido externo: o CSS e o '
               f'JavaScript estão neste ficheiro.</p>'
               '<p>Um leque não é uma prova. Abra a ficha, leia a citação, e vá à imagem.</p>')
-    return page(title, body, footer)
+    if fictional:
+        footer = '<p>Os nomes, as datas e as relações foram gerados aleatoriamente. Não há fontes associadas.</p>'
+    return page(title, body, footer, fictional)
 
 
 def main(argv: list[str] | None = None) -> int:

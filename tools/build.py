@@ -22,6 +22,10 @@ from pathlib import Path
 
 from markdown_it import MarkdownIt
 
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from tools import demo
+
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / 'docs'
 GITHUB = 'https://github.com/TomasVSantos/genealogia-pt'
@@ -830,6 +834,8 @@ def build(destination: Path = DOCS) -> dict:
     emit('sobre/index.html', about_page(shell, sources))
     emit('fontes/index.html', sources_page(shell, sources))
     emit('en/index.html', english_home_page(shell, sources))
+
+    emit('exemplos/demo.html', demo.render())
 
     # downloadable static files (schemas, data, licence)
     static_files = [

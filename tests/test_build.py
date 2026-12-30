@@ -34,7 +34,7 @@ def html_pages() -> list[Path]:
 
 # The single-file tree is a standalone document: it opens from file:// and cannot
 # depend on the site's domain, so it has no card and no canonical link.
-STANDALONE = {'exemplos/arvore.html'}
+STANDALONE = {'exemplos/arvore.html', 'exemplos/demo.html'}
 
 
 def site_pages() -> list[Path]:
@@ -54,7 +54,7 @@ class BuildTests(unittest.TestCase):
             text = (DOCS / home).read_text(encoding='utf-8')
             self.assertIn('<h1>Raízes</h1>', text)
             self.assertIn('assets/tree.webp', text)
-            self.assertIn('exemplos/arvore.html', text)
+            self.assertIn('exemplos/demo.html', text)
 
     def test_docs_is_up_to_date(self):
         """docs/ must be exactly what the generator produces."""

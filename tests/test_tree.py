@@ -11,6 +11,7 @@ from pathlib import Path
 
 from common import ROOT, load_json, schema
 
+from tools import demo
 import tools.tree as tree
 from jsonschema import Draft202012Validator
 
@@ -28,6 +29,23 @@ def test_family(people: list[dict] | None = None,
              'events': [{'type': 'birth', 'gedcom': 'BIRT', 'date': '1880-05-02',
                           'qualifier': 'exact'}]}
     return {'people': [bento] + (people or []), 'families': families or []}
+
+
+class FictionalDemo(unittest.TestCase):
+    def test_connected_family_with_gaps(self):
+        data = demo.family_data()
+        Draft202012Validator(schema('familia.schema.json')).validate(data)
+        self.assertEqual([], tree.validate(data))
+        slots = tree.ancestors(tree.model(data), 'P-0001', 6)
+        self.assertEqual(len(data['people']), len(slots))
+        self.assertEqual(7, max(slots).bit_length())
+        self.assertTrue(80 < len(slots) < 127)
+        self.assertTrue(any(len(p['events']) == 1 for p in data['people']))
+        self.assertFalse(data.get('sources'))
+        html = demo.render()
+        self.assertIn('Família fictícia', html)
+        self.assertEqual(len(slots) - 1, html.count('class="slice '))
+        self.assertNotIn('sem dados inventados', html)
 
 
 class File(unittest.TestCase):
