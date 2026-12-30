@@ -84,6 +84,19 @@ class MCPTests(unittest.TestCase):
         text = self.response(6)['result']['content'][0]['text']
         self.assertIn('Vale dos Pinheiros', text)
 
+    def test_search_and_region_ignore_accents(self):
+        def ask(name, arguments):
+            return {'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call',
+                    'params': {'name': name, 'arguments': arguments}}
+        plain, accented, region, accented_region = (
+            response['result']['content'][0]['text'].splitlines()[2:] for response in converse([
+                ask('search_sources', {'term': 'evora'}), ask('search_sources', {'term': 'Évora'}),
+                ask('list_sources', {'region': 'acores'}), ask('list_sources', {'region': 'Açores'})]))
+        self.assertTrue(plain)
+        self.assertEqual(accented, plain)
+        self.assertTrue(region)
+        self.assertEqual(accented_region, region)
+
     def test_unknown_method_returns_an_error(self):
         response = self.response(7)
         self.assertEqual(-32601, response['error']['code'])
@@ -98,6 +111,17 @@ class MCPTests(unittest.TestCase):
         lines = [json.loads(l) for l in result.stdout.decode('utf-8').splitlines() if l.strip()]
         self.assertEqual(-32700, lines[0]['error']['code'])
         self.assertEqual({}, lines[1]['result'])
+
+    def test_valid_json_that_is_not_a_request_does_not_crash(self):
+        responses = converse([
+            [], 5,
+            {'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call', 'params': ['list_sources']},
+            {'jsonrpc': '2.0', 'method': 'notifications/cancelled', 'params': [1]},
+            {'jsonrpc': '2.0', 'id': 2, 'method': 'ping'},
+        ])
+        self.assertEqual([-32600, -32600, -32602],
+                         [response['error']['code'] for response in responses[:3]])
+        self.assertEqual([{'jsonrpc': '2.0', 'id': 2, 'result': {}}], responses[3:])
 
 
 if __name__ == '__main__':
