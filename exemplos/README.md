@@ -1,5 +1,18 @@
 # Exemplos
 
+## Explorar a família Vale
+
+[Abra a árvore](vale.html) para percorrer cinco gerações, consultar as fichas e selecionar
+lugares no mapa. As 31 pessoas, os parentescos e os acontecimentos são fictícios.
+O [ficheiro de exemplo](vale.json) usa `"fictional": true` e não contém fontes.
+
+O mapa funciona sem internet. Usa o contorno de Portugal continental e 20 cidades da
+[cartografia de domínio público Natural Earth](https://www.naturalearthdata.com/).
+O nome tem de coincidir com o do índice, por exemplo `Coimbra, Portugal`.
+Os restantes lugares ficam na lista. Cada número conta acontecimentos, incluindo
+vários da mesma pessoa. Quando nenhum lugar coincide, aparece apenas a lista.
+
+
 Ficheiros prontos a copiar. Servem para não inventar formatos.
 
 | Ficheiro | O que é |

@@ -176,6 +176,10 @@
           }
         }
       }
+    },
+    "fictional": {
+      "type": "boolean",
+      "description": "Identifica uma simulação sem valor documental."
     }
   }
 }

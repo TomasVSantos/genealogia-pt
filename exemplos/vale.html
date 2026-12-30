@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Família Vale · Exemplo fictício: árvore de ficheiro único, gerada por tools/tree.py, que abre sem internet.">
+<title>Família Vale · Exemplo fictício</title>
+<style>
+:root{color-scheme:light;--paper:#f8f6ef;--paper-high:#fffdf7;--ink:#183e36;--ink-faint:#53685f;
+--blue:#176153;--seal:#98492f;--ochre:#835512;--line:#d5d9cd;
+--serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+--sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--serif)}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;
+padding:1rem 4vw;border-top:5px solid var(--ink);border-bottom:1px solid var(--line)}
+h1{font:500 .78rem var(--sans);margin:0;color:var(--ink-faint)}
+.mark{display:block;color:var(--ink);font:bold 1.65rem var(--serif);letter-spacing:-.04em}
+.mark:before{content:"✳";color:var(--seal);margin-right:.45rem}
+.views,.zoom,.controls{display:flex;align-items:center;justify-content:center;gap:.45rem}
+button,#search{font:600 .9rem var(--sans);color:var(--ink);padding:.7rem .95rem}
+button{border:none;background:none;cursor:pointer;border-bottom:2px solid transparent}
+button:hover,summary:hover{color:var(--seal)}
+button[aria-pressed=true]{border-bottom-color:var(--seal);color:var(--seal)}
+#search,.zoom,#depth{background:var(--paper-high);border:1px solid var(--line);border-radius:.35rem}
+#search{justify-self:end;width:min(15rem,100%);min-width:0;font-weight:400}
+#search::placeholder{color:var(--ink-faint)}
+.controls{margin:1rem auto;gap:1rem;flex-wrap:wrap}
+.kicker,figcaption,.node small:first-child{font:600 .68rem var(--sans);letter-spacing:.13em;text-transform:uppercase}
+.kicker{margin-top:2rem;color:var(--seal)}
+.kicker+h2{margin-top:.4rem}
+.atlas{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem}
+figure{margin:0;background:repeating-linear-gradient(0deg,#d9e7de 0 1px,transparent 1px 42px),
+repeating-linear-gradient(90deg,#d9e7de 0 1px,#edf3ed 1px 42px);text-align:center;padding:1rem}
+.atlas svg{width:100%;height: min(60vh,36rem);display:block}
+.land{fill:#fffaf0;stroke:#769887;stroke-width:1.5}
+.atlas a{color:var(--blue);font:bold 16px var(--serif);fill:var(--ink)}
+.atlas circle{fill:var(--seal);stroke:white;stroke-width:1.5}
+.atlas a:hover circle,.atlas a:focus circle{fill:var(--blue)}
+.atlas .count{font:600 11px var(--sans);fill:white}
+.index{max-height:calc(min(60vh,36rem) + 3rem);overflow:auto;padding-right:.5rem}
+.index h3{font-size:1.5rem}
+.index details{padding:.8rem;margin:.5rem 0}
+.index ul{font: .85rem/1.8 var(--sans);padding-left:1rem}
+@media(max-width:760px){.atlas{display:block}.index{margin-top:1rem;max-height:none}.atlas svg{height:auto}}
+main,footer{margin:auto;max-width:76rem;padding:0 4vw 2rem;overflow-wrap:anywhere}
+#tree,#fan{text-align:center}
+.canvas{overflow:auto;background:radial-gradient(#c5d4c8 1px,transparent 1px) center/18px 18px;
+border-block:1px solid var(--line);background-color:#eff2e9;margin-top:1.6rem}
+.pedigree,.pedigree ul{display:flex;align-items:flex-end;list-style:none;padding:0;margin:0}
+.pedigree{width:max-content;margin:auto;padding:2rem .2rem;align-items:center}
+.pedigree:not(.expanded) ul ul ul ul{display:none}
+.pedigree li{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 .35rem}
+.node{position:relative;display:grid;align-content:center;gap:.45rem;width:10rem;min-height:6rem;
+padding:.45rem;border-radius:.45rem;color:white;text-decoration:none;font-size:1.1rem;font-weight:bold;
+border:1px solid #ffffff70;box-shadow:0 8px 18px #14382812}
+.node small{font:500 .75rem var(--sans);color:#fff6e8}
+.node:hover,.node:focus-visible{outline:2px solid var(--blue)}
+.origin{background:#173f36}
+.branch-0{background:#256654;fill:#256654}.branch-1{background:#a95338;fill:#a95338}
+.pedigree ul{position:relative;margin-bottom:2rem}
+.pedigree ul:after,.pedigree ul li:after{content:"";position:absolute;height:1rem;
+top:100%;left:50%;border-left:2px solid #889e91}
+.pedigree ul:after{top:calc(100% + 1rem)}
+.pedigree ul li:has(+li):after{width:50%;border-bottom:2px solid #889e91;border-radius:0 0 0 .6rem}
+.pedigree ul li+li:after{left:0;width:50%;border:solid #889e91;border-width:0 2px 2px 0;border-radius:0 0 .6rem}
+.pedigree .probable>ul:after,.pedigree .probable>ul>li:after{border-style:dashed;border-width:0 0 0 2px}
+.pedigree .probable>ul>li:has(+li):after{border-bottom-width:2px}
+.pedigree .probable>ul>li+li:after{border-width:0 2px 2px 0}
+.zoom{width:max-content}
+summary{cursor:pointer;font-size:1.15rem;font-weight:bold}
+summary span{float:right}
+.card:target{outline:2px solid var(--blue)}
+.card h3{font-size:1.35rem}
+section[hidden]{display:none}
+h2{font-size:clamp(1.5rem,3vw,2.25rem);margin:1.6rem 0 .6rem;line-height:1.2}
+h3{font-size:1rem;margin:0 0 .2rem}
+h4{margin:0 0 .1rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;
+color:var(--ink-faint);font-family:var(--sans)}
+a{color:var(--blue)}
+.small{font-family:var(--sans);font-size:.78rem;color:var(--ink-faint)}
+.empty{font-family:var(--sans);font-size:.85rem;color:var(--ink-faint);font-style:italic}
+/* fan */
+.fan{width:100%;height:auto;max-width:48rem;display:block;margin:2rem auto}
+.slice,.root{stroke:var(--paper);stroke-width:1.6;fill-opacity:.9;stroke-linejoin:round}
+.slice.probable,.root.probable{stroke:var(--ink);stroke-dasharray:7 4}
+.slice.hypothesis,.root.hypothesis{stroke:var(--ink);stroke-dasharray:2 3;fill-opacity:.85}
+.name-in-fan{font:600 10px var(--sans);fill:white;text-anchor:middle;
+dominant-baseline:middle;pointer-events:none}
+.name-in-root{font:600 10px var(--sans);fill:white;text-anchor:middle;
+dominant-baseline:middle;pointer-events:none}
+.fan a:hover,.fan a:focus{filter:brightness(1.6)}
+.legend{text-align:left;margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}
+.legend ul{list-style:none;margin:0 0 .8rem;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;
+font-family:var(--sans);font-size:.82rem}
+.legend .sample{display:inline-block;width:2.2rem;height:0;border-top:2.5px solid var(--ink);
+vertical-align:middle;margin-right:.4rem}
+.legend .sample.probable{border-top-style:dashed}
+.legend .sample.hypothesis{border-top-style:dotted}
+.legend .sample.branch-0,.legend .sample.branch-1{height:11px;border:0;border-radius:2px}
+/* cards */
+.card{background:var(--paper-high);border:1px solid var(--line);border-radius:.4rem;
+padding:1.2rem;margin:1rem 0}
+.status{font-family:var(--sans);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;
+padding:.12rem .45rem;border-radius:2px;border:1px solid;vertical-align:middle}
+.status--documented{color:var(--blue);border-color:var(--blue)}
+.status--probable{color:var(--seal);border-color:var(--seal)}
+.status--hypothesis{color:var(--ochre);border-color:var(--ochre)}
+table.facts{width:100%;border-collapse:collapse;margin:.6rem 0;font-family:var(--sans);font-size:.82rem}
+table.facts caption{text-align:left;font-size:.78rem;color:var(--ink-faint);padding-bottom:.2rem}
+table.facts th,table.facts td{text-align:left;vertical-align:top;padding:.35rem .5rem;
+border-top:1px solid var(--line)}
+table.facts th{font-weight:600;white-space:nowrap}
+.citation{max-width:22rem}
+.citation .level{font-family:var(--mono);font-size:.72rem;color:var(--ink-faint)}
+.relatives-row{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
+.relatives ul{list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:.84rem}
+/* timeline */
+.control{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;font-family:var(--sans);
+font-size:.85rem;margin:.4rem 0 1rem}
+.control input[type=range]{flex:1 1 18rem;accent-color:var(--blue)}
+.control output{font-family:var(--mono);font-weight:700;min-width:3.4rem}
+.control p{flex:1 0 100%;margin:0}
+.lives{list-style:none;margin:0;padding:0}
+.life{padding-block:.6rem;display:flex;align-items:center;gap:.6rem;font-family:var(--sans);font-size:.84rem}
+.life .who{flex:0 0 12rem;color:var(--ink);text-decoration:none;white-space:nowrap;
+overflow:hidden;text-overflow:ellipsis}
+.life .bar{position:relative;flex:1 1 auto;height:.7rem;background:var(--line);
+border-radius:2px;min-width:6rem}
+.life .bar span{position:absolute;top:0;bottom:0;border-radius:2px}
+.bar--fictional span,.bar--documented span{background:var(--blue)}
+.bar--probable span{background:var(--seal);opacity:.55}
+.bar--hypothesis span{background:var(--ochre);opacity:.45}
+.life .dates{flex:0 0 5.5rem;text-align:right;color:var(--ink-faint);font-family:var(--mono);font-size:.76rem}
+.life.living .who{font-weight:700;color:var(--seal)}
+footer{border-top:1px solid var(--line);padding:1.2rem;font-family:var(--sans);
+font-size:.78rem;color:var(--ink-faint)}
+footer p{margin:.2rem 0}
+@media(max-width:980px){
+header{grid-template-columns:1fr 1fr}
+.views{grid-row:2;grid-column:1/-1;justify-self:center;max-width:100%;flex-wrap:wrap;justify-content:center}
+button{padding:.65rem .6rem;font-size:.8rem}
+}
+@media(max-width:600px){
+header{padding:.8rem;gap:.7rem}h1{font-size:1rem}
+.views{gap:.15rem}.views button{padding:.65rem .45rem;font-size:.75rem}
+table.facts :is(tbody,tr,td,th){display:block;white-space:normal;border:none;padding:.15rem 0}
+table.facts thead{display:none}table.facts tr{border-top:1px solid var(--line);padding:.6rem 0}
+.life .who{flex:1;white-space:normal}.life .bar{min-width:3rem;flex:1}
+.control input[type=range]{flex:1;min-width:5rem}
+.pedigree:not(.expanded) ul ul ul{display:none}
+.node{width:7.6rem;font-size:1rem}.pedigree{padding:2rem 0}.pedigree li{padding:0 .25rem}
+}
+@media print{
+:root{color-scheme:light;--ink:black;--ink-faint:#444;--paper:white;--paper-high:white;
+--blue:#17416f;--seal:#a95338;--ochre:#704200}
+nav.views,#search,.controls{display:none}section[hidden],article[hidden]{display:block}
+.pedigree:not(.expanded) ul ul ul,.pedigree:not(.expanded) ul ul ul ul{display:flex}.canvas{overflow:visible}.pedigree{zoom:.55!important}.node,.node small{color:black}
+.card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="header-bar">
+<h1><span class="mark">Caderneta</span>Família Vale · Exemplo fictício</h1>
+<nav class="views" aria-label="Vistas da árvore">
+<button aria-pressed="true" data-view="tree">Árvore</button>
+<button aria-pressed="false" data-view="fan">Leque</button>
+<button aria-pressed="false" data-view="cards">Fichas</button>
+<button aria-pressed="false" data-view="timeline">Datas</button>
+<button aria-pressed="false" data-view="places">Mapa</button>
+</nav>
+<input id="search" type="search" placeholder="Pesquisar pessoas" aria-label="Pesquisar pessoas">
+</header>
+<main>
+<section id="tree">
+<div class="kicker">31 pessoas · 5 gerações</div>
+<h2>Ascendentes de Leonor Vale</h2>
+<p class="small">Simulação · Pessoas, datas e relações fictícias. Selecione uma pessoa para consultar a ficha.</p>
+<div class="canvas" tabindex="0"><ul class="pedigree"><li class="fictional"><ul><li class="fictional"><ul><li class="fictional"><ul><li class="fictional"><ul><li class="fictional"><a class="node branch-0" href="#P-0016"><small>Trisavô</small>Joaquim Vale<small>1778 – 1849</small></a></li><li class="fictional"><a class="node branch-0" href="#P-0017"><small>Trisavó</small>Luz Costa<small>1771 – 1853</small></a></li></ul><a class="node branch-0" href="#P-0008"><small>Bisavô</small>António Vale<small>1808 – 1872</small></a></li><li class="fictional"><ul><li class="fictional"><a class="node branch-0" href="#P-0018"><small>Trisavô</small>Gaspar Sá<small>1775 – 1841</small></a></li><li class="fictional"><a class="node branch-0" href="#P-0019"><small>Trisavó</small>Rita Melo<small>1779 – 1856</small></a></li></ul><a class="node branch-0" href="#P-0009"><small>Bisavó</small>Inês Sá<small>1801 – 1876</small></a></li></ul><a class="node branch-0" href="#P-0004"><small>Avô</small>Tomás Vale<small>1832 – 1906</small></a></li><li class="fictional"><ul><li class="fictional"><ul><li class="fictional"><a class="node branch-0" href="#P-0020"><small>Trisavô</small>Álvaro Prado<small>1772 – 1833</small></a></li><li class="fictional"><a class="node branch-0" href="#P-0021"><small>Trisavó</small>Isabel Dias<small>1776 – 1848</small></a></li></ul><a class="node branch-0" href="#P-0010"><small>Bisavô</small>Bento Prado<small>1805 – 1864</small></a></li><li class="fictional"><ul><li class="fictional"><a class="node branch-0" href="#P-0022"><small>Trisavô</small>João Neves<small>1780 – 1863</small></a></li><li class="fictional"><a class="node branch-0" href="#P-0023"><small>Trisavó</small>Teresa Luz<small>1773 – 1840</small></a></li></ul><a class="node branch-0" href="#P-0011"><small>Bisavó</small>Maria Neves<small>1809 – 1879</small></a></li></ul><a class="node branch-0" href="#P-0005"><small>Avó</small>Clara Prado<small>1836 – 1894</small></a></li></ul><a class="node branch-0" href="#P-0002"><small>Pai</small>Duarte Vale<small>1864 – 1943</small></a></li><li class="fictional"><ul><li class="fictional"><ul><li class="fictional"><ul><li class="fictional"><a class="node branch-1" href="#P-0024"><small>Trisavô</small>Francisco Moura<small>1777 – 1855</small></a></li><li class="fictional"><a class="node branch-1" href="#P-0025"><small>Trisavó</small>Ana Cruz<small>1770 – 1832</small></a></li></ul><a class="node branch-1" href="#P-0012"><small>Bisavô</small>Simão Moura<small>1802 – 1883</small></a></li><li class="fictional"><ul><li class="fictional"><a class="node branch-1" href="#P-0026"><small>Trisavô</small>Diogo Lima<small>1774 – 1847</small></a></li><li class="fictional"><a class="node branch-1" href="#P-0027"><small>Trisavó</small>Amélia Ramos<small>1778 – 1835</small></a></li></ul><a class="node branch-1" href="#P-0013"><small>Bisavó</small>Luísa Lima<small>1806 – 1871</small></a></li></ul><a class="node branch-1" href="#P-0006"><small>Avô</small>Afonso Moura<small>1829 – 1898</small></a></li><li class="fictional"><ul><li class="fictional"><ul><li class="fictional"><a class="node branch-1" href="#P-0028"><small>Trisavô</small>José Reis<small>1771 – 1839</small></a></li><li class="fictional"><a class="node branch-1" href="#P-0029"><small>Trisavó</small>Elisa Pires<small>1775 – 1854</small></a></li></ul><a class="node branch-1" href="#P-0014"><small>Bisavô</small>Manuel Reis<small>1799 – 1875</small></a></li><li class="fictional"><ul><li class="fictional"><a class="node branch-1" href="#P-0030"><small>Trisavô</small>Pedro Serra<small>1779 – 1842</small></a></li><li class="fictional"><a class="node branch-1" href="#P-0031"><small>Trisavó</small>Emília Matos<small>1772 – 1846</small></a></li></ul><a class="node branch-1" href="#P-0015"><small>Bisavó</small>Alice Serra<small>1803 – 1863</small></a></li></ul><a class="node branch-1" href="#P-0007"><small>Avó</small>Rosa Reis<small>1833 – 1913</small></a></li></ul><a class="node branch-1" href="#P-0003"><small>Mãe</small>Beatriz Moura<small>1857 – 1920</small></a></li></ul><a class="node origin" href="#P-0001"><small>Pessoa de partida</small>Leonor Vale<small>1889 – 1957</small></a></li></ul></div>
+<div class="controls"><button id="depth">Ver todas as gerações</button><div class="zoom"><button aria-label="Reduzir">−</button><button aria-label="Repor escala">100%</button><button aria-label="Ampliar">+</button></div></div>
+</section>
+<section id="places" hidden>
+<h2>Geografia da família</h2>
+<div class="atlas"><figure><svg viewBox="-110 0 530 560" role="group" aria-label="Portugal continental"><path class="land" d="M92.9,35.9 107.2,24.7 131.8,16.3 135.8,16.6 142.1,28.2 134.9,40.4 140.4,48.8 144.8,48.6 158,41.6 175.3,41.2 189,46.4 197.3,46.6 212.1,40.5 213.2,34.5 216.8,31.9 225.7,34.9 238.2,35.5 240.7,33.6 250.5,36.5 257,35.8 261.6,42.6 262.8,62.7 280.6,65.8 285.5,69.8 287.8,76.8 273.4,92.5 261,99.6 251.5,108.5 245,119.2 236.9,123.8 233.4,129.1 238.8,142.2 240.5,152.3 241.8,164.6 239.2,185.7 242.4,195.7 226.9,209.2 225.5,213.2 235.9,227.8 229.9,250.2 225.2,258.6 219.1,261.8 193.5,261.9 187.3,263.8 194.2,276.4 202.5,283.5 204.8,296.2 214.9,316.5 224.7,319.3 228.2,324.4 224.5,339.3 206.6,358.5 201.9,384.3 219.9,411.9 231.2,411.2 226.3,425.5 213.9,429.4 194.3,457.2 189.7,471.5 197.1,512.1 190.5,513.2 164.6,529.4 156.6,529.5 141.6,522.3 106.6,517.9 95.8,522.5 87.5,522.4 80.9,528.4 76.2,526.8 90.1,486.9 89.8,470.8 91.8,456.7 89.5,442.8 85.2,434.1 91,411.6 90.4,400 85,385.3 101.2,387.6 91.3,378.2 59.8,385.2 60.5,376.1 57,364.3 68.9,360.3 74.4,355.3 77.7,349.7 76,339.7 80.7,330.2 91.8,322.2 86.1,323.4 79.5,328.4 65.7,355.7 48.9,360.2 40,356.9 39.9,344.7 43.2,334 44.5,318.8 49.2,305.2 47.5,296.2 56.9,287.4 64.7,275.7 88.3,218.4 84.6,212.1 85.7,204.1 93.3,169.4 100,154.7 101.9,121.4 95.9,101.5 90.8,74 90.4,64.8 94.6,60.2 87.7,59.5 84.5,53.5 85.3,46.8 92.9,35.9Z"/><a href="#place-0"><title>Coimbra, Portugal · 9</title><path d="M120.3,210.0 L12,210.0" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="120.3" cy="210.0" r="13.0"/><text x="120.3" y="214.0" text-anchor="middle" class="count">9</text><text x="12" y="205.0" text-anchor="end">Coimbra</text></a><a href="#place-1"><title>Faro, Portugal · 8</title><path d="M157.1,528.3 L292,528.3" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="157.1" cy="528.3" r="12.7"/><text x="157.1" y="532.3" text-anchor="middle" class="count">8</text><text x="292" y="523.3" text-anchor="start">Faro</text></a><a href="#place-2"><title>Lisboa, Portugal · 7</title><path d="M64.8,357.5 L12,353.5" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="64.8" cy="357.5" r="12.3"/><text x="64.8" y="361.5" text-anchor="middle" class="count">7</text><text x="12" y="348.5" text-anchor="end">Lisboa</text></a><a href="#place-3"><title>Braga, Portugal · 7</title><path d="M120.0,74.5 L292,74.5" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="120.0" cy="74.5" r="12.3"/><text x="120.0" y="78.5" text-anchor="middle" class="count">7</text><text x="292" y="69.5" text-anchor="start">Braga</text></a><a href="#place-4"><title>Aveiro, Portugal · 7</title><path d="M102.5,165.9 L12,165.9" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="102.5" cy="165.9" r="12.3"/><text x="102.5" y="169.9" text-anchor="middle" class="count">7</text><text x="12" y="160.9" text-anchor="end">Aveiro</text></a><a href="#place-5"><title>Évora, Portugal · 7</title><path d="M159.1,374.0 L292,374.0" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="159.1" cy="374.0" r="12.3"/><text x="159.1" y="378.0" text-anchor="middle" class="count">7</text><text x="292" y="369.0" text-anchor="start">Évora</text></a><a href="#place-6"><title>Beja, Portugal · 5</title><path d="M162.4,428.6 L292,428.6" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="162.4" cy="428.6" r="11.5"/><text x="162.4" y="432.6" text-anchor="middle" class="count">5</text><text x="292" y="423.6" text-anchor="start">Beja</text></a><a href="#place-7"><title>Porto, Portugal · 4</title><path d="M104.7,114.8 L12,114.8" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="104.7" cy="114.8" r="11.0"/><text x="104.7" y="118.8" text-anchor="middle" class="count">4</text><text x="12" y="109.8" text-anchor="end">Porto</text></a><a href="#place-8"><title>Viseu, Portugal · 4</title><path d="M158.8,164.3 L292,156.3" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="158.8" cy="164.3" r="11.0"/><text x="158.8" y="168.3" text-anchor="middle" class="count">4</text><text x="292" y="151.3" text-anchor="start">Viseu</text></a><a href="#place-9"><title>Guarda, Portugal · 1</title><path d="M208.1,175.9 L292,187.9" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="208.1" cy="175.9" r="9.0"/><text x="208.1" y="179.9" text-anchor="middle" class="count">1</text><text x="292" y="182.9" text-anchor="start">Guarda</text></a><a href="#place-10"><title>Leiria, Portugal · 1</title><path d="M90.8,256.1 L12,256.1" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="90.8" cy="256.1" r="9.0"/><text x="90.8" y="260.1" text-anchor="middle" class="count">1</text><text x="12" y="251.10000000000002" text-anchor="end">Leiria</text></a><a href="#place-11"><title>Setúbal, Portugal · 1</title><path d="M83.6,377.0 L12,383.0" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="83.6" cy="377.0" r="9.0"/><text x="83.6" y="381.0" text-anchor="middle" class="count">1</text><text x="12" y="378.0" text-anchor="end">Setúbal</text></a><a href="#place-12"><title>Portimão, Portugal · 1</title><path d="M111.5,516.6 L12,516.6" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="111.5" cy="516.6" r="9.0"/><text x="111.5" y="520.6" text-anchor="middle" class="count">1</text><text x="12" y="511.6" text-anchor="end">Portimão</text></a></svg><figcaption>Portugal continental · Natural Earth</figcaption></figure><div class="index"><h3>Índice de lugares</h3><p class="small">13 de 13 lugares no mapa. Os números indicam factos.</p><details id="place-0" class="card"><summary>Coimbra, Portugal <span class="status">9</span></summary><ul><li><a href="#P-0001">Leonor Vale</a> · nascimento · 1889</li><li><a href="#P-0001">Leonor Vale</a> · óbito · 1957</li><li><a href="#P-0002">Duarte Vale</a> · óbito · 1943</li><li><a href="#P-0003">Beatriz Moura</a> · óbito · 1920</li><li><a href="#P-0011">Maria Neves</a> · nascimento · 1809</li><li><a href="#P-0021">Isabel Dias</a> · nascimento · 1776</li><li><a href="#P-0022">João Neves</a> · óbito · 1863</li><li><a href="#P-0023">Teresa Luz</a> · nascimento · 1773</li><li><a href="#P-0023">Teresa Luz</a> · óbito · 1840</li></ul></details><details id="place-1" class="card"><summary>Faro, Portugal <span class="status">8</span></summary><ul><li><a href="#P-0007">Rosa Reis</a> · nascimento · 1833</li><li><a href="#P-0014">Manuel Reis</a> · óbito · 1875</li><li><a href="#P-0015">Alice Serra</a> · nascimento · 1803</li><li><a href="#P-0015">Alice Serra</a> · óbito · 1863</li><li><a href="#P-0029">Elisa Pires</a> · nascimento · 1775</li><li><a href="#P-0030">Pedro Serra</a> · nascimento · 1779</li><li><a href="#P-0030">Pedro Serra</a> · óbito · 1842</li><li><a href="#P-0031">Emília Matos</a> · óbito · 1846</li></ul></details><details id="place-2" class="card"><summary>Lisboa, Portugal <span class="status">7</span></summary><ul><li><a href="#P-0003">Beatriz Moura</a> · nascimento · 1857</li><li><a href="#P-0006">Afonso Moura</a> · óbito · 1898</li><li><a href="#P-0007">Rosa Reis</a> · óbito · 1913</li><li><a href="#P-0012">Simão Moura</a> · nascimento · 1802</li><li><a href="#P-0024">Francisco Moura</a> · nascimento · 1777</li><li><a href="#P-0024">Francisco Moura</a> · óbito · 1855</li><li><a href="#P-0025">Ana Cruz</a> · óbito · 1832</li></ul></details><details id="place-3" class="card"><summary>Braga, Portugal <span class="status">7</span></summary><ul><li><a href="#P-0004">Tomás Vale</a> · nascimento · 1832</li><li><a href="#P-0008">António Vale</a> · nascimento · 1808</li><li><a href="#P-0008">António Vale</a> · óbito · 1872</li><li><a href="#P-0009">Inês Sá</a> · óbito · 1876</li><li><a href="#P-0016">Joaquim Vale</a> · óbito · 1849</li><li><a href="#P-0017">Luz Costa</a> · nascimento · 1771</li><li><a href="#P-0017">Luz Costa</a> · óbito · 1853</li></ul></details><details id="place-4" class="card"><summary>Aveiro, Portugal <span class="status">7</span></summary><ul><li><a href="#P-0005">Clara Prado</a> · nascimento · 1836</li><li><a href="#P-0010">Bento Prado</a> · nascimento · 1805</li><li><a href="#P-0010">Bento Prado</a> · óbito · 1864</li><li><a href="#P-0011">Maria Neves</a> · óbito · 1879</li><li><a href="#P-0020">Álvaro Prado</a> · nascimento · 1772</li><li><a href="#P-0020">Álvaro Prado</a> · óbito · 1833</li><li><a href="#P-0021">Isabel Dias</a> · óbito · 1848</li></ul></details><details id="place-5" class="card"><summary>Évora, Portugal <span class="status">7</span></summary><ul><li><a href="#P-0006">Afonso Moura</a> · nascimento · 1829</li><li><a href="#P-0012">Simão Moura</a> · óbito · 1883</li><li><a href="#P-0013">Luísa Lima</a> · nascimento · 1806</li><li><a href="#P-0013">Luísa Lima</a> · óbito · 1871</li><li><a href="#P-0026">Diogo Lima</a> · nascimento · 1774</li><li><a href="#P-0026">Diogo Lima</a> · óbito · 1847</li><li><a href="#P-0027">Amélia Ramos</a> · óbito · 1835</li></ul></details><details id="place-6" class="card"><summary>Beja, Portugal <span class="status">5</span></summary><ul><li><a href="#P-0014">Manuel Reis</a> · nascimento · 1799</li><li><a href="#P-0027">Amélia Ramos</a> · nascimento · 1778</li><li><a href="#P-0028">José Reis</a> · nascimento · 1771</li><li><a href="#P-0028">José Reis</a> · óbito · 1839</li><li><a href="#P-0029">Elisa Pires</a> · óbito · 1854</li></ul></details><details id="place-7" class="card"><summary>Porto, Portugal <span class="status">4</span></summary><ul><li><a href="#P-0002">Duarte Vale</a> · nascimento · 1864</li><li><a href="#P-0004">Tomás Vale</a> · óbito · 1906</li><li><a href="#P-0005">Clara Prado</a> · óbito · 1894</li><li><a href="#P-0016">Joaquim Vale</a> · nascimento · 1778</li></ul></details><details id="place-8" class="card"><summary>Viseu, Portugal <span class="status">4</span></summary><ul><li><a href="#P-0009">Inês Sá</a> · nascimento · 1801</li><li><a href="#P-0018">Gaspar Sá</a> · nascimento · 1775</li><li><a href="#P-0018">Gaspar Sá</a> · óbito · 1841</li><li><a href="#P-0019">Rita Melo</a> · óbito · 1856</li></ul></details><details id="place-9" class="card"><summary>Guarda, Portugal <span class="status">1</span></summary><ul><li><a href="#P-0019">Rita Melo</a> · nascimento · 1779</li></ul></details><details id="place-10" class="card"><summary>Leiria, Portugal <span class="status">1</span></summary><ul><li><a href="#P-0022">João Neves</a> · nascimento · 1780</li></ul></details><details id="place-11" class="card"><summary>Setúbal, Portugal <span class="status">1</span></summary><ul><li><a href="#P-0025">Ana Cruz</a> · nascimento · 1770</li></ul></details><details id="place-12" class="card"><summary>Portimão, Portugal <span class="status">1</span></summary><ul><li><a href="#P-0031">Emília Matos</a> · nascimento · 1772</li></ul></details></div></div>
+</section>
+<section id="fan" hidden>
+<h2>Leque dos ascendentes de Leonor Vale</h2>
+<svg class="fan" viewBox="74.0 40.0 632.0 376.0" role="group" aria-label="Leque dos ascendentes">
+<a href="#P-0002"><path class="slice fictional branch-0" d="M 336.0 356.0 L 272.0 356.0 A 118.0 118.0 0 0 1 390.0 238.0 L 390.0 302.0 A 54.0 54.0 0 0 0 336.0 356.0 Z"><title>Duarte Vale — ligação ficção</title></path></a>
+<text class="name-in-fan" x="329.2" y="289.7">Duarte</text>
+<text class="name-in-fan" x="329.2" y="300.7">Vale</text>
+<a href="#P-0003"><path class="slice fictional branch-1" d="M 390.0 302.0 L 390.0 238.0 A 118.0 118.0 0 0 1 508.0 356.0 L 444.0 356.0 A 54.0 54.0 0 0 0 390.0 302.0 Z"><title>Beatriz Moura — ligação ficção</title></path></a>
+<text class="name-in-fan" x="450.8" y="289.7">Beatriz</text>
+<text class="name-in-fan" x="450.8" y="300.7">Moura</text>
+<a href="#P-0004"><path class="slice fictional branch-0" d="M 272.0 356.0 L 208.0 356.0 A 182.0 182.0 0 0 1 261.3 227.3 L 306.6 272.6 A 118.0 118.0 0 0 0 272.0 356.0 Z"><title>Tomás Vale — ligação ficção</title></path></a>
+<text class="name-in-fan" x="251.4" y="293.1">Tomás</text>
+<text class="name-in-fan" x="251.4" y="304.1">Vale</text>
+<a href="#P-0005"><path class="slice fictional branch-0" d="M 306.6 272.6 L 261.3 227.3 A 182.0 182.0 0 0 1 390.0 174.0 L 390.0 238.0 A 118.0 118.0 0 0 0 306.6 272.6 Z"><title>Clara Prado — ligação ficção</title></path></a>
+<text class="name-in-fan" x="332.6" y="211.9">Clara</text>
+<text class="name-in-fan" x="332.6" y="222.9">Prado</text>
+<a href="#P-0006"><path class="slice fictional branch-1" d="M 390.0 238.0 L 390.0 174.0 A 182.0 182.0 0 0 1 518.7 227.3 L 473.4 272.6 A 118.0 118.0 0 0 0 390.0 238.0 Z"><title>Afonso Moura — ligação ficção</title></path></a>
+<text class="name-in-fan" x="447.4" y="211.9">Afonso</text>
+<text class="name-in-fan" x="447.4" y="222.9">Moura</text>
+<a href="#P-0007"><path class="slice fictional branch-1" d="M 473.4 272.6 L 518.7 227.3 A 182.0 182.0 0 0 1 572.0 356.0 L 508.0 356.0 A 118.0 118.0 0 0 0 473.4 272.6 Z"><title>Rosa Reis — ligação ficção</title></path></a>
+<text class="name-in-fan" x="528.6" y="293.1">Rosa</text>
+<text class="name-in-fan" x="528.6" y="304.1">Reis</text>
+<a href="#P-0008"><path class="slice fictional branch-0" d="M 208.0 356.0 L 144.0 356.0 A 246.0 246.0 0 0 1 162.7 261.9 L 221.9 286.4 A 182.0 182.0 0 0 0 208.0 356.0 Z"><title>António Vale — ligação ficção</title></path></a>
+<text class="name-in-fan" x="180.1" y="308.8">António</text>
+<text class="name-in-fan" x="180.1" y="319.8">Vale</text>
+<a href="#P-0009"><path class="slice fictional branch-0" d="M 221.9 286.4 L 162.7 261.9 A 246.0 246.0 0 0 1 216.1 182.1 L 261.3 227.3 A 182.0 182.0 0 0 0 221.9 286.4 Z"><title>Inês Sá — ligação ficção</title></path></a>
+<text class="name-in-fan" x="212.1" y="231.6">Inês</text>
+<text class="name-in-fan" x="212.1" y="242.6">Sá</text>
+<a href="#P-0010"><path class="slice fictional branch-0" d="M 261.3 227.3 L 216.1 182.1 A 246.0 246.0 0 0 1 295.9 128.7 L 320.4 187.9 A 182.0 182.0 0 0 0 261.3 227.3 Z"><title>Bento Prado — ligação ficção</title></path></a>
+<text class="name-in-fan" x="271.1" y="172.6">Bento</text>
+<text class="name-in-fan" x="271.1" y="183.6">Prado</text>
+<a href="#P-0011"><path class="slice fictional branch-0" d="M 320.4 187.9 L 295.9 128.7 A 246.0 246.0 0 0 1 390.0 110.0 L 390.0 174.0 A 182.0 182.0 0 0 0 320.4 187.9 Z"><title>Maria Neves — ligação ficção</title></path></a>
+<text class="name-in-fan" x="348.3" y="140.6">Maria</text>
+<text class="name-in-fan" x="348.3" y="151.6">Neves</text>
+<a href="#P-0012"><path class="slice fictional branch-1" d="M 390.0 174.0 L 390.0 110.0 A 246.0 246.0 0 0 1 484.1 128.7 L 459.6 187.9 A 182.0 182.0 0 0 0 390.0 174.0 Z"><title>Simão Moura — ligação ficção</title></path></a>
+<text class="name-in-fan" x="431.7" y="140.6">Simão</text>
+<text class="name-in-fan" x="431.7" y="151.6">Moura</text>
+<a href="#P-0013"><path class="slice fictional branch-1" d="M 459.6 187.9 L 484.1 128.7 A 246.0 246.0 0 0 1 563.9 182.1 L 518.7 227.3 A 182.0 182.0 0 0 0 459.6 187.9 Z"><title>Luísa Lima — ligação ficção</title></path></a>
+<text class="name-in-fan" x="508.9" y="172.6">Luísa</text>
+<text class="name-in-fan" x="508.9" y="183.6">Lima</text>
+<a href="#P-0014"><path class="slice fictional branch-1" d="M 518.7 227.3 L 563.9 182.1 A 246.0 246.0 0 0 1 617.3 261.9 L 558.1 286.4 A 182.0 182.0 0 0 0 518.7 227.3 Z"><title>Manuel Reis — ligação ficção</title></path></a>
+<text class="name-in-fan" x="567.9" y="231.6">Manuel</text>
+<text class="name-in-fan" x="567.9" y="242.6">Reis</text>
+<a href="#P-0015"><path class="slice fictional branch-1" d="M 558.1 286.4 L 617.3 261.9 A 246.0 246.0 0 0 1 636.0 356.0 L 572.0 356.0 A 182.0 182.0 0 0 0 558.1 286.4 Z"><title>Alice Serra — ligação ficção</title></path></a>
+<text class="name-in-fan" x="599.9" y="308.8">Alice</text>
+<text class="name-in-fan" x="599.9" y="319.8">Serra</text>
+<a href="#P-0016"><path class="slice fictional branch-0" d="M 144.0 356.0 L 80.0 356.0 A 310.0 310.0 0 0 1 86.0 295.5 L 148.7 308.0 A 246.0 246.0 0 0 0 144.0 356.0 Z"><title>Joaquim Vale — ligação ficção</title></path></a>
+<text class="name-in-fan" x="113.3" y="323.3">Joaquim</text>
+<text class="name-in-fan" x="113.3" y="334.3">Vale</text>
+<a href="#P-0017"><path class="slice fictional branch-0" d="M 148.7 308.0 L 86.0 295.5 A 310.0 310.0 0 0 1 103.6 237.4 L 162.7 261.9 A 246.0 246.0 0 0 0 148.7 308.0 Z"><title>Luz Costa — ligação ficção</title></path></a>
+<text class="name-in-fan" x="124.0" y="269.8">Luz</text>
+<text class="name-in-fan" x="124.0" y="280.8">Costa</text>
+<a href="#P-0018"><path class="slice fictional branch-0" d="M 162.7 261.9 L 103.6 237.4 A 310.0 310.0 0 0 1 132.2 183.8 L 185.5 219.3 A 246.0 246.0 0 0 0 162.7 261.9 Z"><title>Gaspar Sá — ligação ficção</title></path></a>
+<text class="name-in-fan" x="144.8" y="219.5">Gaspar</text>
+<text class="name-in-fan" x="144.8" y="230.5">Sá</text>
+<a href="#P-0019"><path class="slice fictional branch-0" d="M 185.5 219.3 L 132.2 183.8 A 310.0 310.0 0 0 1 170.8 136.8 L 216.1 182.1 A 246.0 246.0 0 0 0 185.5 219.3 Z"><title>Rita Melo — ligação ficção</title></path></a>
+<text class="name-in-fan" x="175.1" y="174.1">Rita</text>
+<text class="name-in-fan" x="175.1" y="185.1">Melo</text>
+<a href="#P-0020"><path class="slice fictional branch-0" d="M 216.1 182.1 L 170.8 136.8 A 310.0 310.0 0 0 1 217.8 98.2 L 253.3 151.5 A 246.0 246.0 0 0 0 216.1 182.1 Z"><title>Álvaro Prado — ligação ficção</title></path></a>
+<text class="name-in-fan" x="213.6" y="135.6">Álvaro</text>
+<text class="name-in-fan" x="213.6" y="146.6">Prado</text>
+<a href="#P-0021"><path class="slice fictional branch-0" d="M 253.3 151.5 L 217.8 98.2 A 310.0 310.0 0 0 1 271.4 69.6 L 295.9 128.7 A 246.0 246.0 0 0 0 253.3 151.5 Z"><title>Isabel Dias — ligação ficção</title></path></a>
+<text class="name-in-fan" x="259.0" y="105.3">Isabel</text>
+<text class="name-in-fan" x="259.0" y="116.3">Dias</text>
+<a href="#P-0022"><path class="slice fictional branch-0" d="M 295.9 128.7 L 271.4 69.6 A 310.0 310.0 0 0 1 329.5 52.0 L 342.0 114.7 A 246.0 246.0 0 0 0 295.9 128.7 Z"><title>João Neves — ligação ficção</title></path></a>
+<text class="name-in-fan" x="309.3" y="84.5">João</text>
+<text class="name-in-fan" x="309.3" y="95.5">Neves</text>
+<a href="#P-0023"><path class="slice fictional branch-0" d="M 342.0 114.7 L 329.5 52.0 A 310.0 310.0 0 0 1 390.0 46.0 L 390.0 110.0 A 246.0 246.0 0 0 0 342.0 114.7 Z"><title>Teresa Luz — ligação ficção</title></path></a>
+<text class="name-in-fan" x="362.8" y="73.8">Teresa</text>
+<text class="name-in-fan" x="362.8" y="84.8">Luz</text>
+<a href="#P-0024"><path class="slice fictional branch-1" d="M 390.0 110.0 L 390.0 46.0 A 310.0 310.0 0 0 1 450.5 52.0 L 438.0 114.7 A 246.0 246.0 0 0 0 390.0 110.0 Z"><title>Francisco Moura — ligação ficção</title></path></a>
+<text class="name-in-fan" x="417.2" y="73.8">Francis…</text>
+<text class="name-in-fan" x="417.2" y="84.8">Moura</text>
+<a href="#P-0025"><path class="slice fictional branch-1" d="M 438.0 114.7 L 450.5 52.0 A 310.0 310.0 0 0 1 508.6 69.6 L 484.1 128.7 A 246.0 246.0 0 0 0 438.0 114.7 Z"><title>Ana Cruz — ligação ficção</title></path></a>
+<text class="name-in-fan" x="470.7" y="84.5">Ana</text>
+<text class="name-in-fan" x="470.7" y="95.5">Cruz</text>
+<a href="#P-0026"><path class="slice fictional branch-1" d="M 484.1 128.7 L 508.6 69.6 A 310.0 310.0 0 0 1 562.2 98.2 L 526.7 151.5 A 246.0 246.0 0 0 0 484.1 128.7 Z"><title>Diogo Lima — ligação ficção</title></path></a>
+<text class="name-in-fan" x="521.0" y="105.3">Diogo</text>
+<text class="name-in-fan" x="521.0" y="116.3">Lima</text>
+<a href="#P-0027"><path class="slice fictional branch-1" d="M 526.7 151.5 L 562.2 98.2 A 310.0 310.0 0 0 1 609.2 136.8 L 563.9 182.1 A 246.0 246.0 0 0 0 526.7 151.5 Z"><title>Amélia Ramos — ligação ficção</title></path></a>
+<text class="name-in-fan" x="566.4" y="135.6">Amélia</text>
+<text class="name-in-fan" x="566.4" y="146.6">Ramos</text>
+<a href="#P-0028"><path class="slice fictional branch-1" d="M 563.9 182.1 L 609.2 136.8 A 310.0 310.0 0 0 1 647.8 183.8 L 594.5 219.3 A 246.0 246.0 0 0 0 563.9 182.1 Z"><title>José Reis — ligação ficção</title></path></a>
+<text class="name-in-fan" x="604.9" y="174.1">José</text>
+<text class="name-in-fan" x="604.9" y="185.1">Reis</text>
+<a href="#P-0029"><path class="slice fictional branch-1" d="M 594.5 219.3 L 647.8 183.8 A 310.0 310.0 0 0 1 676.4 237.4 L 617.3 261.9 A 246.0 246.0 0 0 0 594.5 219.3 Z"><title>Elisa Pires — ligação ficção</title></path></a>
+<text class="name-in-fan" x="635.2" y="219.5">Elisa</text>
+<text class="name-in-fan" x="635.2" y="230.5">Pires</text>
+<a href="#P-0030"><path class="slice fictional branch-1" d="M 617.3 261.9 L 676.4 237.4 A 310.0 310.0 0 0 1 694.0 295.5 L 631.3 308.0 A 246.0 246.0 0 0 0 617.3 261.9 Z"><title>Pedro Serra — ligação ficção</title></path></a>
+<text class="name-in-fan" x="656.0" y="269.8">Pedro</text>
+<text class="name-in-fan" x="656.0" y="280.8">Serra</text>
+<a href="#P-0031"><path class="slice fictional branch-1" d="M 631.3 308.0 L 694.0 295.5 A 310.0 310.0 0 0 1 700.0 356.0 L 636.0 356.0 A 246.0 246.0 0 0 0 631.3 308.0 Z"><title>Emília Matos — ligação ficção</title></path></a>
+<text class="name-in-fan" x="666.7" y="323.3">Emília</text>
+<text class="name-in-fan" x="666.7" y="334.3">Matos</text>
+<a href="#P-0001"><circle class="root branch-0 fictional" cx="390.0" cy="356.0" r="54.0"><title>Leonor Vale — ficha ficção</title></circle></a>
+<text class="name-in-root" x="390.0" y="356.0">Leonor Vale</text>
+</svg>
+<p>Ramo paterno a verde · ramo materno a terracota</p>
+</section>
+<section id="cards" hidden>
+<h2>Fichas</h2><output id="results" aria-live="polite"></output>
+<p class="small">Exemplo fictício, sem fontes documentais.</p>
+<article class="card" id="P-0001"><h3>Leonor Vale <span class="status status--fictional">ficção</span></h3><p class="small">P-0001 · mulher</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1889</td><td>Coimbra, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1957</td><td>Coimbra, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Pai</h4><ul><li><a href="#P-0002">Duarte Vale</a></li></ul></div><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0003">Beatriz Moura</a></li></ul></div></div></article>
+<article class="card" id="P-0002"><h3>Duarte Vale <span class="status status--fictional">ficção</span></h3><p class="small">P-0002 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1864</td><td>Porto, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1943</td><td>Coimbra, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Pai</h4><ul><li><a href="#P-0004">Tomás Vale</a></li></ul></div><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0005">Clara Prado</a></li></ul></div><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0003">Beatriz Moura</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0001">Leonor Vale</a></li></ul></div></div></article>
+<article class="card" id="P-0003"><h3>Beatriz Moura <span class="status status--fictional">ficção</span></h3><p class="small">P-0003 · mulher</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1857</td><td>Lisboa, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1920</td><td>Coimbra, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Pai</h4><ul><li><a href="#P-0006">Afonso Moura</a></li></ul></div><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0007">Rosa Reis</a></li></ul></div><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0002">Duarte Vale</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0001">Leonor Vale</a></li></ul></div></div></article>
+<article class="card" id="P-0004"><h3>Tomás Vale <span class="status status--fictional">ficção</span></h3><p class="small">P-0004 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1832</td><td>Braga, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1906</td><td>Porto, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Pai</h4><ul><li><a href="#P-0008">António Vale</a></li></ul></div><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0009">Inês Sá</a></li></ul></div><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0005">Clara Prado</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0002">Duarte Vale</a></li></ul></div></div></article>
+<article class="card" id="P-0005"><h3>Clara Prado <span class="status status--fictional">ficção</span></h3><p class="small">P-0005 · mulher</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1836</td><td>Aveiro, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1894</td><td>Porto, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Pai</h4><ul><li><a href="#P-0010">Bento Prado</a></li></ul></div><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0011">Maria Neves</a></li></ul></div><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0004">Tomás Vale</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0002">Duarte Vale</a></li></ul></div></div></article>
+<article class="card" id="P-0006"><h3>Afonso Moura <span class="status status--fictional">ficção</span></h3><p class="small">P-0006 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1829</td><td>Évora, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1898</td><td>Lisboa, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Pai</h4><ul><li><a href="#P-0012">Simão Moura</a></li></ul></div><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0013">Luísa Lima</a></li></ul></div><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0007">Rosa Reis</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0003">Beatriz Moura</a></li></ul></div></div></article>
+<article class="card" id="P-0007"><h3>Rosa Reis <span class="status status--fictional">ficção</span></h3><p class="small">P-0007 · mulher</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1833</td><td>Faro, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1913</td><td>Lisboa, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Pai</h4><ul><li><a href="#P-0014">Manuel Reis</a></li></ul></div><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0015">Alice Serra</a></li></ul></div><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0006">Afonso Moura</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0003">Beatriz Moura</a></li></ul></div></div></article>
+<article class="card" id="P-0008"><h3>António Vale <span class="status status--fictional">ficção</span></h3><p class="small">P-0008 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1808</td><td>Braga, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1872</td><td>Braga, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Pai</h4><ul><li><a href="#P-0016">Joaquim Vale</a></li></ul></div><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0017">Luz Costa</a></li></ul></div><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0009">Inês Sá</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0004">Tomás Vale</a></li></ul></div></div></article>
+<article class="card" id="P-0009"><h3>Inês Sá <span class="status status--fictional">ficção</span></h3><p class="small">P-0009 · mulher</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1801</td><td>Viseu, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1876</td><td>Braga, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Pai</h4><ul><li><a href="#P-0018">Gaspar Sá</a></li></ul></div><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0019">Rita Melo</a></li></ul></div><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0008">António Vale</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0004">Tomás Vale</a></li></ul></div></div></article>
+<article class="card" id="P-0010"><h3>Bento Prado <span class="status status--fictional">ficção</span></h3><p class="small">P-0010 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1805</td><td>Aveiro, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1864</td><td>Aveiro, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Pai</h4><ul><li><a href="#P-0020">Álvaro Prado</a></li></ul></div><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0021">Isabel Dias</a></li></ul></div><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0011">Maria Neves</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0005">Clara Prado</a></li></ul></div></div></article>
+<article class="card" id="P-0011"><h3>Maria Neves <span class="status status--fictional">ficção</span></h3><p class="small">P-0011 · mulher</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1809</td><td>Coimbra, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1879</td><td>Aveiro, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Pai</h4><ul><li><a href="#P-0022">João Neves</a></li></ul></div><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0023">Teresa Luz</a></li></ul></div><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0010">Bento Prado</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0005">Clara Prado</a></li></ul></div></div></article>
+<article class="card" id="P-0012"><h3>Simão Moura <span class="status status--fictional">ficção</span></h3><p class="small">P-0012 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1802</td><td>Lisboa, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1883</td><td>Évora, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Pai</h4><ul><li><a href="#P-0024">Francisco Moura</a></li></ul></div><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0025">Ana Cruz</a></li></ul></div><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0013">Luísa Lima</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0006">Afonso Moura</a></li></ul></div></div></article>
+<article class="card" id="P-0013"><h3>Luísa Lima <span class="status status--fictional">ficção</span></h3><p class="small">P-0013 · mulher</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1806</td><td>Évora, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1871</td><td>Évora, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Pai</h4><ul><li><a href="#P-0026">Diogo Lima</a></li></ul></div><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0027">Amélia Ramos</a></li></ul></div><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0012">Simão Moura</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0006">Afonso Moura</a></li></ul></div></div></article>
+<article class="card" id="P-0014"><h3>Manuel Reis <span class="status status--fictional">ficção</span></h3><p class="small">P-0014 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1799</td><td>Beja, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1875</td><td>Faro, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Pai</h4><ul><li><a href="#P-0028">José Reis</a></li></ul></div><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0029">Elisa Pires</a></li></ul></div><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0015">Alice Serra</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0007">Rosa Reis</a></li></ul></div></div></article>
+<article class="card" id="P-0015"><h3>Alice Serra <span class="status status--fictional">ficção</span></h3><p class="small">P-0015 · mulher</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1803</td><td>Faro, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1863</td><td>Faro, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Pai</h4><ul><li><a href="#P-0030">Pedro Serra</a></li></ul></div><div class="relatives"><h4>Mãe</h4><ul><li><a href="#P-0031">Emília Matos</a></li></ul></div><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0014">Manuel Reis</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0007">Rosa Reis</a></li></ul></div></div></article>
+<article class="card" id="P-0016"><h3>Joaquim Vale <span class="status status--fictional">ficção</span></h3><p class="small">P-0016 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1778</td><td>Porto, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1849</td><td>Braga, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0017">Luz Costa</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0008">António Vale</a></li></ul></div></div></article>
+<article class="card" id="P-0017"><h3>Luz Costa <span class="status status--fictional">ficção</span></h3><p class="small">P-0017 · mulher</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1771</td><td>Braga, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1853</td><td>Braga, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0016">Joaquim Vale</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0008">António Vale</a></li></ul></div></div></article>
+<article class="card" id="P-0018"><h3>Gaspar Sá <span class="status status--fictional">ficção</span></h3><p class="small">P-0018 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1775</td><td>Viseu, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1841</td><td>Viseu, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0019">Rita Melo</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0009">Inês Sá</a></li></ul></div></div></article>
+<article class="card" id="P-0019"><h3>Rita Melo <span class="status status--fictional">ficção</span></h3><p class="small">P-0019 · mulher</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1779</td><td>Guarda, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1856</td><td>Viseu, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0018">Gaspar Sá</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0009">Inês Sá</a></li></ul></div></div></article>
+<article class="card" id="P-0020"><h3>Álvaro Prado <span class="status status--fictional">ficção</span></h3><p class="small">P-0020 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1772</td><td>Aveiro, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1833</td><td>Aveiro, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0021">Isabel Dias</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0010">Bento Prado</a></li></ul></div></div></article>
+<article class="card" id="P-0021"><h3>Isabel Dias <span class="status status--fictional">ficção</span></h3><p class="small">P-0021 · mulher</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1776</td><td>Coimbra, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1848</td><td>Aveiro, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0020">Álvaro Prado</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0010">Bento Prado</a></li></ul></div></div></article>
+<article class="card" id="P-0022"><h3>João Neves <span class="status status--fictional">ficção</span></h3><p class="small">P-0022 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1780</td><td>Leiria, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1863</td><td>Coimbra, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0023">Teresa Luz</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0011">Maria Neves</a></li></ul></div></div></article>
+<article class="card" id="P-0023"><h3>Teresa Luz <span class="status status--fictional">ficção</span></h3><p class="small">P-0023 · mulher</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1773</td><td>Coimbra, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1840</td><td>Coimbra, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0022">João Neves</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0011">Maria Neves</a></li></ul></div></div></article>
+<article class="card" id="P-0024"><h3>Francisco Moura <span class="status status--fictional">ficção</span></h3><p class="small">P-0024 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1777</td><td>Lisboa, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1855</td><td>Lisboa, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0025">Ana Cruz</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0012">Simão Moura</a></li></ul></div></div></article>
+<article class="card" id="P-0025"><h3>Ana Cruz <span class="status status--fictional">ficção</span></h3><p class="small">P-0025 · mulher</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1770</td><td>Setúbal, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1832</td><td>Lisboa, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0024">Francisco Moura</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0012">Simão Moura</a></li></ul></div></div></article>
+<article class="card" id="P-0026"><h3>Diogo Lima <span class="status status--fictional">ficção</span></h3><p class="small">P-0026 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1774</td><td>Évora, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1847</td><td>Évora, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0027">Amélia Ramos</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0013">Luísa Lima</a></li></ul></div></div></article>
+<article class="card" id="P-0027"><h3>Amélia Ramos <span class="status status--fictional">ficção</span></h3><p class="small">P-0027 · mulher</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1778</td><td>Beja, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1835</td><td>Évora, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0026">Diogo Lima</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0013">Luísa Lima</a></li></ul></div></div></article>
+<article class="card" id="P-0028"><h3>José Reis <span class="status status--fictional">ficção</span></h3><p class="small">P-0028 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1771</td><td>Beja, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1839</td><td>Beja, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0029">Elisa Pires</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0014">Manuel Reis</a></li></ul></div></div></article>
+<article class="card" id="P-0029"><h3>Elisa Pires <span class="status status--fictional">ficção</span></h3><p class="small">P-0029 · mulher</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1775</td><td>Faro, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1854</td><td>Beja, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0028">José Reis</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0014">Manuel Reis</a></li></ul></div></div></article>
+<article class="card" id="P-0030"><h3>Pedro Serra <span class="status status--fictional">ficção</span></h3><p class="small">P-0030 · homem</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1779</td><td>Faro, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1842</td><td>Faro, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0031">Emília Matos</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0015">Alice Serra</a></li></ul></div></div></article>
+<article class="card" id="P-0031"><h3>Emília Matos <span class="status status--fictional">ficção</span></h3><p class="small">P-0031 · mulher</p><table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th><th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead><tbody><tr><th>Nascimento</th><td>1772</td><td>Portimão, Portugal</td><td>Ficção</td></tr><tr><th>Óbito</th><td>1846</td><td>Faro, Portugal</td><td>Ficção</td></tr></tbody></table><div class="relatives-row"><div class="relatives"><h4>Cônjuge</h4><ul><li><a href="#P-0030">Pedro Serra</a></li></ul></div><div class="relatives"><h4>Filhos</h4><ul><li><a href="#P-0015">Alice Serra</a></li></ul></div></div></article>
+</section>
+<section id="timeline" hidden>
+<h2>Linha do tempo</h2>
+<div class="control"><label for="year">Ano</label><input type="range" id="year" min="1768" max="1959" value="1889" step="1"><output id="year-output">1889</output><p id="who-lived" class="small"></p></div>
+<ol class="lives"><li class="life fictional" data-birth="1889" data-death="1957" data-name="Leonor Vale"><a class="who" href="#P-0001">Leonor Vale</a><span class="bar bar--fictional"><span style="left:63.35%;width:35.60%"></span></span><span class="dates">1889–1957</span></li><li class="life fictional" data-birth="1864" data-death="1943" data-name="Duarte Vale"><a class="who" href="#P-0002">Duarte Vale</a><span class="bar bar--fictional"><span style="left:50.26%;width:41.36%"></span></span><span class="dates">1864–1943</span></li><li class="life fictional" data-birth="1857" data-death="1920" data-name="Beatriz Moura"><a class="who" href="#P-0003">Beatriz Moura</a><span class="bar bar--fictional"><span style="left:46.60%;width:32.98%"></span></span><span class="dates">1857–1920</span></li><li class="life fictional" data-birth="1832" data-death="1906" data-name="Tomás Vale"><a class="who" href="#P-0004">Tomás Vale</a><span class="bar bar--fictional"><span style="left:33.51%;width:38.74%"></span></span><span class="dates">1832–1906</span></li><li class="life fictional" data-birth="1836" data-death="1894" data-name="Clara Prado"><a class="who" href="#P-0005">Clara Prado</a><span class="bar bar--fictional"><span style="left:35.60%;width:30.37%"></span></span><span class="dates">1836–1894</span></li><li class="life fictional" data-birth="1829" data-death="1898" data-name="Afonso Moura"><a class="who" href="#P-0006">Afonso Moura</a><span class="bar bar--fictional"><span style="left:31.94%;width:36.13%"></span></span><span class="dates">1829–1898</span></li><li class="life fictional" data-birth="1833" data-death="1913" data-name="Rosa Reis"><a class="who" href="#P-0007">Rosa Reis</a><span class="bar bar--fictional"><span style="left:34.03%;width:41.88%"></span></span><span class="dates">1833–1913</span></li><li class="life fictional" data-birth="1808" data-death="1872" data-name="António Vale"><a class="who" href="#P-0008">António Vale</a><span class="bar bar--fictional"><span style="left:20.94%;width:33.51%"></span></span><span class="dates">1808–1872</span></li><li class="life fictional" data-birth="1801" data-death="1876" data-name="Inês Sá"><a class="who" href="#P-0009">Inês Sá</a><span class="bar bar--fictional"><span style="left:17.28%;width:39.27%"></span></span><span class="dates">1801–1876</span></li><li class="life fictional" data-birth="1805" data-death="1864" data-name="Bento Prado"><a class="who" href="#P-0010">Bento Prado</a><span class="bar bar--fictional"><span style="left:19.37%;width:30.89%"></span></span><span class="dates">1805–1864</span></li><li class="life fictional" data-birth="1809" data-death="1879" data-name="Maria Neves"><a class="who" href="#P-0011">Maria Neves</a><span class="bar bar--fictional"><span style="left:21.47%;width:36.65%"></span></span><span class="dates">1809–1879</span></li><li class="life fictional" data-birth="1802" data-death="1883" data-name="Simão Moura"><a class="who" href="#P-0012">Simão Moura</a><span class="bar bar--fictional"><span style="left:17.80%;width:42.41%"></span></span><span class="dates">1802–1883</span></li><li class="life fictional" data-birth="1806" data-death="1871" data-name="Luísa Lima"><a class="who" href="#P-0013">Luísa Lima</a><span class="bar bar--fictional"><span style="left:19.90%;width:34.03%"></span></span><span class="dates">1806–1871</span></li><li class="life fictional" data-birth="1799" data-death="1875" data-name="Manuel Reis"><a class="who" href="#P-0014">Manuel Reis</a><span class="bar bar--fictional"><span style="left:16.23%;width:39.79%"></span></span><span class="dates">1799–1875</span></li><li class="life fictional" data-birth="1803" data-death="1863" data-name="Alice Serra"><a class="who" href="#P-0015">Alice Serra</a><span class="bar bar--fictional"><span style="left:18.32%;width:31.41%"></span></span><span class="dates">1803–1863</span></li><li class="life fictional" data-birth="1778" data-death="1849" data-name="Joaquim Vale"><a class="who" href="#P-0016">Joaquim Vale</a><span class="bar bar--fictional"><span style="left:5.24%;width:37.17%"></span></span><span class="dates">1778–1849</span></li><li class="life fictional" data-birth="1771" data-death="1853" data-name="Luz Costa"><a class="who" href="#P-0017">Luz Costa</a><span class="bar bar--fictional"><span style="left:1.57%;width:42.93%"></span></span><span class="dates">1771–1853</span></li><li class="life fictional" data-birth="1775" data-death="1841" data-name="Gaspar Sá"><a class="who" href="#P-0018">Gaspar Sá</a><span class="bar bar--fictional"><span style="left:3.66%;width:34.55%"></span></span><span class="dates">1775–1841</span></li><li class="life fictional" data-birth="1779" data-death="1856" data-name="Rita Melo"><a class="who" href="#P-0019">Rita Melo</a><span class="bar bar--fictional"><span style="left:5.76%;width:40.31%"></span></span><span class="dates">1779–1856</span></li><li class="life fictional" data-birth="1772" data-death="1833" data-name="Álvaro Prado"><a class="who" href="#P-0020">Álvaro Prado</a><span class="bar bar--fictional"><span style="left:2.09%;width:31.94%"></span></span><span class="dates">1772–1833</span></li><li class="life fictional" data-birth="1776" data-death="1848" data-name="Isabel Dias"><a class="who" href="#P-0021">Isabel Dias</a><span class="bar bar--fictional"><span style="left:4.19%;width:37.70%"></span></span><span class="dates">1776–1848</span></li><li class="life fictional" data-birth="1780" data-death="1863" data-name="João Neves"><a class="who" href="#P-0022">João Neves</a><span class="bar bar--fictional"><span style="left:6.28%;width:43.46%"></span></span><span class="dates">1780–1863</span></li><li class="life fictional" data-birth="1773" data-death="1840" data-name="Teresa Luz"><a class="who" href="#P-0023">Teresa Luz</a><span class="bar bar--fictional"><span style="left:2.62%;width:35.08%"></span></span><span class="dates">1773–1840</span></li><li class="life fictional" data-birth="1777" data-death="1855" data-name="Francisco Moura"><a class="who" href="#P-0024">Francisco Moura</a><span class="bar bar--fictional"><span style="left:4.71%;width:40.84%"></span></span><span class="dates">1777–1855</span></li><li class="life fictional" data-birth="1770" data-death="1832" data-name="Ana Cruz"><a class="who" href="#P-0025">Ana Cruz</a><span class="bar bar--fictional"><span style="left:1.05%;width:32.46%"></span></span><span class="dates">1770–1832</span></li><li class="life fictional" data-birth="1774" data-death="1847" data-name="Diogo Lima"><a class="who" href="#P-0026">Diogo Lima</a><span class="bar bar--fictional"><span style="left:3.14%;width:38.22%"></span></span><span class="dates">1774–1847</span></li><li class="life fictional" data-birth="1778" data-death="1835" data-name="Amélia Ramos"><a class="who" href="#P-0027">Amélia Ramos</a><span class="bar bar--fictional"><span style="left:5.24%;width:29.84%"></span></span><span class="dates">1778–1835</span></li><li class="life fictional" data-birth="1771" data-death="1839" data-name="José Reis"><a class="who" href="#P-0028">José Reis</a><span class="bar bar--fictional"><span style="left:1.57%;width:35.60%"></span></span><span class="dates">1771–1839</span></li><li class="life fictional" data-birth="1775" data-death="1854" data-name="Elisa Pires"><a class="who" href="#P-0029">Elisa Pires</a><span class="bar bar--fictional"><span style="left:3.66%;width:41.36%"></span></span><span class="dates">1775–1854</span></li><li class="life fictional" data-birth="1779" data-death="1842" data-name="Pedro Serra"><a class="who" href="#P-0030">Pedro Serra</a><span class="bar bar--fictional"><span style="left:5.76%;width:32.98%"></span></span><span class="dates">1779–1842</span></li><li class="life fictional" data-birth="1772" data-death="1846" data-name="Emília Matos"><a class="who" href="#P-0031">Emília Matos</a><span class="bar bar--fictional"><span style="left:2.09%;width:38.74%"></span></span><span class="dates">1772–1846</span></li></ol>
+</section>
+</main>
+<footer>
+<p>Simulação sem valor documental · 2026-12-30 · Cartografia Natural Earth.</p>
+</footer>
+<script>
+const buttons = [...document.querySelectorAll('nav.views button')];
+const views = [...document.querySelectorAll('main section')];
+buttons.forEach(button => button.addEventListener('click', () => {
+  buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+  views.forEach(view => { view.hidden = view.id !== button.dataset.view; });
+}));
+const search = document.getElementById('search');
+const cards = [...document.querySelectorAll('article.card')];
+const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function filterCards() {
+  const term = normalize(search.value.trim());
+  cards.forEach(card => {
+    card.hidden = !normalize(card.querySelector('h3').firstChild.textContent + card.id).includes(term);
+  });
+  document.getElementById('results').textContent = term
+    ? 'Resultados: ' + cards.filter(card => !card.hidden).length : '';
+}
+search.addEventListener('input', () => {
+  buttons.find(b => b.dataset.view === 'cards').click();
+  filterCards();
+});
+document.addEventListener('keydown', event => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    search.select();
+    search.focus();
+  }
+});
+document.querySelectorAll('.atlas a').forEach(pin => {
+  pin.addEventListener('click', event => {
+    event.preventDefault();
+    const entry = document.getElementById(pin.getAttribute('href').slice(1));
+    entry.open = true;
+    entry.scrollIntoView({block: 'nearest'});
+    entry.querySelector('summary').focus({preventScroll: true});
+  });
+});
+const chart = document.querySelector('.pedigree');
+const zoom = document.querySelectorAll('.zoom button');
+let scale;
+function resizeTree(reset) {
+  const canvas = chart.parentElement;
+  if (reset) {
+    chart.style.zoom = '100%';
+    scale = Math.max(65, Math.min(100, Math.floor(100 * canvas.clientWidth / chart.scrollWidth)));
+  }
+  chart.style.zoom = scale + '%';
+  canvas.scrollLeft = (canvas.scrollWidth - canvas.clientWidth) / 2;
+  zoom[1].textContent = scale + '%';
+}
+resizeTree(true);
+zoom.forEach((button, index) => button.addEventListener('click', () => {
+  scale = Math.min(200, Math.max(25, scale + (index - 1) * 15));
+  resizeTree(index === 1);
+}));
+const depth = document.getElementById('depth');
+const narrow = matchMedia('(max-width: 600px)');
+function updateDepth() {
+  const selector = narrow.matches ? ':scope > li > ul > li > ul > li > ul'
+    : ':scope > li > ul > li > ul > li > ul > li > ul';
+  depth.hidden = !chart.querySelector(selector);
+  depth.textContent = chart.classList.contains('expanded') ? 'Mostrar menos' : 'Ver todas as gerações';
+}
+updateDepth();
+depth.addEventListener('click', () => {
+  chart.classList.toggle('expanded');
+  updateDepth();
+  resizeTree(true);
+});
+narrow.addEventListener('change', () => {
+  updateDepth();
+  if (chart.offsetWidth) resizeTree(true);
+});
+const year = document.getElementById('year');
+if (year) {
+  const lives = [...document.querySelectorAll('.life')];
+  const output = document.getElementById('year-output');
+  const who = document.getElementById('who-lived');
+  const joinNames = (names) => names.join(', ');
+  const update = () => {
+    const value = Number(year.value);
+    const certain = [];
+    const noDeath = [];
+    lives.forEach(row => {
+      const bornYear = Number(row.dataset.birth);
+      const diedYear = Number(row.dataset.death) || 0;
+      const born = bornYear <= value;
+      row.classList.toggle('living', born && (!diedYear || value <= diedYear));
+      if (!born) return;
+      if (diedYear && value <= diedYear) certain.push(row.dataset.name);
+      if (!diedYear) noDeath.push(row.dataset.name);
+    });
+    output.textContent = String(value);
+    const parts = [];
+    if (certain.length) parts.push(`vivia${certain.length > 1 ? 'm' : ''} ${joinNames(certain)}`);
+    if (noDeath.length) {
+      parts.push(`já tinha${noDeath.length > 1 ? 'm' : ''} nascido, sem óbito conhecido, `
+        + joinNames(noDeath));
+    }
+    who.textContent = parts.length
+      ? `Em ${value}: ${parts.join('. ')}.`
+      : `Em ${value} nenhuma das pessoas com data conhecida tinha nascido.`;
+  };
+  year.addEventListener('input', update);
+  update();
+}
+function openCard(hash) {
+  const card = document.getElementById(hash.slice(1));
+  if (!card || !card.matches('article.card')) return;
+  search.value = '';
+  filterCards();
+  buttons.find(b => b.dataset.view === 'cards').click();
+  card.scrollIntoView({block: 'center'});
+}
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', () => openCard(link.getAttribute('href')));
+});
+window.addEventListener('hashchange', () => openCard(location.hash));
+if (location.hash) openCard(location.hash);
+</script>
+</body>
+</html>

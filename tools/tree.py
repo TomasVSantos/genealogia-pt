@@ -6,9 +6,8 @@ Usage:
     python tools/tree.py minha-familia.json -o arvore.html --root P-0007
     python tools/tree.py minha-familia.json -o arvore.html --include-living
 
-The file has three views (fan, cards and timeline), with the CSS and
-JavaScript embedded and no external requests. There is no map: the schema does not
-store coordinates and no latitude is invented.
+All views are embedded. The map uses only exact matches from a small
+offline Natural Earth index of cities in mainland Portugal.
 
 Every link and every fact carries the status the method gives it: documented
 when the source was read from the image, probable when only an index or a
@@ -38,10 +37,10 @@ GENERATIONS = 4
 
 LEVELS = ('image', 'record', 'catalog', 'information', 'blocked')
 WEIGHT = {'image': 0, 'record': 1, 'catalog': 2, 'information': 3, 'blocked': 4}
-STATUS_CLASSES = {'documented': 'status--documented', 'probable': 'status--probable',
+STATUS_CLASSES = {'fictional': 'status--fictional', 'documented': 'status--documented', 'probable': 'status--probable',
            'hypothesis': 'status--hypothesis'}
 # Portuguese labels for the status values, as shown on the page.
-STATUS_LABELS = {'documented': 'documentado', 'probable': 'provável', 'hypothesis': 'hipótese'}
+STATUS_LABELS = {'fictional': 'ficção', 'documented': 'documentado', 'probable': 'provável', 'hypothesis': 'hipótese'}
 # Level words as written in Portuguese source notes ("Nível: registo"), as regex fragments.
 NOTE_LEVELS = {'image': 'imagem', 'record': 'registo', 'catalog': 'cat[áa]logo',
                'information': 'informa[çc][ãa]o', 'blocked': 'bloqueado'}
@@ -175,7 +174,7 @@ def validate(data: dict) -> list[str]:
 
 def model(data: dict) -> dict:
     """Relationship indexes, so they are not recomputed in every view."""
-    family = {'people': {p['id']: p for p in data['people']},
+    family = {'fictional': data.get('fictional') is True, 'people': {p['id']: p for p in data['people']},
                'sources': {f['id']: f for f in data.get('sources') or []},
                'father': {}, 'mother': {}, 'children': {}, 'spouses': {}, 'siblings': {}}
     for union in data.get('families') or []:
@@ -257,6 +256,10 @@ def _branch(slot: int, generation: int) -> str:
     return 'branch-0' if (slot - 2 ** generation) * 2 < 2 ** generation else 'branch-1'
 
 
+def record_status(family: dict, person: dict) -> str:
+    return 'fictional' if family['fictional'] else status(person, family['sources'])
+
+
 def visible_slots(family: dict, root: str, show: list[str]) -> dict[int, str]:
     allowed = set(show)
     slots = {}
@@ -272,18 +275,23 @@ def pedigree(family: dict, root: str, show: list[str]) -> str:
     def node(slot: int) -> str:
         key = slots[slot]
         person = family['people'][key]
-        level = status(person, family['sources'])
+        level = record_status(family, person)
         parents = ''
         if level != 'hypothesis':
             parents = ''.join(node(n) for n in (slot * 2, slot * 2 + 1) if n in slots)
         branch = _branch(slot, slot.bit_length() - 1) if slot > 1 else 'origin'
-        label = 'Pai' if slot % 2 == 0 else 'Mãe'
-        if slot == 1:
-            label = 'Pessoa de partida'
+        kinship = [('Pessoa de partida',) * 2, ('Pai', 'Mãe'), ('Avô', 'Avó'),
+                   ('Bisavô', 'Bisavó'), ('Trisavô', 'Trisavó')]
+        label = kinship[slot.bit_length() - 1][slot % 2]
+        born = years(person, ('birth',))[0]
+        died = years(person, ('death',))[1]
+        detail = f'{born or "?"} – {died or "?"}' if born or died else 'Sem datas'
+        if not family['fictional']:
+            detail += ' · ' + STATUS_LABELS[level]
         return (f'<li class="{level}">'
                 + (f'<ul>{parents}</ul>' if parents else '')
                 + f'<a class="node {branch}" href="#{esc(key)}"><small>{label}</small>'
-                f'{esc(name(person))}<small>Ficha · {STATUS_LABELS[level]}</small></a></li>')
+                f'{esc(name(person))}<small>{detail}</small></a></li>')
 
     return f'<ul class="pedigree">{node(1)}</ul>'
 
@@ -301,11 +309,37 @@ def places(family: dict, show: list[str]) -> str:
             groups.setdefault(place, []).append(
                 f'<li><a href="#{esc(key)}">{esc(name(person))}</a> · '
                 f'{esc(EVENT_LABELS.get(kind, kind))} · {esc(date) or "sem data"}</li>')
-    return ''.join(
-        f'<details class="card"><summary>{esc(place)} <span class="status">{len(rows)}</span>'
+    atlas = json.loads(Path(__file__).with_name('portugal.json').read_text(encoding='utf-8'))
+    pins = []
+    entries = []
+    for index, (place, rows) in enumerate(sorted(groups.items(), key=lambda item: -len(item[1]))):
+        point = atlas['cities'].get(place)
+        if point:
+            x, y = point
+            left = x < 140 and place != 'Braga, Portugal'
+            end = 12 if left else 292
+            label_y = y + {'Guarda, Portugal': 12, 'Viseu, Portugal': -8,
+                           'Setúbal, Portugal': 6, 'Lisboa, Portugal': -4}.get(place, 0)
+            anchor = 'end' if left else 'start'
+            pins.append(
+                f'<a href="#place-{index}"><title>{esc(place)} · {len(rows)}</title>'
+                f'<path d="M{x},{y} L{end},{label_y}" stroke="currentColor" stroke-dasharray="2 3"/>'
+                f'<circle cx="{x}" cy="{y}" r="{min(13, 7 + math.sqrt(len(rows))*2):.1f}"/>'
+                f'<text x="{x}" y="{y+4}" text-anchor="middle" class="count">{len(rows)}</text>'
+                f'<text x="{end}" y="{label_y-5}" text-anchor="{anchor}">{esc(place.split(",")[0])}</text></a>')
+        entries.append(
+            f'<details id="place-{index}" class="card"><summary>{esc(place)} <span class="status">{len(rows)}</span>'
         f'</summary><ul>{"".join(rows)}</ul></details>'
-        for place, rows in sorted(groups.items(), key=lambda item: item[0].casefold())
-    ) or '<p>Sem lugares indicados nos factos.</p>'
+        )
+    listing = ''.join(entries) or '<p>Sem lugares indicados nos factos.</p>'
+    if not pins:
+        return listing
+    return (f'<div class="atlas"><figure><svg viewBox="-110 0 530 560" role="group" '
+            f'aria-label="Portugal continental"><path class="land" d="{atlas["outline"]}"/>'
+            f'{"".join(pins)}</svg><figcaption>Portugal continental · Natural Earth</figcaption>'
+            f'</figure><div class="index"><h3>Índice de lugares</h3>'
+            f'<p class="small">{len(pins)} de {len(entries)} lugares no mapa. '
+            f'Os números indicam factos.</p>{listing}</div></div>')
 
 
 def fan(family: dict, root: str, show: list[str], width: int = 780) -> str:
@@ -334,23 +368,24 @@ def fan(family: dict, root: str, show: list[str], width: int = 780) -> str:
         a1 = math.pi + math.pi * (slot - wide + 1) / wide
         inner = radius0 + step * (generation - 1)
         outer = radius0 + step * generation
-        link = status(family['people'][slots[slot // 2]], family['sources'])
+        link = record_status(family, family['people'][slots[slot // 2]])
         pieces.append(
             f'<a href="#{esc(slots[slot])}"><path class="slice {link} {_branch(slot, generation)}" '
             f'd="{_slice(inner, outer, a0, a1, center_x, center_y)}">'
             f'<title>{esc(name(person))} — ligação {STATUS_LABELS[link]}</title></path></a>')
         angle = (a0 + a1) / 2
         radius = (inner + outer) / 2
-        space = min(58, math.pi * radius / wide)
-        limit = max(6, int(space / 6.4))
-        text = name(person)
-        text = text if len(text) <= limit else text[:limit - 1].rstrip() + '…'
-        if space >= 42:
-            pieces.append(f'<text class="name-in-fan" x="{center_x + radius * math.cos(angle):.1f}" '
-                         f'y="{center_y + radius * math.sin(angle):.1f}">{esc(text)}</text>')
+        x = center_x + radius * math.cos(angle)
+        y = center_y + radius * math.sin(angle)
+        words = name(person).split(maxsplit=1)
+        lines = [word if len(word) <= 8 else word[:7] + '…' for word in words]
+        for index, line in enumerate(lines):
+            offset = (index - (len(lines) - 1) / 2) * 11
+            pieces.append(f'<text class="name-in-fan" x="{x:.1f}" '
+                          f'y="{y + offset:.1f}">{esc(line)}</text>')
 
     person = family['people'][root]
-    card = status(person, family['sources'])
+    card = record_status(family, person)
     pieces.append(f'<a href="#{esc(root)}"><circle class="root branch-0 {card}" cx="{center_x:.1f}" '
                  f'cy="{center_y:.1f}" r="{radius0:.1f}"><title>{esc(name(person))} — '
                  f'ficha {STATUS_LABELS[card]}</title></circle></a>')
@@ -386,6 +421,9 @@ def _fact(family: dict, fact: dict) -> str:
     source = family['sources'].get(fact.get('source'))
     level = source_level(source)
     _, _, date_text = read_date(fact.get('date', ''), fact.get('qualifier', 'exact'))
+    if family['fictional']:
+        return (f'<tr><th>{esc(EVENT_LABELS.get(fact.get("type"), "facto").capitalize())}</th>'
+                f'<td>{esc(date_text)}</td><td>{esc(fact.get("place", ""))}</td><td>Ficção</td></tr>')
     citation = esc((source or {}).get('title') or 'sem fonte')
     if fact.get('page'):
         citation += f"<br>{esc(fact['page'])}"
@@ -422,7 +460,7 @@ def cards(family: dict, show: list[str]) -> str:
     pieces = []
     for person_id in show:
         person = family['people'][person_id]
-        person_status = status(person, family['sources'])
+        person_status = record_status(family, person)
         facts = ''.join(_fact(family, fact) for fact in person.get('events', []))
         table = (f'<table class="facts"><caption>Factos</caption><thead><tr><th>Acto</th>'
                   f'<th>Data</th><th>Lugar</th><th>Citação e nível</th></tr></thead>'
@@ -479,7 +517,7 @@ def timeline(family: dict, show: list[str]) -> tuple[str, str]:
         left = (first - start) / wide * 100
         right = ((death or last_year(person) or first) - start) / wide * 100
         width = max(0.6, right - left)
-        person_status = status(person, family['sources'])
+        person_status = record_status(family, person)
         lines.append(
             f'<li class="life {person_status}" data-birth="{first}" '
             f'data-death="{death or ""}" data-name="{esc(name(person))}">'
@@ -502,47 +540,69 @@ def timeline(family: dict, show: list[str]) -> tuple[str, str]:
 # --------------------------------------------------------------------------- page
 
 CSS = """
-:root{color-scheme:dark;--paper:#101115;--paper-high:#1c1e25;--ink:#faf7f1;--ink-faint:#b5b6c2;
---blue:#90c4ff;--seal:#c8afff;--ochre:#efc37a;--line:#393b46;
+:root{color-scheme:light;--paper:#f8f6ef;--paper-high:#fffdf7;--ink:#183e36;--ink-faint:#53685f;
+--blue:#176153;--seal:#98492f;--ochre:#835512;--line:#d5d9cd;
 --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
 --sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif;
 --mono:ui-monospace,Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--serif)}
-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:1.2rem 3vw}
-h1{font-size:1.18rem;line-height:1.2;margin:0}
-.views,.zoom,#search{background:var(--paper-high);border:1px solid var(--line);border-radius:2rem;
-display:flex;padding:.25rem;box-shadow:0 6px 20px #0002}
-button,#search{font:600 .88rem var(--sans);color:var(--ink);padding:.7rem 1rem}
-button{border:none;background:none;cursor:pointer;border-radius:2rem}
-button:hover,summary:hover{color:var(--blue)}
-button[aria-pressed=true]{background:#494b58;color:white}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;
+padding:1rem 4vw;border-top:5px solid var(--ink);border-bottom:1px solid var(--line)}
+h1{font:500 .78rem var(--sans);margin:0;color:var(--ink-faint)}
+.mark{display:block;color:var(--ink);font:bold 1.65rem var(--serif);letter-spacing:-.04em}
+.mark:before{content:"✳";color:var(--seal);margin-right:.45rem}
+.views,.zoom,.controls{display:flex;align-items:center;justify-content:center;gap:.45rem}
+button,#search{font:600 .9rem var(--sans);color:var(--ink);padding:.7rem .95rem}
+button{border:none;background:none;cursor:pointer;border-bottom:2px solid transparent}
+button:hover,summary:hover{color:var(--seal)}
+button[aria-pressed=true]{border-bottom-color:var(--seal);color:var(--seal)}
+#search,.zoom,#depth{background:var(--paper-high);border:1px solid var(--line);border-radius:.35rem}
 #search{justify-self:end;width:min(15rem,100%);min-width:0;font-weight:400}
 #search::placeholder{color:var(--ink-faint)}
+.controls{margin:1rem auto;gap:1rem;flex-wrap:wrap}
+.kicker,figcaption,.node small:first-child{font:600 .68rem var(--sans);letter-spacing:.13em;text-transform:uppercase}
+.kicker{margin-top:2rem;color:var(--seal)}
+.kicker+h2{margin-top:.4rem}
+.atlas{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem}
+figure{margin:0;background:repeating-linear-gradient(0deg,#d9e7de 0 1px,transparent 1px 42px),
+repeating-linear-gradient(90deg,#d9e7de 0 1px,#edf3ed 1px 42px);text-align:center;padding:1rem}
+.atlas svg{width:100%;height: min(60vh,36rem);display:block}
+.land{fill:#fffaf0;stroke:#769887;stroke-width:1.5}
+.atlas a{color:var(--blue);font:bold 16px var(--serif);fill:var(--ink)}
+.atlas circle{fill:var(--seal);stroke:white;stroke-width:1.5}
+.atlas a:hover circle,.atlas a:focus circle{fill:var(--blue)}
+.atlas .count{font:600 11px var(--sans);fill:white}
+.index{max-height:calc(min(60vh,36rem) + 3rem);overflow:auto;padding-right:.5rem}
+.index h3{font-size:1.5rem}
+.index details{padding:.8rem;margin:.5rem 0}
+.index ul{font: .85rem/1.8 var(--sans);padding-left:1rem}
+@media(max-width:760px){.atlas{display:block}.index{margin-top:1rem;max-height:none}.atlas svg{height:auto}}
 main,footer{margin:auto;max-width:76rem;padding:0 4vw 2rem;overflow-wrap:anywhere}
 #tree,#fan{text-align:center}
-.canvas{overflow:auto;background:radial-gradient(#30323d 1px,transparent 1px) center/20px 20px;
-border-radius:1.5rem;background-color:#14151b;margin-top:1.6rem}
+.canvas{overflow:auto;background:radial-gradient(#c5d4c8 1px,transparent 1px) center/18px 18px;
+border-block:1px solid var(--line);background-color:#eff2e9;margin-top:1.6rem}
 .pedigree,.pedigree ul{display:flex;align-items:flex-end;list-style:none;padding:0;margin:0}
-.pedigree{width:max-content;margin:auto;padding:3rem 1rem;min-height:44vh;align-items:center}
-.pedigree li{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 .6rem}
-.node{position:relative;display:grid;align-content:center;gap:.45rem;width:12rem;min-height:7rem;
-padding:.7rem;border-radius:1rem;color:white;text-decoration:none;font-size:1.1rem;font-weight:bold;
-border:1px solid #ffffff36;box-shadow:0 8px 18px #0003}
-.node small{font:500 .75rem var(--sans);color:#e0e0ec}
+.pedigree{width:max-content;margin:auto;padding:2rem .2rem;align-items:center}
+.pedigree:not(.expanded) ul ul ul ul{display:none}
+.pedigree li{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 .35rem}
+.node{position:relative;display:grid;align-content:center;gap:.45rem;width:10rem;min-height:6rem;
+padding:.45rem;border-radius:.45rem;color:white;text-decoration:none;font-size:1.1rem;font-weight:bold;
+border:1px solid #ffffff70;box-shadow:0 8px 18px #14382812}
+.node small{font:500 .75rem var(--sans);color:#fff6e8}
 .node:hover,.node:focus-visible{outline:2px solid var(--blue)}
-.origin{background:#323542}
-.branch-0{background:#244366;fill:#244366}.branch-1{background:#493469;fill:#493469}
-.pedigree ul{position:relative;margin-bottom:3rem}
-.pedigree ul:after,.pedigree ul li:after{content:"";position:absolute;height:1.5rem;
-top:100%;left:50%;border-left:2px solid #aeb0c4}
-.pedigree ul:after{top:calc(100% + 1.5rem)}
-.pedigree ul li:has(+li):after{width:50%;border-bottom:2px solid #aeb0c4;border-radius:0 0 0 .6rem}
-.pedigree ul li+li:after{left:0;width:50%;border:solid #aeb0c4;border-width:0 2px 2px 0;border-radius:0 0 .6rem}
+.origin{background:#173f36}
+.branch-0{background:#256654;fill:#256654}.branch-1{background:#a95338;fill:#a95338}
+.pedigree ul{position:relative;margin-bottom:2rem}
+.pedigree ul:after,.pedigree ul li:after{content:"";position:absolute;height:1rem;
+top:100%;left:50%;border-left:2px solid #889e91}
+.pedigree ul:after{top:calc(100% + 1rem)}
+.pedigree ul li:has(+li):after{width:50%;border-bottom:2px solid #889e91;border-radius:0 0 0 .6rem}
+.pedigree ul li+li:after{left:0;width:50%;border:solid #889e91;border-width:0 2px 2px 0;border-radius:0 0 .6rem}
 .pedigree .probable>ul:after,.pedigree .probable>ul>li:after{border-style:dashed;border-width:0 0 0 2px}
 .pedigree .probable>ul>li:has(+li):after{border-bottom-width:2px}
 .pedigree .probable>ul>li+li:after{border-width:0 2px 2px 0}
-.zoom{width:max-content;margin:1rem auto}
+.zoom{width:max-content}
 summary{cursor:pointer;font-size:1.15rem;font-weight:bold}
 summary span{float:right}
 .card:target{outline:2px solid var(--blue)}
@@ -556,10 +616,10 @@ a{color:var(--blue)}
 .small{font-family:var(--sans);font-size:.78rem;color:var(--ink-faint)}
 .empty{font-family:var(--sans);font-size:.85rem;color:var(--ink-faint);font-style:italic}
 /* fan */
-.fan{width:100%;height:auto;max-width:36rem;display:block;margin:3rem auto}
-.slice,.root{stroke:var(--ink);stroke-width:1.4;fill-opacity:.9;stroke-linejoin:round}
-.slice.probable,.root.probable{stroke-dasharray:7 4}
-.slice.hypothesis,.root.hypothesis{stroke-dasharray:2 3;fill-opacity:.55}
+.fan{width:100%;height:auto;max-width:48rem;display:block;margin:2rem auto}
+.slice,.root{stroke:var(--paper);stroke-width:1.6;fill-opacity:.9;stroke-linejoin:round}
+.slice.probable,.root.probable{stroke:var(--ink);stroke-dasharray:7 4}
+.slice.hypothesis,.root.hypothesis{stroke:var(--ink);stroke-dasharray:2 3;fill-opacity:.85}
 .name-in-fan{font:600 10px var(--sans);fill:white;text-anchor:middle;
 dominant-baseline:middle;pointer-events:none}
 .name-in-root{font:600 10px var(--sans);fill:white;text-anchor:middle;
@@ -574,7 +634,7 @@ vertical-align:middle;margin-right:.4rem}
 .legend .sample.hypothesis{border-top-style:dotted}
 .legend .sample.branch-0,.legend .sample.branch-1{height:11px;border:0;border-radius:2px}
 /* cards */
-.card{background:var(--paper-high);border:1px solid var(--line);border-radius:1rem;
+.card{background:var(--paper-high);border:1px solid var(--line);border-radius:.4rem;
 padding:1.2rem;margin:1rem 0}
 .status{font-family:var(--sans);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;
 padding:.12rem .45rem;border-radius:2px;border:1px solid;vertical-align:middle}
@@ -603,7 +663,7 @@ overflow:hidden;text-overflow:ellipsis}
 .life .bar{position:relative;flex:1 1 auto;height:.7rem;background:var(--line);
 border-radius:2px;min-width:6rem}
 .life .bar span{position:absolute;top:0;bottom:0;border-radius:2px}
-.bar--documented span{background:var(--blue)}
+.bar--fictional span,.bar--documented span{background:var(--blue)}
 .bar--probable span{background:var(--seal);opacity:.55}
 .bar--hypothesis span{background:var(--ochre);opacity:.45}
 .life .dates{flex:0 0 5.5rem;text-align:right;color:var(--ink-faint);font-family:var(--mono);font-size:.76rem}
@@ -618,18 +678,19 @@ button{padding:.65rem .6rem;font-size:.8rem}
 }
 @media(max-width:600px){
 header{padding:.8rem;gap:.7rem}h1{font-size:1rem}
-.views button{padding:.65rem .45rem;font-size:.75rem}
+.views{gap:.15rem}.views button{padding:.65rem .45rem;font-size:.75rem}
 table.facts :is(tbody,tr,td,th){display:block;white-space:normal;border:none;padding:.15rem 0}
 table.facts thead{display:none}table.facts tr{border-top:1px solid var(--line);padding:.6rem 0}
 .life .who{flex:1;white-space:normal}.life .bar{min-width:3rem;flex:1}
 .control input[type=range]{flex:1;min-width:5rem}
-.node{width:9rem;font-size:1rem}.pedigree{padding:2rem 0}.pedigree li{padding:0 .25rem}
+.pedigree:not(.expanded) ul ul ul{display:none}
+.node{width:7.6rem;font-size:1rem}.pedigree{padding:2rem 0}.pedigree li{padding:0 .25rem}
 }
 @media print{
 :root{color-scheme:light;--ink:black;--ink-faint:#444;--paper:white;--paper-high:white;
---blue:#17416f;--seal:#493469;--ochre:#704200}
-nav.views,#search,.zoom{display:none}section[hidden],article[hidden]{display:block}
-.canvas{overflow:visible}.pedigree{zoom:.55!important}.node,.node small{color:black}
+--blue:#17416f;--seal:#a95338;--ochre:#704200}
+nav.views,#search,.controls{display:none}section[hidden],article[hidden]{display:block}
+.pedigree:not(.expanded) ul ul ul,.pedigree:not(.expanded) ul ul ul ul{display:flex}.canvas{overflow:visible}.pedigree{zoom:.55!important}.node,.node small{color:black}
 .card{break-inside:avoid}
 }
 """
@@ -663,17 +724,51 @@ document.addEventListener('keydown', event => {
     search.focus();
   }
 });
+document.querySelectorAll('.atlas a').forEach(pin => {
+  pin.addEventListener('click', event => {
+    event.preventDefault();
+    const entry = document.getElementById(pin.getAttribute('href').slice(1));
+    entry.open = true;
+    entry.scrollIntoView({block: 'nearest'});
+    entry.querySelector('summary').focus({preventScroll: true});
+  });
+});
 const chart = document.querySelector('.pedigree');
-chart.parentElement.scrollLeft = (chart.scrollWidth - chart.parentElement.clientWidth) / 2;
 const zoom = document.querySelectorAll('.zoom button');
-let scale = 100;
-zoom.forEach((button, index) => button.addEventListener('click', () => {
-  scale = index === 1 ? 100 : Math.min(200, Math.max(25, scale + (index - 1) * 25));
-  chart.style.zoom = scale + '%';
+let scale;
+function resizeTree(reset) {
   const canvas = chart.parentElement;
+  if (reset) {
+    chart.style.zoom = '100%';
+    scale = Math.max(65, Math.min(100, Math.floor(100 * canvas.clientWidth / chart.scrollWidth)));
+  }
+  chart.style.zoom = scale + '%';
   canvas.scrollLeft = (canvas.scrollWidth - canvas.clientWidth) / 2;
   zoom[1].textContent = scale + '%';
+}
+resizeTree(true);
+zoom.forEach((button, index) => button.addEventListener('click', () => {
+  scale = Math.min(200, Math.max(25, scale + (index - 1) * 15));
+  resizeTree(index === 1);
 }));
+const depth = document.getElementById('depth');
+const narrow = matchMedia('(max-width: 600px)');
+function updateDepth() {
+  const selector = narrow.matches ? ':scope > li > ul > li > ul > li > ul'
+    : ':scope > li > ul > li > ul > li > ul > li > ul';
+  depth.hidden = !chart.querySelector(selector);
+  depth.textContent = chart.classList.contains('expanded') ? 'Mostrar menos' : 'Ver todas as gerações';
+}
+updateDepth();
+depth.addEventListener('click', () => {
+  chart.classList.toggle('expanded');
+  updateDepth();
+  resizeTree(true);
+});
+narrow.addEventListener('change', () => {
+  updateDepth();
+  if (chart.offsetWidth) resizeTree(true);
+});
 const year = document.getElementById('year');
 if (year) {
   const lives = [...document.querySelectorAll('.life')];
@@ -735,13 +830,13 @@ def page(title: str, body: str, footer: str) -> str:
 </head>
 <body>
 <header class="header-bar">
-<h1>{esc(title)}</h1>
+<h1><span class="mark">Caderneta</span>{esc(title)}</h1>
 <nav class="views" aria-label="Vistas da árvore">
 <button aria-pressed="true" data-view="tree">Árvore</button>
 <button aria-pressed="false" data-view="fan">Leque</button>
 <button aria-pressed="false" data-view="cards">Fichas</button>
 <button aria-pressed="false" data-view="timeline">Datas</button>
-<button aria-pressed="false" data-view="places">Lugares</button>
+<button aria-pressed="false" data-view="places">{"Mapa" if 'class="atlas"' in body else "Lugares"}</button>
 </nav>
 <input id="search" type="search" placeholder="Pesquisar pessoas" aria-label="Pesquisar pessoas">
 </header>
@@ -771,26 +866,27 @@ def generate(data: dict, today: dt.date, root: str | None = None,
         raise SystemExit(f'{chosen_root}: that root was requested, but the person is living or not in the file.')
 
     lives_list, control = timeline(family, show)
+    demo = family['fictional']
+    intro = 'Simulação · Pessoas, datas e relações fictícias.' if demo else 'As linhas tracejadas indicam ligações prováveis.'
     body = f"""<section id="tree">
+<div class="kicker">{len(show)} pessoas · {max(visible_slots(family, chosen_root, show)).bit_length()} gerações</div>
 <h2>Ascendentes de {esc(name(family['people'][chosen_root]))}</h2>
-<p class="small">Selecione uma pessoa para consultar a ficha. As linhas tracejadas indicam ligações prováveis.</p>
+<p class="small">{intro} Selecione uma pessoa para consultar a ficha.</p>
 <div class="canvas" tabindex="0">{pedigree(family, chosen_root, show)}</div>
-<div class="zoom"><button aria-label="Reduzir">−</button><button aria-label="Repor escala">100%</button><button aria-label="Ampliar">+</button></div>
+<div class="controls"><button id="depth">Ver todas as gerações</button><div class="zoom"><button aria-label="Reduzir">−</button><button aria-label="Repor escala">100%</button><button aria-label="Ampliar">+</button></div></div>
 </section>
 <section id="places" hidden>
-<h2>Lugares</h2>
-<p class="small">Número de factos por lugar. Abra um lugar para consultar as pessoas e as datas.</p>
+<h2>Geografia da família</h2>
 {places(family, show)}
 </section>
 <section id="fan" hidden>
 <h2>Leque dos ascendentes de {esc(name(family['people'][chosen_root]))}</h2>
 {fan(family, chosen_root, show)}
-{legend()}
+{'<p>Ramo paterno a verde · ramo materno a terracota</p>' if demo else legend()}
 </section>
 <section id="cards" hidden>
 <h2>Fichas</h2><output id="results" aria-live="polite"></output>
-<p class="small">Cada facto com a sua citação e o nível que se alcançou. Um parentesco sem
-documento não entra na árvore; fica na lista de pistas.</p>
+<p class="small">{"Exemplo fictício, sem fontes documentais." if demo else "Consulte a citação e o nível de cada facto."}</p>
 {cards(family, show)}
 </section>
 <section id="timeline" hidden>
@@ -806,11 +902,15 @@ documento não entra na árvore; fica na lista de pistas.</p>
     footer = (f'<p>{esc(living_note)}. Limite aplicado em {today.isoformat()}: quem não tem óbito, '
               f'nasceu há menos de {LIVING_LIMIT} anos, ou não é pai nem mãe de quem nasceu há '
               f'mais de {LIVING_LIMIT} anos.</p>'
-              f'<p>Gerado por <code>tools/tree.py</code> a partir do JSON da família, sem '
-              f'geocodificação e sem dados inventados. Nenhum pedido externo: o CSS e o '
+              '<p>Gerado por <code>tools/tree.py</code>. Nenhum pedido externo. O CSS e o '
               f'JavaScript estão neste ficheiro.</p>'
               '<p>Um leque não é uma prova. Abra a ficha, leia a citação, e vá à imagem.</p>')
-    return page(data.get('title', 'Árvore de família').split(':')[0].strip()[:90], body, footer)
+    if demo:
+        footer = f'<p>Simulação sem valor documental · {today.isoformat()} · Cartografia Natural Earth.</p>'
+    title = data.get('title', 'Árvore de família').split(':')[0].strip()[:90]
+    if demo:
+        title += ' · Exemplo fictício'
+    return page(title, body, footer)
 
 
 def main(argv: list[str] | None = None) -> int:

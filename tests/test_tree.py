@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import datetime as dt
-import json
 import re
 import tempfile
 import unittest
@@ -116,11 +115,30 @@ class Views(unittest.TestCase):
         self.assertRegex(text, r'<input type="range" id="year" min="\d{4}" max="\d{4}"')
         self.assertIn('data-birth="1875"', text)
 
-    def test_no_map_because_there_are_no_coordinates(self):
-        """There is no map view: the schema does not store coordinates."""
-        family_schema = json.dumps(schema('familia.schema.json'), ensure_ascii=False)
-        self.assertNotRegex(family_schema, r'"(lat|lon|latitude|longitude|coordenadas)"')
-        self.assertNotIn('vista-mapa', COMMITTED.read_text(encoding='utf-8'))
+    def test_map_requires_visible_exact_matches(self):
+        family = tree.model(load_json(EXAMPLE))
+        family['people']['P-0001']['events'] = [{'place': 'Porto, Portugal'}]
+        family['people']['P-0004']['events'] = [{'place': 'Porto'}]
+        text = tree.places(family, ['P-0004'])
+        self.assertNotIn('<svg', text)
+        self.assertIn('Porto', text)
+        text = tree.places(family, ['P-0001', 'P-0004'])
+        self.assertIn('1 de 2 lugares no mapa', text)
+        self.assertEqual(1, text.count('<circle'))
+        self.assertIn('href="#place-0"', text)
+
+    def test_fictional_demo_is_current_and_has_no_claims_of_evidence(self):
+        data = load_json(EXAMPLE.with_name('vale.json'))
+        Draft202012Validator(schema('familia.schema.json')).validate(data)
+        self.assertEqual([], tree.validate(data))
+        text = tree.generate(data, dt.date(2026, 12, 30))
+        self.assertEqual(COMMITTED.with_name('vale.html').read_text(encoding='utf-8'), text)
+        self.assertEqual(31, text.count('<article class="card"'))
+        self.assertIn('Exemplo fictício', text)
+        self.assertIn('13 de 13 lugares no mapa', text)
+        self.assertNotIn('class="source-link"', text)
+        self.assertNotIn('src=', text)
+        self.assertNotIn('ligação documentado', text)
 
 
 class Privacy(unittest.TestCase):

@@ -1,0 +1,748 @@
+{
+  "title": "Família Vale",
+  "fictional": true,
+  "people": [
+    {
+      "id": "P-0001",
+      "name": "Leonor",
+      "surname": "Vale",
+      "sex": "F",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1889",
+          "place": "Coimbra, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1957",
+          "place": "Coimbra, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0002",
+      "name": "Duarte",
+      "surname": "Vale",
+      "sex": "M",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1864",
+          "place": "Porto, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1943",
+          "place": "Coimbra, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0003",
+      "name": "Beatriz",
+      "surname": "Moura",
+      "sex": "F",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1857",
+          "place": "Lisboa, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1920",
+          "place": "Coimbra, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0004",
+      "name": "Tomás",
+      "surname": "Vale",
+      "sex": "M",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1832",
+          "place": "Braga, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1906",
+          "place": "Porto, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0005",
+      "name": "Clara",
+      "surname": "Prado",
+      "sex": "F",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1836",
+          "place": "Aveiro, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1894",
+          "place": "Porto, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0006",
+      "name": "Afonso",
+      "surname": "Moura",
+      "sex": "M",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1829",
+          "place": "Évora, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1898",
+          "place": "Lisboa, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0007",
+      "name": "Rosa",
+      "surname": "Reis",
+      "sex": "F",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1833",
+          "place": "Faro, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1913",
+          "place": "Lisboa, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0008",
+      "name": "António",
+      "surname": "Vale",
+      "sex": "M",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1808",
+          "place": "Braga, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1872",
+          "place": "Braga, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0009",
+      "name": "Inês",
+      "surname": "Sá",
+      "sex": "F",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1801",
+          "place": "Viseu, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1876",
+          "place": "Braga, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0010",
+      "name": "Bento",
+      "surname": "Prado",
+      "sex": "M",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1805",
+          "place": "Aveiro, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1864",
+          "place": "Aveiro, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0011",
+      "name": "Maria",
+      "surname": "Neves",
+      "sex": "F",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1809",
+          "place": "Coimbra, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1879",
+          "place": "Aveiro, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0012",
+      "name": "Simão",
+      "surname": "Moura",
+      "sex": "M",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1802",
+          "place": "Lisboa, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1883",
+          "place": "Évora, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0013",
+      "name": "Luísa",
+      "surname": "Lima",
+      "sex": "F",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1806",
+          "place": "Évora, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1871",
+          "place": "Évora, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0014",
+      "name": "Manuel",
+      "surname": "Reis",
+      "sex": "M",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1799",
+          "place": "Beja, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1875",
+          "place": "Faro, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0015",
+      "name": "Alice",
+      "surname": "Serra",
+      "sex": "F",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1803",
+          "place": "Faro, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1863",
+          "place": "Faro, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0016",
+      "name": "Joaquim",
+      "surname": "Vale",
+      "sex": "M",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1778",
+          "place": "Porto, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1849",
+          "place": "Braga, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0017",
+      "name": "Luz",
+      "surname": "Costa",
+      "sex": "F",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1771",
+          "place": "Braga, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1853",
+          "place": "Braga, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0018",
+      "name": "Gaspar",
+      "surname": "Sá",
+      "sex": "M",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1775",
+          "place": "Viseu, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1841",
+          "place": "Viseu, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0019",
+      "name": "Rita",
+      "surname": "Melo",
+      "sex": "F",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1779",
+          "place": "Guarda, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1856",
+          "place": "Viseu, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0020",
+      "name": "Álvaro",
+      "surname": "Prado",
+      "sex": "M",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1772",
+          "place": "Aveiro, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1833",
+          "place": "Aveiro, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0021",
+      "name": "Isabel",
+      "surname": "Dias",
+      "sex": "F",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1776",
+          "place": "Coimbra, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1848",
+          "place": "Aveiro, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0022",
+      "name": "João",
+      "surname": "Neves",
+      "sex": "M",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1780",
+          "place": "Leiria, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1863",
+          "place": "Coimbra, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0023",
+      "name": "Teresa",
+      "surname": "Luz",
+      "sex": "F",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1773",
+          "place": "Coimbra, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1840",
+          "place": "Coimbra, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0024",
+      "name": "Francisco",
+      "surname": "Moura",
+      "sex": "M",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1777",
+          "place": "Lisboa, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1855",
+          "place": "Lisboa, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0025",
+      "name": "Ana",
+      "surname": "Cruz",
+      "sex": "F",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1770",
+          "place": "Setúbal, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1832",
+          "place": "Lisboa, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0026",
+      "name": "Diogo",
+      "surname": "Lima",
+      "sex": "M",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1774",
+          "place": "Évora, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1847",
+          "place": "Évora, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0027",
+      "name": "Amélia",
+      "surname": "Ramos",
+      "sex": "F",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1778",
+          "place": "Beja, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1835",
+          "place": "Évora, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0028",
+      "name": "José",
+      "surname": "Reis",
+      "sex": "M",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1771",
+          "place": "Beja, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1839",
+          "place": "Beja, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0029",
+      "name": "Elisa",
+      "surname": "Pires",
+      "sex": "F",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1775",
+          "place": "Faro, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1854",
+          "place": "Beja, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0030",
+      "name": "Pedro",
+      "surname": "Serra",
+      "sex": "M",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1779",
+          "place": "Faro, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1842",
+          "place": "Faro, Portugal"
+        }
+      ]
+    },
+    {
+      "id": "P-0031",
+      "name": "Emília",
+      "surname": "Matos",
+      "sex": "F",
+      "events": [
+        {
+          "type": "birth",
+          "gedcom": "BIRT",
+          "date": "1772",
+          "place": "Portimão, Portugal"
+        },
+        {
+          "type": "death",
+          "gedcom": "DEAT",
+          "date": "1846",
+          "place": "Faro, Portugal"
+        }
+      ]
+    }
+  ],
+  "families": [
+    {
+      "id": "F-0001",
+      "husband_id": "P-0002",
+      "wife_id": "P-0003",
+      "children": [
+        "P-0001"
+      ]
+    },
+    {
+      "id": "F-0002",
+      "husband_id": "P-0004",
+      "wife_id": "P-0005",
+      "children": [
+        "P-0002"
+      ]
+    },
+    {
+      "id": "F-0003",
+      "husband_id": "P-0006",
+      "wife_id": "P-0007",
+      "children": [
+        "P-0003"
+      ]
+    },
+    {
+      "id": "F-0004",
+      "husband_id": "P-0008",
+      "wife_id": "P-0009",
+      "children": [
+        "P-0004"
+      ]
+    },
+    {
+      "id": "F-0005",
+      "husband_id": "P-0010",
+      "wife_id": "P-0011",
+      "children": [
+        "P-0005"
+      ]
+    },
+    {
+      "id": "F-0006",
+      "husband_id": "P-0012",
+      "wife_id": "P-0013",
+      "children": [
+        "P-0006"
+      ]
+    },
+    {
+      "id": "F-0007",
+      "husband_id": "P-0014",
+      "wife_id": "P-0015",
+      "children": [
+        "P-0007"
+      ]
+    },
+    {
+      "id": "F-0008",
+      "husband_id": "P-0016",
+      "wife_id": "P-0017",
+      "children": [
+        "P-0008"
+      ]
+    },
+    {
+      "id": "F-0009",
+      "husband_id": "P-0018",
+      "wife_id": "P-0019",
+      "children": [
+        "P-0009"
+      ]
+    },
+    {
+      "id": "F-0010",
+      "husband_id": "P-0020",
+      "wife_id": "P-0021",
+      "children": [
+        "P-0010"
+      ]
+    },
+    {
+      "id": "F-0011",
+      "husband_id": "P-0022",
+      "wife_id": "P-0023",
+      "children": [
+        "P-0011"
+      ]
+    },
+    {
+      "id": "F-0012",
+      "husband_id": "P-0024",
+      "wife_id": "P-0025",
+      "children": [
+        "P-0012"
+      ]
+    },
+    {
+      "id": "F-0013",
+      "husband_id": "P-0026",
+      "wife_id": "P-0027",
+      "children": [
+        "P-0013"
+      ]
+    },
+    {
+      "id": "F-0014",
+      "husband_id": "P-0028",
+      "wife_id": "P-0029",
+      "children": [
+        "P-0014"
+      ]
+    },
+    {
+      "id": "F-0015",
+      "husband_id": "P-0030",
+      "wife_id": "P-0031",
+      "children": [
+        "P-0015"
+      ]
+    }
+  ]
+}

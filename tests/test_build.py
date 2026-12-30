@@ -34,7 +34,7 @@ def html_pages() -> list[Path]:
 
 # The single-file tree is a standalone document: it opens from file:// and cannot
 # depend on the site's domain, so it has no card and no canonical link.
-STANDALONE = {'exemplos/arvore.html'}
+STANDALONE = {'exemplos/arvore.html', 'exemplos/vale.html'}
 
 
 def site_pages() -> list[Path]:
