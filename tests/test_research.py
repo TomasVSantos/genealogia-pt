@@ -91,13 +91,15 @@ class ResearchTests(unittest.TestCase):
                          [('1', 'A', 'Ana')])
 
     def test_illegible_parent_does_not_promote_unrelated_person(self):
-        target = {'name': 'Ana Silva', 'mother': '[…]'}
-        candidates = [{'name': 'Rui Costa', 'mother': '[…]'},
-                      {'name': 'Ana Silva', 'mother': 'Maria'}]
-        result = plan(dict(deceased=True, target=target, candidates=candidates))
-        self.assertEqual(result['candidates'][0]['candidate'], candidates[1])
-        for row in result['candidates']:
-            self.assertIn('mother', row['unknown'])
+        for marker in ('[…]', '[ilegível]', '[ilegível: 3 palavras]'):
+            with self.subTest(marker=marker):
+                target = {'name': 'Ana Silva', 'mother': marker}
+                candidates = [{'name': 'Rui Costa', 'mother': marker},
+                              {'name': 'Ana Silva', 'mother': 'Maria'}]
+                result = plan(dict(deceased=True, target=target, candidates=candidates))
+                self.assertEqual(result['candidates'][0]['candidate'], candidates[1])
+                for row in result['candidates']:
+                    self.assertIn('mother', row['unknown'])
 
     def test_imported_rejections_require_evidence(self):
         entry = dict(status='rejected', query='A', date='1900-01-01', note='Different parents')

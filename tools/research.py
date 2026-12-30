@@ -133,7 +133,10 @@ def validate_observation(case, entry):
 
 
 def known(value):
-    return bool(value and fold(str(value)))
+    text = str(value).strip()
+    if re.fullmatch(r'\[\s*ilegível(?:\s*:[^\]]*)?\s*\]', text, re.IGNORECASE):
+        return False
+    return bool(value and fold(text))
 
 
 def plan(case):
