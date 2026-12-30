@@ -70,7 +70,11 @@ class File(unittest.TestCase):
     def test_is_small_and_repeatable(self):
         data = load_json(EXAMPLE)
         self.assertEqual(tree.generate(data, TODAY), tree.generate(data, TODAY))
-        self.assertLess(COMMITTED.stat().st_size, 300_000, 'the file should fit in an email')
+        # Keep the original viewer budget and account separately for the embedded maps.
+        html = COMMITTED.read_text(encoding='utf-8')
+        maps = re.search(r'<section id="map".*?</section>', html, re.S).group()
+        self.assertLess(len(maps.encode()), 100_000)
+        self.assertLess(len(html.replace(maps, '').encode()), 300_000)
 
     def test_committed_example_is_up_to_date(self):
         """The committed file must be exactly what the program writes."""
@@ -87,7 +91,7 @@ class Views(unittest.TestCase):
         self.assertEqual(2, text.count('data:font/woff2;base64,'))
         self.assertIn('data:image/webp;base64,', text)
         self.assertIn('SIL OPEN FONT LICENSE', text)
-        for view in ('home', 'fan', 'cards', 'timeline'):
+        for view in ('home', 'fan', 'tree', 'map', 'cards', 'timeline'):
             self.assertIn(f'href="#{view}"', text)
             self.assertIn(f'<section id="{view}"', text)
 
@@ -167,11 +171,18 @@ class Views(unittest.TestCase):
         data['sources'] = []
         self.assertTrue(any('F-0001' in problem for problem in tree.validate(data)))
 
-    def test_no_map_because_there_are_no_coordinates(self):
-        """There is no map view: the schema does not store coordinates."""
-        family_schema = json.dumps(schema('familia.schema.json'), ensure_ascii=False)
-        self.assertNotRegex(family_schema, r'"(lat|lon|latitude|longitude|coordenadas)"')
-        self.assertNotIn('vista-mapa', COMMITTED.read_text(encoding='utf-8'))
+    def test_map_uses_birthplaces_without_coordinates_or_private_records(self):
+        data = load_json(EXAMPLE)
+        data['people'].append(dict(id='P-9999', name='Private', events=[
+            dict(type='birth', date='2020', place='Salvador, Bahia, Brasil')]))
+        html = tree.generate(data, TODAY)
+        atlas = re.search(r'<section id="map".*?</section>', html, re.S).group()
+        self.assertIn('Portugal <b>2</b>', atlas)
+        self.assertIn('Sem país identificado <b>3</b>', atlas)
+        self.assertIn('Oleiros <b>1</b>', atlas)
+        self.assertNotIn('Salvador', atlas)
+        self.assertNotIn('P-9999', html)
+        self.assertIn('Brasil <b>', demo.render())
 
 
 class Privacy(unittest.TestCase):

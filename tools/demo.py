@@ -41,6 +41,17 @@ def family_data(seed=1890):
         return pid
 
     add(1, 1896, rng.choice(SURNAMES), rng.choice(PLACES))
+    # Give whole branches a shared country without changing the seeded pedigree.
+    origins = {5: 'Salvador, Bahia, Brasil', 13: 'Luanda, Angola',
+               15: 'Goa, Índia', 19: 'Boston, Massachusetts, Estados Unidos'}
+    for person in people:
+        ancestor = int(person['id'][2:])
+        while ancestor and ancestor not in origins:
+            ancestor //= 2
+        for fact in person['events']:
+            town = fact['place']
+            district = 'Viana do Castelo' if town in ('Viana do Castelo', 'Ponte de Lima') else 'Braga'
+            fact['place'] = origins.get(ancestor, f'{town}, {district}, Portugal')
     people.sort(key=lambda person: person['id'])
     return dict(title='Sete gerações de uma família fictícia', people=people, families=families)
 

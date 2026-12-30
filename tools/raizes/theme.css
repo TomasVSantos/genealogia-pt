@@ -121,3 +121,55 @@ output { font: 400 30px var(--serif); font-variant-numeric: tabular-nums }
   .card { break-inside: avoid }
   footer { padding-bottom: 0 }
 }
+button, select { font: inherit; color: var(--ink); cursor: pointer; background: white; border: 1px solid var(--line); padding: 8px 14px; border-radius: 24px }
+button:hover { color: var(--olive); border-color: var(--olive) }
+.tree-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 20px 0 }
+.tree-tools h2 { margin: 0 auto 0 0 }
+.tree-tools select { max-width: 100% }
+.canvas, .terrain, .atlas aside { border: 1px solid var(--line); border-radius: 20px; overflow: auto }
+.canvas { height: calc(100dvh - 250px); min-height: 340px; background: #efeee8 }
+.branches { position: relative; margin: auto }
+.branches svg, .terrain svg { width: 100%; height: 100%; display: block }
+.branches path { stroke: #958f7f; stroke-width: 1.5; fill: none }
+.branches a { position: absolute; transform: translate(-50%,-50%); text-decoration: none; text-align: center; width: 158px; background: var(--olive); color: white; padding: 10px 4px; font: 20px/1.1 var(--serif); border-radius: 12px }
+.branches [data-side="2"] { background: var(--wine) }
+.branches [data-side="0"] { background: var(--ink) }
+.branches a:hover { outline: 3px solid var(--sand) }
+.branches small { display: block; font: 12px var(--sans); margin-top: 5px }
+.atlas:not([hidden]) { display: grid; grid-template-columns: 24% 1fr; gap: 20px }
+.atlas aside { background: white; position: relative; max-height: 52dvh; align-self: start }
+.atlas summary, .atlas aside a { display: block; padding: 14px; border-bottom: 1px solid var(--line); cursor: pointer; text-decoration: none }
+.atlas summary { font: 21px var(--serif) }
+.atlas b { float: right; font: 600 16px var(--sans) }
+.atlas summary:hover, details[open] summary { background: var(--olive); color: white }
+.atlas small { display: block; color: var(--muted); font-size: 12px; margin-top: 6px }
+.terrain { background: #e2ecec; position: relative; overflow: hidden }
+.terrain path { fill: #faf8f0; stroke: #c9c6ba; stroke-width: .8 }
+.terrain [data-region] { fill: #94b5a0; cursor: pointer }
+.terrain [data-region]:hover { fill: var(--olive) }
+.terrain button { position: absolute; transform: translate(-50%,-50%); background: var(--olive); border: 2px solid white; color: white; width: 36px; height: 36px; padding: 0; font-weight: 600; box-shadow: 0 0 0 5px #3b695230 }
+.terrain button:hover, .terrain .selected { background: var(--wine); z-index: 1 }
+.terrain button span { position: absolute; left: 115%; top: 20%; color: var(--ink); font: 600 16px var(--serif); white-space: nowrap; text-shadow: 0 0 4px white, 0 0 4px white; pointer-events: none }
+dialog { width: min(94%, 660px); border: 0; border-radius: 20px; padding: 16px; background: white; color: var(--ink) }
+dialog::backdrop { background: #17241fc0 }
+dialog .card { border: none; margin: 0; padding: 14px }
+#dismiss { display: block; margin-left: auto }
+@media (max-width: 720px) {
+  .views { overflow-x: auto }
+  .views a { padding: 0 7px; font-size: 12px }
+  .atlas:not([hidden]) { display: flex; flex-direction: column-reverse }
+  .atlas aside { width: 100%; max-height: 40dvh }
+  .terrain button { width: 25px; height: 25px; font-size: 12px }
+  .terrain button span { display: none }
+  .tree-tools { font-size: 13px }
+  .tree-tools h2 { width: 100% }
+  .tree-tools select { width: 45% }
+  .tree-tools button { padding: 6px 9px }
+}
+dialog .card > button { margin-top: 20px; background: var(--olive); color: white }
+.canvas { display: grid; align-items: safe center }
+dialog > small { float: left; color: var(--muted); padding: 8px }
+.terrain:not(.world) button span { top: 125%; left: 50%; transform: translateX(-50%) }
+@media (min-width: 721px) {
+  .terrain:not(.world) { max-height: 65dvh; aspect-ratio: 1.35; margin: auto }
+}
