@@ -257,6 +257,57 @@ def _branch(slot: int, generation: int) -> str:
     return 'branch-0' if (slot - 2 ** generation) * 2 < 2 ** generation else 'branch-1'
 
 
+def visible_slots(family: dict, root: str, show: list[str]) -> dict[int, str]:
+    allowed = set(show)
+    slots = {}
+    for slot, key in ancestors(family, root).items():
+        if key in allowed and (slot == 1 or slot // 2 in slots):
+            slots[slot] = key
+    return slots
+
+
+def pedigree(family: dict, root: str, show: list[str]) -> str:
+    slots = visible_slots(family, root, show)
+
+    def node(slot: int) -> str:
+        key = slots[slot]
+        person = family['people'][key]
+        level = status(person, family['sources'])
+        parents = ''
+        if level != 'hypothesis':
+            parents = ''.join(node(n) for n in (slot * 2, slot * 2 + 1) if n in slots)
+        branch = _branch(slot, slot.bit_length() - 1) if slot > 1 else 'origin'
+        label = 'Pai' if slot % 2 == 0 else 'Mãe'
+        if slot == 1:
+            label = 'Pessoa de partida'
+        return (f'<li class="{level}">'
+                + (f'<ul>{parents}</ul>' if parents else '')
+                + f'<a class="node {branch}" href="#{esc(key)}"><small>{label}</small>'
+                f'{esc(name(person))}<small>Ficha · {STATUS_LABELS[level]}</small></a></li>')
+
+    return f'<ul class="pedigree">{node(1)}</ul>'
+
+
+def places(family: dict, show: list[str]) -> str:
+    groups = {}
+    for key in show:
+        person = family['people'][key]
+        for fact in person.get('events', []):
+            place = fact.get('place', '').strip()
+            if not place:
+                continue
+            kind = fact.get('type', '')
+            date = read_date(fact.get('date', ''), fact.get('qualifier', 'exact'))[2]
+            groups.setdefault(place, []).append(
+                f'<li><a href="#{esc(key)}">{esc(name(person))}</a> · '
+                f'{esc(EVENT_LABELS.get(kind, kind))} · {esc(date) or "sem data"}</li>')
+    return ''.join(
+        f'<details class="card"><summary>{esc(place)} <span class="status">{len(rows)}</span>'
+        f'</summary><ul>{"".join(rows)}</ul></details>'
+        for place, rows in sorted(groups.items(), key=lambda item: item[0].casefold())
+    ) or '<p>Sem lugares indicados nos factos.</p>'
+
+
 def fan(family: dict, root: str, show: list[str], width: int = 780) -> str:
     """The fan of ancestors, in SVG generated here: no borrowed chart.
 
@@ -264,11 +315,13 @@ def fan(family: dict, root: str, show: list[str], width: int = 780) -> str:
     generation below, not about the person's record: it is the child's entry that names them as
     father or mother, and it is that entry that has to be read.
     """
-    slots = ancestors(family, root)
+    slots = visible_slots(family, root, show)
     radius0, step = 54.0, 64.0
     center_x, center_y = width / 2, 356.0
-    pieces = [f'<svg class="fan" viewBox="0 0 {width} 380" role="img" '
-             'aria-label="Leque dos ascendentes">']
+    radius = radius0 + step * (max(slots).bit_length() - 1) + 6
+    pieces = [f'<svg class="fan" viewBox="{center_x - radius} {center_y - radius} '
+              f'{2 * radius} {radius + radius0 + 6}" role="group" '
+              'aria-label="Leque dos ascendentes">']
     for slot in sorted(slots):
         generation = slot.bit_length() - 1
         if generation == 0:
@@ -283,12 +336,12 @@ def fan(family: dict, root: str, show: list[str], width: int = 780) -> str:
         outer = radius0 + step * generation
         link = status(family['people'][slots[slot // 2]], family['sources'])
         pieces.append(
-            f'<path class="slice {link} {_branch(slot, generation)}" '
+            f'<a href="#{esc(slots[slot])}"><path class="slice {link} {_branch(slot, generation)}" '
             f'd="{_slice(inner, outer, a0, a1, center_x, center_y)}">'
-            f'<title>{esc(name(person))} — ligação {STATUS_LABELS[link]}</title></path>')
+            f'<title>{esc(name(person))} — ligação {STATUS_LABELS[link]}</title></path></a>')
         angle = (a0 + a1) / 2
         radius = (inner + outer) / 2
-        space = 2 * math.pi * radius / wide
+        space = min(58, math.pi * radius / wide)
         limit = max(6, int(space / 6.4))
         text = name(person)
         text = text if len(text) <= limit else text[:limit - 1].rstrip() + '…'
@@ -298,11 +351,11 @@ def fan(family: dict, root: str, show: list[str], width: int = 780) -> str:
 
     person = family['people'][root]
     card = status(person, family['sources'])
-    pieces.append(f'<circle class="root branch-0 {card}" cx="{center_x:.1f}" '
+    pieces.append(f'<a href="#{esc(root)}"><circle class="root branch-0 {card}" cx="{center_x:.1f}" '
                  f'cy="{center_y:.1f}" r="{radius0:.1f}"><title>{esc(name(person))} — '
-                 f'ficha {STATUS_LABELS[card]}</title></circle>')
+                 f'ficha {STATUS_LABELS[card]}</title></circle></a>')
     pieces.append(f'<text class="name-in-root" x="{center_x:.1f}" y="{center_y:.1f}">'
-                 f'{esc(name(person))}</text>')
+                 f'{esc(name(person) if len(name(person)) <= 15 else name(person)[:14] + "…")}</text>')
     pieces.append('</svg>')
     return '\n'.join(pieces)
 
@@ -431,8 +484,8 @@ def timeline(family: dict, show: list[str]) -> tuple[str, str]:
             f'<li class="life {person_status}" data-birth="{first}" '
             f'data-death="{death or ""}" data-name="{esc(name(person))}">'
             f'<a class="who" href="#{esc(person_id)}">{esc(name(person))}</a>'
-            f'<span class="bar bar--{person_status}" style="left:{left:.2f}%;'
-            f'width:{width:.2f}%"><span></span></span>'
+            f'<span class="bar bar--{person_status}"><span style="left:{left:.2f}%;'
+            f'width:{width:.2f}%"></span></span>'
             f'<span class="dates">{first}–{death or "?"}</span></li>')
 
     control = (f'<div class="control"><label for="year">Ano</label>'
@@ -449,24 +502,53 @@ def timeline(family: dict, show: list[str]) -> tuple[str, str]:
 # --------------------------------------------------------------------------- page
 
 CSS = """
-:root{--paper:#f8f3e8;--paper-high:#fffdf8;--ink:#1f1913;--ink-faint:#6f6252;
---blue:#1c3f6e;--seal:#96271c;--ochre:#8a6122;--green:#46543a;--line:#d8cbb2;
+:root{color-scheme:dark;--paper:#101115;--paper-high:#1c1e25;--ink:#faf7f1;--ink-faint:#b5b6c2;
+--blue:#90c4ff;--seal:#c8afff;--ochre:#efc37a;--line:#393b46;
 --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
 --sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif;
 --mono:ui-monospace,Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--serif)}
-header.header-bar{padding:1.5rem 1.2rem .9rem;border-bottom:1px solid var(--line)}
-header.header-bar h1{margin:0 0 .3rem;font-size:1.45rem}
-header.header-bar p{margin:.15rem 0 0;color:var(--ink-faint);font-family:var(--sans);font-size:.82rem}
-nav.views{display:flex;flex-wrap:wrap;gap:.4rem;padding:.9rem 1.2rem}
-nav.views button{font:inherit;font-family:var(--sans);font-size:.85rem;cursor:pointer;
-background:var(--paper-high);color:var(--blue);border:1px solid var(--line);
-border-radius:2px;padding:.4rem .8rem}
-nav.views button[aria-selected=true]{background:var(--blue);color:var(--paper-high);border-color:var(--blue)}
-main{padding:0 1.2rem 2.5rem;max-width:64rem}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:1.2rem 3vw}
+h1{font-size:1.18rem;line-height:1.2;margin:0}
+.views,.zoom,#search{background:var(--paper-high);border:1px solid var(--line);border-radius:2rem;
+display:flex;padding:.25rem;box-shadow:0 6px 20px #0002}
+button,#search{font:600 .88rem var(--sans);color:var(--ink);padding:.7rem 1rem}
+button{border:none;background:none;cursor:pointer;border-radius:2rem}
+button:hover,summary:hover{color:var(--blue)}
+button[aria-pressed=true]{background:#494b58;color:white}
+#search{justify-self:end;width:min(15rem,100%);min-width:0;font-weight:400}
+#search::placeholder{color:var(--ink-faint)}
+main,footer{margin:auto;max-width:76rem;padding:0 4vw 2rem;overflow-wrap:anywhere}
+#tree,#fan{text-align:center}
+.canvas{overflow:auto;background:radial-gradient(#30323d 1px,transparent 1px) center/20px 20px;
+border-radius:1.5rem;background-color:#14151b;margin-top:1.6rem}
+.pedigree,.pedigree ul{display:flex;align-items:flex-end;list-style:none;padding:0;margin:0}
+.pedigree{width:max-content;margin:auto;padding:3rem 1rem;min-height:44vh;align-items:center}
+.pedigree li{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 .6rem}
+.node{position:relative;display:grid;align-content:center;gap:.45rem;width:12rem;min-height:7rem;
+padding:.7rem;border-radius:1rem;color:white;text-decoration:none;font-size:1.1rem;font-weight:bold;
+border:1px solid #ffffff36;box-shadow:0 8px 18px #0003}
+.node small{font:500 .75rem var(--sans);color:#e0e0ec}
+.node:hover,.node:focus-visible{outline:2px solid var(--blue)}
+.origin{background:#323542}
+.branch-0{background:#244366;fill:#244366}.branch-1{background:#493469;fill:#493469}
+.pedigree ul{position:relative;margin-bottom:3rem}
+.pedigree ul:after,.pedigree ul li:after{content:"";position:absolute;height:1.5rem;
+top:100%;left:50%;border-left:2px solid #aeb0c4}
+.pedigree ul:after{top:calc(100% + 1.5rem)}
+.pedigree ul li:has(+li):after{width:50%;border-bottom:2px solid #aeb0c4;border-radius:0 0 0 .6rem}
+.pedigree ul li+li:after{left:0;width:50%;border:solid #aeb0c4;border-width:0 2px 2px 0;border-radius:0 0 .6rem}
+.pedigree .probable>ul:after,.pedigree .probable>ul>li:after{border-style:dashed;border-width:0 0 0 2px}
+.pedigree .probable>ul>li:has(+li):after{border-bottom-width:2px}
+.pedigree .probable>ul>li+li:after{border-width:0 2px 2px 0}
+.zoom{width:max-content;margin:1rem auto}
+summary{cursor:pointer;font-size:1.15rem;font-weight:bold}
+summary span{float:right}
+.card:target{outline:2px solid var(--blue)}
+.card h3{font-size:1.35rem}
 section[hidden]{display:none}
-h2{font-size:1.1rem;margin:1.6rem 0 .6rem}
+h2{font-size:clamp(1.5rem,3vw,2.25rem);margin:1.6rem 0 .6rem;line-height:1.2}
 h3{font-size:1rem;margin:0 0 .2rem}
 h4{margin:0 0 .1rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;
 color:var(--ink-faint);font-family:var(--sans)}
@@ -474,16 +556,16 @@ a{color:var(--blue)}
 .small{font-family:var(--sans);font-size:.78rem;color:var(--ink-faint)}
 .empty{font-family:var(--sans);font-size:.85rem;color:var(--ink-faint);font-style:italic}
 /* fan */
-.fan{width:100%;height:auto;max-width:46rem;display:block}
+.fan{width:100%;height:auto;max-width:36rem;display:block;margin:3rem auto}
 .slice,.root{stroke:var(--ink);stroke-width:1.4;fill-opacity:.9;stroke-linejoin:round}
 .slice.probable,.root.probable{stroke-dasharray:7 4}
 .slice.hypothesis,.root.hypothesis{stroke-dasharray:2 3;fill-opacity:.55}
-.name-in-fan{font:600 11px var(--sans);fill:var(--paper-high);text-anchor:middle;
+.name-in-fan{font:600 10px var(--sans);fill:white;text-anchor:middle;
 dominant-baseline:middle;pointer-events:none}
-.name-in-root{font:600 11px var(--sans);fill:var(--paper-high);text-anchor:middle;
+.name-in-root{font:600 10px var(--sans);fill:white;text-anchor:middle;
 dominant-baseline:middle;pointer-events:none}
-.branch-0{fill:#1c3f6e}.branch-1{fill:#96271c}
-.legend{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}
+.fan a:hover,.fan a:focus{filter:brightness(1.6)}
+.legend{text-align:left;margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}
 .legend ul{list-style:none;margin:0 0 .8rem;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;
 font-family:var(--sans);font-size:.82rem}
 .legend .sample{display:inline-block;width:2.2rem;height:0;border-top:2.5px solid var(--ink);
@@ -492,8 +574,8 @@ vertical-align:middle;margin-right:.4rem}
 .legend .sample.hypothesis{border-top-style:dotted}
 .legend .sample.branch-0,.legend .sample.branch-1{height:11px;border:0;border-radius:2px}
 /* cards */
-.card{background:var(--paper-high);border:1px solid var(--line);border-radius:2px;
-padding:.9rem 1rem;margin:0 0 .9rem}
+.card{background:var(--paper-high);border:1px solid var(--line);border-radius:1rem;
+padding:1.2rem;margin:1rem 0}
 .status{font-family:var(--sans);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;
 padding:.12rem .45rem;border-radius:2px;border:1px solid;vertical-align:middle}
 .status--documented{color:var(--blue);border-color:var(--blue)}
@@ -515,7 +597,7 @@ font-size:.85rem;margin:.4rem 0 1rem}
 .control output{font-family:var(--mono);font-weight:700;min-width:3.4rem}
 .control p{flex:1 0 100%;margin:0}
 .lives{list-style:none;margin:0;padding:0}
-.life{display:flex;align-items:center;gap:.6rem;padding:.18rem 0;font-family:var(--sans);font-size:.84rem}
+.life{padding-block:.6rem;display:flex;align-items:center;gap:.6rem;font-family:var(--sans);font-size:.84rem}
 .life .who{flex:0 0 12rem;color:var(--ink);text-decoration:none;white-space:nowrap;
 overflow:hidden;text-overflow:ellipsis}
 .life .bar{position:relative;flex:1 1 auto;height:.7rem;background:var(--line);
@@ -529,15 +611,68 @@ border-radius:2px;min-width:6rem}
 footer{border-top:1px solid var(--line);padding:1.2rem;font-family:var(--sans);
 font-size:.78rem;color:var(--ink-faint)}
 footer p{margin:.2rem 0}
-@media print{nav.views{display:none}section[hidden]{display:block}body{background:#fff}}
+@media(max-width:980px){
+header{grid-template-columns:1fr 1fr}
+.views{grid-row:2;grid-column:1/-1;justify-self:center;max-width:100%;flex-wrap:wrap;justify-content:center}
+button{padding:.65rem .6rem;font-size:.8rem}
+}
+@media(max-width:600px){
+header{padding:.8rem;gap:.7rem}h1{font-size:1rem}
+.views button{padding:.65rem .45rem;font-size:.75rem}
+table.facts :is(tbody,tr,td,th){display:block;white-space:normal;border:none;padding:.15rem 0}
+table.facts thead{display:none}table.facts tr{border-top:1px solid var(--line);padding:.6rem 0}
+.life .who{flex:1;white-space:normal}.life .bar{min-width:3rem;flex:1}
+.control input[type=range]{flex:1;min-width:5rem}
+.node{width:9rem;font-size:1rem}.pedigree{padding:2rem 0}.pedigree li{padding:0 .25rem}
+}
+@media print{
+:root{color-scheme:light;--ink:black;--ink-faint:#444;--paper:white;--paper-high:white;
+--blue:#17416f;--seal:#493469;--ochre:#704200}
+nav.views,#search,.zoom{display:none}section[hidden],article[hidden]{display:block}
+.canvas{overflow:visible}.pedigree{zoom:.55!important}.node,.node small{color:black}
+.card{break-inside:avoid}
+}
 """
 
 JS = """
 const buttons = [...document.querySelectorAll('nav.views button')];
 const views = [...document.querySelectorAll('main section')];
 buttons.forEach(button => button.addEventListener('click', () => {
-  buttons.forEach(other => other.setAttribute('aria-selected', String(other === button)));
+  buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
   views.forEach(view => { view.hidden = view.id !== button.dataset.view; });
+}));
+const search = document.getElementById('search');
+const cards = [...document.querySelectorAll('article.card')];
+const normalize = value => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
+function filterCards() {
+  const term = normalize(search.value.trim());
+  cards.forEach(card => {
+    card.hidden = !normalize(card.querySelector('h3').firstChild.textContent + card.id).includes(term);
+  });
+  document.getElementById('results').textContent = term
+    ? 'Resultados: ' + cards.filter(card => !card.hidden).length : '';
+}
+search.addEventListener('input', () => {
+  buttons.find(b => b.dataset.view === 'cards').click();
+  filterCards();
+});
+document.addEventListener('keydown', event => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    search.select();
+    search.focus();
+  }
+});
+const chart = document.querySelector('.pedigree');
+chart.parentElement.scrollLeft = (chart.scrollWidth - chart.parentElement.clientWidth) / 2;
+const zoom = document.querySelectorAll('.zoom button');
+let scale = 100;
+zoom.forEach((button, index) => button.addEventListener('click', () => {
+  scale = index === 1 ? 100 : Math.min(200, Math.max(25, scale + (index - 1) * 25));
+  chart.style.zoom = scale + '%';
+  const canvas = chart.parentElement;
+  canvas.scrollLeft = (canvas.scrollWidth - canvas.clientWidth) / 2;
+  zoom[1].textContent = scale + '%';
 }));
 const year = document.getElementById('year');
 if (year) {
@@ -572,12 +707,19 @@ if (year) {
   year.addEventListener('input', update);
   update();
 }
-document.querySelectorAll('a[href^="#P-"]').forEach(link => {
-  link.addEventListener('click', () => {
-    const button = buttons.find(b => b.dataset.view === 'cards');
-    if (button) button.click();
-  });
+function openCard(hash) {
+  const card = document.getElementById(hash.slice(1));
+  if (!card || !card.matches('article.card')) return;
+  search.value = '';
+  filterCards();
+  buttons.find(b => b.dataset.view === 'cards').click();
+  card.scrollIntoView({block: 'center'});
+}
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', () => openCard(link.getAttribute('href')));
 });
+window.addEventListener('hashchange', () => openCard(location.hash));
+if (location.hash) openCard(location.hash);
 """
 
 
@@ -594,13 +736,15 @@ def page(title: str, body: str, footer: str) -> str:
 <body>
 <header class="header-bar">
 <h1>{esc(title)}</h1>
-<p>Um ficheiro só. Abre sem internet, sem instalar nada e sem conta. O que não está provado, diz que não está.</p>
-</header>
-<nav class="views" role="tablist" aria-label="Vistas da árvore">
-<button role="tab" aria-selected="true" data-view="fan">Leque</button>
-<button role="tab" aria-selected="false" data-view="cards">Fichas</button>
-<button role="tab" aria-selected="false" data-view="timeline">Linha do tempo</button>
+<nav class="views" aria-label="Vistas da árvore">
+<button aria-pressed="true" data-view="tree">Árvore</button>
+<button aria-pressed="false" data-view="fan">Leque</button>
+<button aria-pressed="false" data-view="cards">Fichas</button>
+<button aria-pressed="false" data-view="timeline">Datas</button>
+<button aria-pressed="false" data-view="places">Lugares</button>
 </nav>
+<input id="search" type="search" placeholder="Pesquisar pessoas" aria-label="Pesquisar pessoas">
+</header>
 <main>
 {body}
 </main>
@@ -627,13 +771,24 @@ def generate(data: dict, today: dt.date, root: str | None = None,
         raise SystemExit(f'{chosen_root}: that root was requested, but the person is living or not in the file.')
 
     lives_list, control = timeline(family, show)
-    body = f"""<section id="fan">
+    body = f"""<section id="tree">
+<h2>Ascendentes de {esc(name(family['people'][chosen_root]))}</h2>
+<p class="small">Selecione uma pessoa para consultar a ficha. As linhas tracejadas indicam ligações prováveis.</p>
+<div class="canvas" tabindex="0">{pedigree(family, chosen_root, show)}</div>
+<div class="zoom"><button aria-label="Reduzir">−</button><button aria-label="Repor escala">100%</button><button aria-label="Ampliar">+</button></div>
+</section>
+<section id="places" hidden>
+<h2>Lugares</h2>
+<p class="small">Número de factos por lugar. Abra um lugar para consultar as pessoas e as datas.</p>
+{places(family, show)}
+</section>
+<section id="fan" hidden>
 <h2>Leque dos ascendentes de {esc(name(family['people'][chosen_root]))}</h2>
 {fan(family, chosen_root, show)}
 {legend()}
 </section>
 <section id="cards" hidden>
-<h2>Fichas</h2>
+<h2>Fichas</h2><output id="results" aria-live="polite"></output>
 <p class="small">Cada facto com a sua citação e o nível que se alcançou. Um parentesco sem
 documento não entra na árvore; fica na lista de pistas.</p>
 {cards(family, show)}

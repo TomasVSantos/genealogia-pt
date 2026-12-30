@@ -96,6 +96,21 @@ class Views(unittest.TestCase):
         self.assertIn('Leque dos ascendentes de João', text)
         self.assertIn('Ana de Jesus — ligação documentado', text)
 
+    def test_tree_and_fan_link_to_visible_cards(self):
+        text = tree.generate(load_json(EXAMPLE), TODAY, root='P-0004')
+        self.assertIn('class="node branch-1" href="#P-0005"', text)
+        self.assertIn('<a href="#P-0005"><path', text)
+        self.assertIn('id="P-0005"', text)
+
+    def test_places_group_visible_events_and_escape_labels(self):
+        family = tree.model(load_json(EXAMPLE))
+        for key in ('P-0001', 'P-0004'):
+            family['people'][key]['events'] = [{'place': '<Porto>', 'type': 'birth'}] * 2
+        text = tree.places(family, ['P-0001'])
+        self.assertIn('&lt;Porto&gt; <span class="status">2</span>', text)
+        self.assertNotIn('P-0004', text)
+        self.assertEqual(2, text.count('href="#P-0001"'))
+
     def test_timeline_has_a_year_control(self):
         text = COMMITTED.read_text(encoding='utf-8')
         self.assertRegex(text, r'<input type="range" id="year" min="\d{4}" max="\d{4}"')
