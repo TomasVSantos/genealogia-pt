@@ -28,7 +28,8 @@
     const year = Number(get("finder-year").value);
     const type = get("finder-type");
     const kind = type.value;
-    const name = normalize(place);
+    const normalized = normalize(place);
+    const name = normalized === "lisbon" ? "lisboa" : normalized;
     const district = Object.values(routes).find(r => r.parish &&
       [r.region, r.parish, r.parish + ", " + r.region].some(s => normalize(s) === name));
     const region = district ? normalize(district.region) : name;

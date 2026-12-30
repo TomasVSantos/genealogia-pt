@@ -95,7 +95,7 @@ The independent reviewer checked the case summaries against the repository. No n
 image readings were claimed.
 
 Chromium headless build 1234 with Playwright 1.66.1 and axe-core 4.14.1 exercised PT and EN
-at 320, 390, 768 and 1440px. Eight page runs, 40 finder searches and four PT-to-EN file
+at 320, 390, 768 and 1440px. Eight page runs, 48 finder searches and four PT-to-EN file
 round trips passed. No overflow or automated accessibility violations were detected in
 the tested states. This does not certify screen-reader usability or physical-device support.
 All internal resource checks passed. The network probe of 66 directory addresses classified

@@ -35,6 +35,7 @@ def evaluate(browser, axe, width, directory):
             ('Coimbra', 1845, 'death', 'blocked' if en else 'bloqueado'),
             ('Madeira', 1950, 'marriage', '1860'),
             ('Lisboa', 1880, 'passport', '1839'),
+            ('Lisbon', 1880, 'passport', '1839'),
             ('<unknown>', 1890, 'birth', 'No reliable' if en else 'Sem correspondência')
         ]:
             page.fill('#finder-place', place)
@@ -42,7 +43,11 @@ def evaluate(browser, axe, width, directory):
             page.select_option('#finder-type', kind)
             page.click('#archive-finder button')
             result = page.inner_text('#finder-result')
-            assert expected in result and 'undefined' not in result, result
+            assert expected in result and 'undefined' not in result, (errors, result)
+            if place == 'Lisboa':
+                lisboa = result
+            elif place == 'Lisbon':
+                assert result == lisboa
             assert place in page.text_content('#finder-prompt')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
         page.fill('#note-hypotheses', 'retained')
