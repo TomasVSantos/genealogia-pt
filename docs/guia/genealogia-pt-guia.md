@@ -1510,10 +1510,14 @@ data da verificação — e não apenas se o endereço responde.
 ## E se as imagens estiverem no maço?
 
 No DigitArq, guarde o código da ficha e suba pela hierarquia até ao maço ou ao livro.
-Abra aí o visualizador. Compare a capa do processo com a descrição individual e procure
-o início do processo seguinte. O número do processo não indica a posição da imagem.
-Se também não encontrar imagens no livro ou maço, registe onde procurou. Antes de escrever
-«só em papel», peça confirmação ao arquivo.
+Abra aí o visualizador. Num maço, compare a capa do processo com a ficha e procure o início
+do processo seguinte. Num livro de registos, procure o assento pela data e pelo número,
+se o tiver, e confira os nomes com a ficha. O número do assento ou do processo não indica
+a posição da imagem.
+
+Se também não encontrar imagens no livro ou maço, registe onde procurou e consulte o arquivo.
+Enquanto não houver resposta conclusiva, registe «imagens por confirmar». Reserve «só em papel»
+para os casos em que o arquivo confirme que o documento existe apenas nesse suporte.
 
 Em 30 de dezembro de 2026, a [ficha PT/ADBJA/DIO/CEBJA/003/0285/00079](https://digitarq.arquivos.pt/documentDetails/b49221a95f0e47b1be7e5ca618e4c69b)
 não indicava imagens. O [maço 0285](https://digitarq.arquivos.pt/documentDetails/402542d8a7694ddbb9229f64cae28918)

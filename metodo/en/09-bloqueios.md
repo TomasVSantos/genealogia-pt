@@ -32,10 +32,14 @@ merely whether the address answered.
 ## Could the images be on the bundle?
 
 In DigitArq, save the item's reference code and follow the hierarchy up to the bundle or volume.
-Open its viewer. Compare the file cover with the item description and look for the start of
-the next file. The file number does not tell you the image position.
-If the volume or bundle also shows no images, log where you looked. Ask the archive
-for confirmation before recording "paper only".
+Open its viewer. In a bundle, compare the file cover with the item description and look for
+the start of the next file. In a bound register, look up the entry by date and number, if
+known, and check the names against the item description. Neither the entry number nor the
+file number tells you the image position.
+
+If the volume or bundle also shows no images, log where you looked and contact the archive.
+Until you have a clear answer, mark image availability as "unconfirmed". Use "paper only"
+when the archive confirms that the document exists solely on paper.
 
 On 30 December 2026, [item PT/ADBJA/DIO/CEBJA/003/0285/00079](https://digitarq.arquivos.pt/documentDetails/b49221a95f0e47b1be7e5ca618e4c69b)
 showed no images. [Bundle 0285](https://digitarq.arquivos.pt/documentDetails/402542d8a7694ddbb9229f64cae28918)
