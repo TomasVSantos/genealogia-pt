@@ -15,7 +15,8 @@
 
 ## Abreviaturas
 
-`Fr.ᵒ` Francisco ou Frei · `Roiz` Rodrigues · `Gz` Gonçalves · `Pz` Peres/Pires · `Alz` Álvares ·
+`Fr.ᵒ` Francisco ou Frei · `F.ᵒ` filho · `F.ᵃ` filha · `M.ᵉˡ` Manuel · `M.ᵃ` Maria ·
+`Roiz` Rodrigues · `Gz` Gonçalves · `Pz` Peres/Pires · `Alz` Álvares ·
 `Frz` Fernandes · `Mz` Martins · `Ant.ᵒ` António · `q̃` que · `ñ` não · `dº` dito · `S.ᵗᵒ` Santo.
 
 Meses: `7bro` Setembro (não Julho) · `8bro` Outubro · `9bro` Novembro · `10bro` e `Xbro` Dezembro.
