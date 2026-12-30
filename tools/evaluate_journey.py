@@ -53,6 +53,12 @@ def evaluate(browser, axe, width, directory):
             with page.expect_download() as save:
                 page.click('#note-save')
             save.value.save_as(notebook)
+            warning = "!window.dispatchEvent(new Event('beforeunload', {cancelable: true}))"
+            assert page.evaluate(warning)
+            page.click('#note-saved')
+            assert not page.evaluate(warning)
+            page.fill('#note-next', 'updated')
+            assert page.evaluate(warning) and page.is_hidden('#note-saved')
         else:
             page.set_input_files('#note-file', notebook)
             page.wait_for_function('document.querySelector("#note-next").value.length > 0')

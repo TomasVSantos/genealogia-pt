@@ -17,7 +17,9 @@ global.document = {
   getElementById: get,
   createElement: () => ({ click() { download = this.href; } })
 };
-global.window = { addEventListener() {}, removeEventListener() {}, confirm: () => true };
+global.window = new EventTarget();
+window.confirm = () => true;
+const warns = () => !window.dispatchEvent(new Event("beforeunload", { cancelable: true }));
 global.setTimeout = () => {};
 let download;
 URL.createObjectURL = blob => blob;
@@ -41,7 +43,16 @@ async function open(data) {
     searches: "Blocked", contradictions: "Two namesakes", next: "Verify parish"
   };
   await open(original);
+  assert.equal(warns(), false);
+  fields[0].input();
+  assert.equal(warns(), true);
   get("note-save").click();
+  assert.equal(warns(), true, "Starting a download does not prove it completed");
+  get("note-saved").click();
+  assert.equal(warns(), false);
+  fields[0].input();
+  assert.equal(get("note-saved").hidden, true);
+  assert.equal(warns(), true);
   assert.deepEqual(JSON.parse(await download.text()), original);
   for (const invalid of [null, { ...original, version: 2 }, { ...original, next: [] },
                          { ...original, unknown: "keep me" }, { ...original, next: undefined }]) {

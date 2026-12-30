@@ -38,6 +38,8 @@ def notebook(en: bool) -> str:
     <div id="note-open-status" role="status"></div>
     {inputs}
     <button type="button" class="btn" id="note-save">{t('Guardar ficheiro', 'Save file')}</button>
+    <p id="note-download" role="status"></p>
+    <button type="button" class="btn btn--ghost" id="note-saved" hidden>{t('Confirmei que o ficheiro foi guardado', 'I verified the file was saved')}</button>
     <p>{t('Para continuar noutra conversa, reveja o texto abaixo. Se o colar, o serviço escolhido recebe tudo o que lá estiver.', 'To continue in another chat, review the text below. Pasting it shares everything in it with that service.')}</p>
     <label for="note-preview">{t('Mensagem para o assistente', 'Message for your assistant')}</label>
     <textarea id="note-preview" spellcheck="false" rows="6" readonly></textarea>

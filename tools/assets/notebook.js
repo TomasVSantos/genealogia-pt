@@ -25,7 +25,12 @@
     event.returnValue = true;
   }
 
+  const saved = get("saved");
+  const download = get("download");
+
   function refresh() {
+    saved.hidden = true;
+    download.textContent = "";
     reviewed.checked = false;
     copy.disabled = true;
     status.textContent = "";
@@ -71,10 +76,18 @@
     link.href = URL.createObjectURL(new Blob([serialize()], { type: "application/json" }));
     link.download = "raizes-caderneta-v1.json";
     link.click();
-    window.removeEventListener("beforeunload", warnIfLeaving);
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-    status.textContent = t("Confirme que o ficheiro está nas transferências.", "Check your downloads for the file.");
-    status.scrollIntoView({ block: "nearest" });
+    // A download request can be cancelled without notifying the page.
+    download.textContent = t("Verifique as transferências. Se o ficheiro não estiver lá, volte a guardar.",
+                             "Check your downloads. If the file is missing, save again.");
+    saved.hidden = false;
+    saved.scrollIntoView({ block: "nearest" });
+  });
+
+  saved.addEventListener("click", () => {
+    window.removeEventListener("beforeunload", warnIfLeaving);
+    saved.hidden = true;
+    download.textContent = t("Gravação confirmada.", "Save confirmed.");
   });
 
   file.addEventListener("change", async () => {
