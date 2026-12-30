@@ -21,7 +21,7 @@ theoretical.
 | **Security challenge** | "Just a moment...", 403, "enable JavaScript and cookies" | Ponta Delgada public library and regional archive; Lisbon digital newspaper library. |
 | **Old address** | Redirect to a generic home page | A district archive address that started opening the general entry. |
 | **Certificate or DNS failure** | SSL error, name that does not resolve | `repositoriohistorico.pt` (certificate), `abm.madeira.gov.pt` (domain). |
-| **No images on the record** | Check the volume or bundle too | Common in notarial series and part of the local press. |
+| **No images on the record** | The record lists no images, but the volume or bundle may have them | Common in notarial series and part of the local press. |
 | **Not consultable** | "Comunicável, salvo os originais em mau estado de conservação" | Several 19th-century volumes. |
 | **Authentication** | Institutional account required | Reproduction request services. |
 
@@ -34,6 +34,8 @@ merely whether the address answered.
 In DigitArq, save the item's reference code and follow the hierarchy up to the bundle or volume.
 Open its viewer. Compare the file cover with the item description and look for the start of
 the next file. The file number does not tell you the image position.
+If the volume or bundle also shows no images, log where you looked. Ask the archive
+for confirmation before recording "paper only".
 
 On 30 December 2026, [item PT/ADBJA/DIO/CEBJA/003/0285/00079](https://digitarq.arquivos.pt/documentDetails/b49221a95f0e47b1be7e5ca618e4c69b)
 showed no images. [Bundle 0285](https://digitarq.arquivos.pt/documentDetails/402542d8a7694ddbb9229f64cae28918)

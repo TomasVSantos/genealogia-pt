@@ -45,7 +45,8 @@ code.
 - **Do not search personal names in the general field.** The catalogue describes volumes. A hit for
   "Maria Fernandes" is almost always a volume she produced or an institutional subject.
 - **Check the hierarchy.** If the series is 1852–1904 and your year is 1850, you are in the wrong fond.
-- **Check for a digital representation.** The record states how many images exist.
+- **Check for a digital representation.** If the record lists no images, check the volume
+  or bundle too, as described in [module 09](09-bloqueios.md).
 
 Two field observations: the **viewer** needs JavaScript and sometimes sits at "A atualizar dados"
 (updating data); and **reproduction requests** moved to `https://crav.arquivos.pt/`.

@@ -443,8 +443,8 @@ Como pesquisar sem se perder:
 3. **Confirme a hierarquia.** Um livro aparece dentro de uma série, dentro de um fundo. Se a
    série é de 1852–1904 e o seu ano é 1850, está no fundo errado — provavelmente no arquivo
    nacional.
-4. **Veja se há representação digital.** A ficha diz quantas imagens tem. Sem imagens, há cota e
-   nada mais.
+4. **Veja se há representação digital.** Se a ficha não indicar imagens, consulte também o
+   livro ou maço, como explica o [módulo 09](https://github.com/TomasVSantos/genealogia-pt/blob/main/metodo/09-bloqueios.md).
 
 Duas observações de campo, de quem já lá esteve:
 
@@ -1499,7 +1499,7 @@ teóricos.
 | **Desafio de segurança** | «Just a moment…», 403, «enable JavaScript and cookies» | Biblioteca Pública e Arquivo Regional de Ponta Delgada; Hemeroteca Digital de Lisboa. |
 | **Endereço antigo** | Redireccionamento para a página inicial genérica | Um endereço de arquivo distrital que passou a abrir a entrada geral. |
 | **Certificado ou DNS inválido** | Erro de certificado SSL, nome que não resolve | `repositoriohistorico.pt` (certificado), `abm.madeira.gov.pt` (domínio). |
-| **Sem imagens na ficha** | Verifique também o livro ou maço | Comum em séries notariais e em parte da imprensa local. |
+| **Sem imagens na ficha** | A ficha não indica imagens, mas o livro ou maço pode tê-las | Comum em séries notariais e em parte da imprensa local. |
 | **Não comunicável** | «Comunicável, salvo os originais em mau estado de conservação» | Vários volumes do século XIX. |
 | **Autenticação** | Pedido de conta institucional | Serviços de pedido de reprodução. |
 
@@ -1512,6 +1512,8 @@ data da verificação — e não apenas se o endereço responde.
 No DigitArq, guarde o código da ficha e suba pela hierarquia até ao maço ou ao livro.
 Abra aí o visualizador. Compare a capa do processo com a descrição individual e procure
 o início do processo seguinte. O número do processo não indica a posição da imagem.
+Se também não encontrar imagens no livro ou maço, registe onde procurou. Antes de escrever
+«só em papel», peça confirmação ao arquivo.
 
 Em 30 de dezembro de 2026, a [ficha PT/ADBJA/DIO/CEBJA/003/0285/00079](https://digitarq.arquivos.pt/documentDetails/b49221a95f0e47b1be7e5ca618e4c69b)
 não indicava imagens. O [maço 0285](https://digitarq.arquivos.pt/documentDetails/402542d8a7694ddbb9229f64cae28918)

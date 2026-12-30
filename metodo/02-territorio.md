@@ -58,8 +58,8 @@ Como pesquisar sem se perder:
 3. **Confirme a hierarquia.** Um livro aparece dentro de uma série, dentro de um fundo. Se a
    série é de 1852–1904 e o seu ano é 1850, está no fundo errado — provavelmente no arquivo
    nacional.
-4. **Veja se há representação digital.** A ficha diz quantas imagens tem. Sem imagens, há cota e
-   nada mais.
+4. **Veja se há representação digital.** Se a ficha não indicar imagens, consulte também o
+   livro ou maço, como explica o [módulo 09](09-bloqueios.md).
 
 Duas observações de campo, de quem já lá esteve:
 
