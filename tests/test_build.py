@@ -46,6 +46,16 @@ class BuildTests(unittest.TestCase):
     def setUpClass(cls):
         cls.pages = html_pages()
 
+    def test_pages_share_the_offline_theme_assets(self):
+        for name in ('tree.webp', 'inter.woff2', 'eb-garamond.woff2', 'inter-OFL.txt', 'eb-garamond-OFL.txt'):
+            self.assertEqual((ROOT / 'tools' / 'raizes' / name).read_bytes(),
+                             (DOCS / 'assets' / name).read_bytes())
+        for home in ('index.html', 'en/index.html'):
+            text = (DOCS / home).read_text(encoding='utf-8')
+            self.assertIn('<h1>Raízes</h1>', text)
+            self.assertIn('assets/tree.webp', text)
+            self.assertIn('exemplos/arvore.html', text)
+
     def test_docs_is_up_to_date(self):
         """docs/ must be exactly what the generator produces."""
         with tempfile.TemporaryDirectory() as tmp:

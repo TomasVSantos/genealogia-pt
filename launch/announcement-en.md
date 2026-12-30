@@ -11,7 +11,7 @@ reader's card, and that you enjoy viewers built in 2007. Most AI genealogy advic
 knows where the documents are. It does not. When it doesn't, it invents a reference code with
 enormous confidence.
 
-I built **Genealogia PT** (site name: *Caderneta*) to fix that: a research method for Portuguese
+I built **Raízes** to fix that: a research method for Portuguese
 ancestry, designed to run inside an ordinary chat with ChatGPT or Claude — free accounts, phones,
 nothing installed.
 

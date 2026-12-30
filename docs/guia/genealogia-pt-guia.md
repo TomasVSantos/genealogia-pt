@@ -1,4 +1,4 @@
-# Genealogia PT — guia completo
+# Raízes — guia completo
 
 Versão portátil de ficheiro único. Pode ser lida num editor de texto, impressa, ou colada numa
 conversa com o ChatGPT ou o Claude (em partes, porque é longa).

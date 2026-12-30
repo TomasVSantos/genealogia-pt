@@ -158,7 +158,7 @@ def generate(data: dict) -> str:
         '0 HEAD',
         '1 SOUR genealogia-pt',
         '2 VERS 1.0',
-        '2 NAME Genealogia PT',
+        '2 NAME Raízes',
         '1 GEDC',
         '2 VERS 5.5.1',
         '2 FORM LINEAGE-LINKED',

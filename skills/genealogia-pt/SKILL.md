@@ -3,11 +3,11 @@ name: genealogia-pt
 description: Load this skill when researching Portuguese ancestry or family history — parishes, archives, Torre do Tombo, Digitarq, GeneaPT, Tombo.pt, parish registers, handwriting in Portuguese records, emigrants, or Madeira and Azores branches. It supplies the verified Portuguese source directory, the reading levels, and the rules that stop a family tree from being built on invented records.
 license: MIT
 metadata:
-  display-name: Genealogia PT
+  display-name: Raízes
   short-description: Portuguese genealogy research method with verified sources
 ---
 
-# Genealogia PT
+# Raízes
 
 A method for Portuguese family history: interview, territory, names, palaeography, evidence, research
 log, GEDCOM. It exists to prevent the failure mode of AI genealogy — a tree with thirty names, no

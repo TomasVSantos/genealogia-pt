@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Minimal MCP server for Genealogia PT.
+"""Minimal MCP server for Raízes.
 
 Transport: stdio, newline-delimited JSON-RPC 2.0 messages.
 Uses only the Python standard library, so the MCP SDK does not need to be installed.

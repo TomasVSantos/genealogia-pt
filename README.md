@@ -1,4 +1,4 @@
-# Genealogia PT
+# Raízes
 
 **Descubra a sua ascendência portuguesa com o ChatGPT ou o Claude que já tem.**
 
@@ -6,9 +6,6 @@ Sem chaves de API. Sem terminal. Sem instalar nada. Sem custos recorrentes. Func
 gratuita e no telemóvel.
 
 > **Nenhum nome entra na árvore sem rasto.**
-
-O sítio publicado a partir daqui chama-se **Caderneta** — uma caderneta de campo, com as páginas por
-onde se procurou. O repositório fica com o nome que descreve o que é.
 
 [English version](README.en.md) · [Método](metodo/README.md) · [Fontes](fontes/) · [Casos](casos/) ·
 [Protocolo](PROTOCOLO.md)

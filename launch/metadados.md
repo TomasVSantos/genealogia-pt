@@ -4,9 +4,7 @@
 
 `genealogia-pt`
 
-O sítio tem marca própria — **Caderneta** — porque um repositório chamado «genealogia-pt» não é um
-nome que se diga em voz alta. A marca aparece no sítio e nos anúncios; o repositório fica com o nome
-que descreve o que é.
+O projeto chama-se **Raízes**. O repositório mantém o nome `genealogia-pt`.
 
 ## Descrição curta (campo About do GitHub)
 

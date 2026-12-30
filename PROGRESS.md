@@ -14,7 +14,7 @@
 - **Seis casos** (`casos/`): Oleiros (rural), Lisboa (urbano), Monção (identidade ambígua), sinal de exposto (documento contraditório), Madeira e Açores (índices insulares), passaporte (emigrante). Os quatro primeiros já existiam; os dois últimos foram escritos nesta sessão.
 - **Sessenta e três fontes verificadas** (`fontes/`), em cinco ficheiros, cada uma com cobertura, pesquisa, acesso, alternativa, nível e data. `fontes/a-verificar.md` lista as pistas por confirmar.
 - **Esquemas, exemplos e ferramentas**: cinco esquemas JSON, GEDCOM 5.5.1 gerado e validado a partir de `exemplos/familia.json`, transcrição, diário e citações.
-- **Sítio estático** gerado em `docs/` por `tools/build.py`, com identidade portuguesa — papel, azulejo, lacre — e marca **Caderneta**. Inclui diretório de fontes filtrável, páginas de método, casos, protocolo e guia de ficheiro único com cerca de 167 mil caracteres.
+- **Sítio estático** gerado em `docs/` por `tools/build.py`, com identidade portuguesa — papel, gravura e tipografia — e marca **Raízes**. Inclui diretório de fontes filtrável, páginas de método, casos, protocolo e guia de ficheiro único com cerca de 167 mil caracteres.
 - **Competência para agentes** (`skills/genealogia-pt/`) e **servidor MCP de leitura** sem dependências (`integrations/mcp/`).
 - **Setenta e um testes**: esquemas, frescura de `docs/`, ligações internas, GEDCOM, paridade português/inglês, frontmatter da competência, servidor MCP e ausência de marcadores por preencher.
 - **Materiais de lançamento** (`launch/`), já publicados: metadados, anúncios em português e inglês, roteiro de contribuição a seis meses e checklist.
@@ -47,7 +47,7 @@
 
 - **Não traduzir «exposto» para linguagem moderna** dentro de uma transcrição. O documento diz o que diz.
 - **Recusar «não existe»** quando a pesquisa falhou. Escreve-se «não encontrei».
-- **Chamar ao sítio Caderneta** e deixar o repositório com o nome descritivo. Um nome que se diz em voz alta e um nome que se encontra numa pesquisa são coisas diferentes.
+- **Chamar ao projeto Raízes** e deixar o repositório com o nome descritivo. Um nome que se diz em voz alta e um nome que se encontra numa pesquisa são coisas diferentes.
 - **Não redistribuir imagens de arquivo.** Citar e ligar, porque as condições de reprodução variam e algumas exigem autorização.
 - **Dizer o nível de leitura em cada entrada.** É a única forma de um leitor saber se está a ver um documento ou uma descrição de documento.
 
