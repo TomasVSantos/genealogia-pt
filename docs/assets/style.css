@@ -700,6 +700,7 @@ footer.site .fine {
     max-height: calc(100vh - 100% - 1px);
     max-height: calc(100dvh - 100% - 1px);
     overflow-y: auto;
+    flex-wrap: nowrap;
     left: 0;
     right: 0;
     background: var(--paper-high);
