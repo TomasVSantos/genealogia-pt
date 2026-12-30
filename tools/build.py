@@ -302,7 +302,6 @@ def thousands(characters: int) -> str:
 
 def home(shell: str, sources: list[dict]) -> str:
     the_block = start_block()
-    total_mod = len(MODULES)
     read_count = sum(1 for f in sources if f['level'] == 'image')
     blocked = sum(1 for f in sources if f['level'] == 'blocked')
     index = ''.join(index_row(f'metodo/{slug}.html', slug.split('-')[0], title, description)
@@ -323,14 +322,33 @@ def home(shell: str, sources: list[dict]) -> str:
     </div>
     <p class="motto">Nenhum nome entra na árvore sem rasto.</p>
   </div>
-  <aside class="imprint" aria-label="O que está aqui dentro">
-    <p class="label">O que está aqui dentro</p>
-    <dl>
-      <div><dt>módulos de método</dt><dd>{total_mod}</dd></div>
-      <div><dt>fontes com data</dt><dd>{len(sources)}</dd></div>
-      <div><dt>casos reais</dt><dd>{len(CASES)}</dd></div>
-    </dl>
-  </aside>
+  <a class="specimen" href="exemplos/vale.html">
+    <svg viewBox="0 0 400 300" aria-hidden="true">
+      <defs>
+        <g id="twig">
+          <path d="M0 0Q-3 -32 0 -62M0 -12Q-15 -18 -25 -34M0 -26Q15 -30 24 -48"
+                fill="none" stroke="currentColor" stroke-width="2"/>
+          <path fill="#316e57" d="M0 -55Q-16 -75 1 -89Q16 -67 0 -55M-21 -29Q-47 -30 -45 -52Q-23 -50 -21 -29M19 -41Q18 -65 41 -65Q40 -44 19 -41"/>
+          <circle cy="-40" cx="-13" r="5" fill="#b55a39"/>
+        </g>
+        <g id="bough">
+          <path d="M0 0Q-22 -62 -90 -88M-38 -55Q-37 -85 -50 -109M-56 -69Q-92 -61 -113 -68"
+                fill="none" stroke="currentColor" stroke-width="4"/>
+          <use href="#twig" transform="translate(-90 -88) rotate(-44)"/>
+          <use href="#twig" transform="translate(-49 -106) rotate(-12)"/>
+          <use href="#twig" transform="translate(-112 -68) rotate(-91) scale(.8)"/>
+        </g>
+      </defs>
+      <circle cx="200" cy="147" r="134" fill="none" stroke="#a9bdaa" stroke-dasharray="2 5"/>
+      <g transform="translate(200 252)">
+        <use href="#bough"/><use href="#bough" transform="scale(-1 1)"/>
+        <path d="M-39 16Q0 10 -3 -48L0 -156L3 -48Q0 10 39 16Z" fill="currentColor"/>
+        <use href="#twig" transform="translate(0 -147)"/>
+      </g>
+    </svg>
+    <strong>Conheça a família Vale ↗</strong>
+    <span>Exemplo fictício · 31 pessoas · 5 gerações</span>
+  </a>
 </section>
 
 <section class="wrap section" aria-labelledby="problema">
