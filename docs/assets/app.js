@@ -116,7 +116,8 @@
   // Mark the current link in the menu
   var here = location.pathname.replace(/index\.html$/, "");
   document.querySelectorAll("nav.menu a").forEach(function (a) {
-    var destination = new URL(a.href, location.origin).pathname.replace(/index\.html$/, "");
+    if (a.hash) return;
+    var destination = a.pathname.replace(/index\.html$/, "");
     if (destination === here) a.setAttribute("aria-current", "page");
   });
 })();

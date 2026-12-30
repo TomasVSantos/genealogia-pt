@@ -21,6 +21,8 @@ def evaluate(browser, axe, width, directory):
                 if request.url.startswith('http') else None)
         page.goto((DOCS / ('en/index.html' if en else 'index.html')).as_uri())
         page.evaluate('document.fonts.ready')
+        if page.locator('#menu a[href*="#"][aria-current="page"]').count():
+            errors.append('Section links marked as current pages')
         button = page.locator('[data-copy="#starter"]')
         assert button.bounding_box()['y'] < 800
         button.click()
