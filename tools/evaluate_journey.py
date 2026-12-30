@@ -5,9 +5,12 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
-from playwright.sync_api import sync_playwright
 
 DOCS = Path(__file__).resolve().parents[1] / 'docs'
+
+
+def read_download(notebook):
+    return json.loads(notebook.read_text(encoding='utf-8'))
 
 
 def evaluate(browser, axe, width, directory):
@@ -74,7 +77,7 @@ def evaluate(browser, axe, width, directory):
             page.click('#note-copy')
             page.wait_for_function('document.querySelector("#note-status").textContent.includes("Copied")')
             resume = page.evaluate('navigator.clipboard.readText()')
-            assert json.loads(resume.split('\n\n', 1)[1]) == json.loads(notebook.read_text())
+            assert json.loads(resume.split('\n\n', 1)[1]) == read_download(notebook)
             page.fill('#note-next', 'changed')
             assert page.is_disabled('#note-copy')
         page.evaluate("""() => {
@@ -95,6 +98,8 @@ def evaluate(browser, axe, width, directory):
 
 
 if __name__ == '__main__':
+    from playwright.sync_api import sync_playwright
+
     with sync_playwright() as pw, TemporaryDirectory() as directory:
         browser = pw.chromium.launch(executable_path=sys.argv[2] if len(sys.argv) > 2 else None)
         for width in (320, 390, 768, 1440):
