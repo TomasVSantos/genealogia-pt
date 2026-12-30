@@ -18,13 +18,26 @@ teóricos.
 | **Desafio de segurança** | «Just a moment…», 403, «enable JavaScript and cookies» | Biblioteca Pública e Arquivo Regional de Ponta Delgada; Hemeroteca Digital de Lisboa. |
 | **Endereço antigo** | Redireccionamento para a página inicial genérica | Um endereço de arquivo distrital que passou a abrir a entrada geral. |
 | **Certificado ou DNS inválido** | Erro de certificado SSL, nome que não resolve | `repositoriohistorico.pt` (certificado), `abm.madeira.gov.pt` (domínio). |
-| **Só em papel** | A ficha não tem representação digital | Comum em séries notariais e em parte da imprensa local. |
+| **Sem imagens na ficha** | Verifique também o livro ou maço | Comum em séries notariais e em parte da imprensa local. |
 | **Não comunicável** | «Comunicável, salvo os originais em mau estado de conservação» | Vários volumes do século XIX. |
 | **Autenticação** | Pedido de conta institucional | Serviços de pedido de reprodução. |
 
 A lição geral: **um código 200 não prova acesso**. Uma página pode abrir e não conter o documento.
 Foi por isso que este projecto passou a registar, para cada fonte, o nível de leitura alcançado e a
 data da verificação — e não apenas se o endereço responde.
+
+## E se as imagens estiverem no maço?
+
+No DigitArq, guarde o código da ficha e suba pela hierarquia até ao maço ou ao livro.
+Abra aí o visualizador. Compare a capa do processo com a descrição individual e procure
+o início do processo seguinte. O número do processo não indica a posição da imagem.
+
+Em 30 de dezembro de 2026, a [ficha PT/ADBJA/DIO/CEBJA/003/0285/00079](https://digitarq.arquivos.pt/documentDetails/b49221a95f0e47b1be7e5ca618e4c69b)
+não indicava imagens. O [maço 0285](https://digitarq.arquivos.pt/documentDetails/402542d8a7694ddbb9229f64cae28918)
+tinha 1908. Até aqui, nível `catálogo`. Na [imagem m1837](https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=36564141)
+li o ano de 1865 e a abertura das diligências. Em [m1863](https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=36564178)
+começa outro processo, também de 1865. Registe **m1837–m1862** como intervalo a conferir.
+O nível `imagem` vale apenas para o que leu. Cite a ficha e a imagem concreta do maço.
 
 ## A escada dos sete degraus
 

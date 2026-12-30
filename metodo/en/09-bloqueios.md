@@ -21,13 +21,26 @@ theoretical.
 | **Security challenge** | "Just a moment...", 403, "enable JavaScript and cookies" | Ponta Delgada public library and regional archive; Lisbon digital newspaper library. |
 | **Old address** | Redirect to a generic home page | A district archive address that started opening the general entry. |
 | **Certificate or DNS failure** | SSL error, name that does not resolve | `repositoriohistorico.pt` (certificate), `abm.madeira.gov.pt` (domain). |
-| **Paper only** | The record has no digital representation | Common in notarial series and part of the local press. |
+| **No images on the record** | Check the volume or bundle too | Common in notarial series and part of the local press. |
 | **Not consultable** | "Comunicável, salvo os originais em mau estado de conservação" | Several 19th-century volumes. |
 | **Authentication** | Institutional account required | Reproduction request services. |
 
 The general lesson: **HTTP 200 does not prove access**. A page can open and not contain the document.
 That is why this project records, for every source, the reading level reached and the check date — not
 merely whether the address answered.
+
+## Could the images be on the bundle?
+
+In DigitArq, save the item's reference code and follow the hierarchy up to the bundle or volume.
+Open its viewer. Compare the file cover with the item description and look for the start of
+the next file. The file number does not tell you the image position.
+
+On 30 December 2026, [item PT/ADBJA/DIO/CEBJA/003/0285/00079](https://digitarq.arquivos.pt/documentDetails/b49221a95f0e47b1be7e5ca618e4c69b)
+showed no images. [Bundle 0285](https://digitarq.arquivos.pt/documentDetails/402542d8a7694ddbb9229f64cae28918)
+had 1,908. So far the level is `catálogo`. On [image m1837](https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=36564141)
+I read the year 1865 and the opening of the proceedings. [Image m1863](https://digitarq.arquivos.pt/api/rdigital/dissemination?fileId=36564178)
+starts another file, also dated 1865. Log **m1837–m1862** as the range to check.
+Use `imagem` only for what you read. Cite both the item and the specific image in the bundle.
 
 ## The seven-rung ladder
 
