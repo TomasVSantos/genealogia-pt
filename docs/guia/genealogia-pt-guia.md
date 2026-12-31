@@ -611,7 +611,8 @@ Os párocos abreviavam para poupar tinta e tempo. As formas mais comuns:
 
 | Abreviatura | Lê-se |
 | --- | --- |
-| `Fr.ᵒ`, `F.ᵒ` | Francisco (ou Frei, conforme o contexto) |
+| `Fr.ᵒ` | Francisco (ou Frei, conforme o contexto) |
+| `F.ᵒ`, `F.ᵃ` | filho, filha |
 | `Roiz`, `Rz` | Rodrigues |
 | `Gz` | Gonçalves |
 | `Pz`, `Pires` | Peres / Pires |
@@ -619,7 +620,8 @@ Os párocos abreviavam para poupar tinta e tempo. As formas mais comuns:
 | `Frz` | Fernandes |
 | `Mz` | Martins |
 | `Ant.ᵒ` | António |
-| `M.ᵉ` | Manuel / Maria (pelo contexto) |
+| `M.ᵉˡ` | Manuel |
+| `M.ᵃ` | Maria |
 | `7bro`, `8bro`, `9bro` | Setembro, Outubro, Novembro |
 | `10bro`, `Xbro` | Dezembro |
 

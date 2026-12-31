@@ -56,13 +56,16 @@ first, maternal second**, and the grandparents husband–wife.
 
 | Abbreviation | Reads as |
 | --- | --- |
-| `Fr.o`, `F.o` | Francisco (or Frei, by context) |
+| `Fr.o` | Francisco (or Frei, by context) |
+| `F.o`, `F.a` | filho (son), filha (daughter) |
 | `Roiz`, `Rz` | Rodrigues |
 | `Gz` | Gonçalves |
 | `Pz` | Peres / Pires |
 | `Alz` | Álvares |
 | `Frz` | Fernandes |
 | `Mz` | Martins |
+| `M.el` | Manuel |
+| `M.a` | Maria |
 | `7bro`, `8bro`, `9bro` | September, October, November |
 | `10bro`, `Xbro` | December |
 
