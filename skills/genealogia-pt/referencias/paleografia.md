@@ -63,5 +63,5 @@ Grafia original sempre. Normalização nunca dentro da transcrição.
 
 ## Calendário
 
-Portugal adotou o gregoriano em 1582: ao 4 de Outubro seguiu-se o 15. Antes disso, datas julianas.
+Portugal adotou o gregoriano em 1582: ao 4 de outubro seguiu-se o 15. Antes disso, datas julianas.
 Não corrigir a data do documento; anotar a conversão à parte.

@@ -62,7 +62,7 @@ que se tornam invisíveis: `S.ᵗᵒ` = Santo, `R.ᵗᵉ` = Reverendo, `Fr.ᵒ` 
 ## Números e datas
 
 - Os anos aparecem em arábico a partir do século XVI, mas com `1` parecido a `l` e `7` com barra.
-- Os meses vêm escritos, ou abreviados: `7bro` = Setembro, **`8bro` = Outubro**, `9bro` = Novembro, `10bro` e `Xbro` = Dezembro. `7bro` é Setembro, não Julho, porque estes números vêm dos nomes latinos dos meses.
+- Os meses vêm escritos, ou abreviados: `7bro` = setembro, **`8bro` = outubro**, `9bro` = novembro, `10bro` e `Xbro` = dezembro. `7bro` é setembro, não julho, porque estes números vêm dos nomes latinos dos meses.
 - «Aos doze dias do mês» aparece por extenso; «12» aparece pouco.
 - Idades: «de idade de quarenta e cinco anos» ou «de 45 annos». Trate como aproximação, salvo se
   o assento disser «completos».
@@ -72,8 +72,8 @@ contra os assentos vizinhos**. Um `1` lido como `4` produz uma pessoa a viver at
 
 ## Calendários
 
-Portugal adotou o calendário gregoriano em **1582**: ao dia 4 de Outubro seguiu-se o dia 15. Um
-assento de Outubro de 1582 pode ter uma data que hoje parece impossível. Antes disso, as datas são
+Portugal adotou o calendário gregoriano em **1582**: ao dia 4 de outubro seguiu-se o dia 15. Um
+assento de outubro de 1582 pode ter uma data que hoje parece impossível. Antes disso, as datas são
 julianas. Não «corrija» a data do documento; anote-a como está e, se precisar, indique a conversão
 à parte.
 

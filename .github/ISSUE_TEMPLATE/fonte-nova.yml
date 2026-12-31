@@ -1,5 +1,5 @@
-name: Fonte nova ou correcção de fonte
-description: Um arquivo, plataforma ou colecção que deve entrar no directório verificado
+name: Fonte nova ou correção de fonte
+description: Um arquivo, plataforma ou coleção que deve entrar no diretório verificado
 title: "fonte: "
 labels: ["fontes"]
 body:
@@ -45,7 +45,7 @@ body:
   - type: textarea
     id: error
     attributes:
-      label: Se ficou bloqueado, cole o erro exacto
+      label: Se ficou bloqueado, cole o erro exato
       description: Código HTTP, mensagem, ou «ficou em A atualizar dados». Sem isto, não se distingue «indisponível» de «mudou de endereço».
   - type: textarea
     id: how

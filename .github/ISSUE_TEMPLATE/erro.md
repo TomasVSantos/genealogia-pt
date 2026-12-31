@@ -1,7 +1,7 @@
 ---
-name: Erro ou correcção
+name: Erro ou correção
 about: Uma ligação quebrada, um facto errado, uma tradução a rever
-title: "correcção: "
+title: "correção: "
 labels: correcção
 ---
 

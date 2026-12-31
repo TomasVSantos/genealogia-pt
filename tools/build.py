@@ -390,7 +390,7 @@ def sources_page(shell: str, sources: list[dict]) -> str:
   pesquisa, o que impede o acesso, o que fazer quando falha, e o que se conseguiu ler na data da
   verificação.</p>
 
-  <div class="notice"><strong>Um código 200 não prova acesso.</strong> Em Dezembro de 2026, várias
+  <div class="notice"><strong>Um código 200 não prova acesso.</strong> Em dezembro de 2026, várias
   fichas do DigitArq devolveram apenas «A atualizar dados». Isso está registado como
   <code>bloqueado</code>, com data, em vez de ser escondido.</div>
 

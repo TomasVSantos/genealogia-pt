@@ -27,7 +27,7 @@
   // The English pages share this script with the Portuguese ones.
   var labels = document.documentElement.lang === "en"
     ? { copy: "Copy", block: "Copy this block", done: "Copied", failed: "Select and copy" }
-    : { copy: "Copiar", block: "Copiar este bloco", done: "Copiado", failed: "Seleccione e copie" };
+    : { copy: "Copiar", block: "Copiar este bloco", done: "Copiado", failed: "Selecione e copie" };
 
   // Every code block is a prompt: give it a copy button.
   // Hand-written blocks already sit inside .promptbox and stay as they are.

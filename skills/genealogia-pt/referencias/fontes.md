@@ -1,6 +1,6 @@
 # Fontes portuguesas — tabela rápida
 
-Nível de leitura no momento da verificação (Dezembro de 2026). A ficha completa de cada entrada, com
+Nível de leitura no momento da verificação (dezembro de 2026). A ficha completa de cada entrada, com
 cobertura, como pesquisar, o que impede o acesso e a alternativa, está em `fontes/*.json`.
 
 | id | Fonte | Região | Nível | Nota de uso |

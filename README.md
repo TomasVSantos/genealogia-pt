@@ -132,7 +132,7 @@ Cada entrada diz o que cobre, como se pesquisa, o que impede o acesso, o que faz
 `imagem` → `registo` → `catálogo` → `informação` → `bloqueado`
 
 Uma fonte `bloqueado` fica no ficheiro. Um código 200 não prova acesso, e um visualizador parado é um
-resultado, não uma vergonha. Em Dezembro de 2026, várias fichas do DigitArq devolveram apenas «A
+resultado, não uma vergonha. Em dezembro de 2026, várias fichas do DigitArq devolveram apenas «A
 atualizar dados»; isso está registado, com data.
 
 ## O que este projeto não faz

@@ -472,7 +472,7 @@ Duas cautelas:
 
 `https://www.familysearch.org` tem uma parte grande dos registos paroquiais portugueses em
 microfilme, com coleções por distrito (por exemplo Braga, registos paroquiais 1530–1911, e
-processos de habilitação sacerdotal 1596–1911). Registo gratuito. Muitas imagens só se vêem
+processos de habilitação sacerdotal 1596–1911). Registo gratuito. Muitas imagens só se veem
 dentro de um centro de história familiar ou com sessão iniciada.
 
 Serve para três coisas: anos que faltam nos arquivos portugueses, coleções que o arquivo
@@ -767,7 +767,7 @@ que se tornam invisíveis: `S.ᵗᵒ` = Santo, `R.ᵗᵉ` = Reverendo, `Fr.ᵒ` 
 ## Números e datas
 
 - Os anos aparecem em arábico a partir do século XVI, mas com `1` parecido a `l` e `7` com barra.
-- Os meses vêm escritos, ou abreviados: `7bro` = Setembro, **`8bro` = Outubro**, `9bro` = Novembro, `10bro` e `Xbro` = Dezembro. `7bro` é Setembro, não Julho, porque estes números vêm dos nomes latinos dos meses.
+- Os meses vêm escritos, ou abreviados: `7bro` = setembro, **`8bro` = outubro**, `9bro` = novembro, `10bro` e `Xbro` = dezembro. `7bro` é setembro, não julho, porque estes números vêm dos nomes latinos dos meses.
 - «Aos doze dias do mês» aparece por extenso; «12» aparece pouco.
 - Idades: «de idade de quarenta e cinco anos» ou «de 45 annos». Trate como aproximação, salvo se
   o assento disser «completos».
@@ -777,8 +777,8 @@ contra os assentos vizinhos**. Um `1` lido como `4` produz uma pessoa a viver at
 
 ## Calendários
 
-Portugal adotou o calendário gregoriano em **1582**: ao dia 4 de Outubro seguiu-se o dia 15. Um
-assento de Outubro de 1582 pode ter uma data que hoje parece impossível. Antes disso, as datas são
+Portugal adotou o calendário gregoriano em **1582**: ao dia 4 de outubro seguiu-se o dia 15. Um
+assento de outubro de 1582 pode ter uma data que hoje parece impossível. Antes disso, as datas são
 julianas. Não «corrija» a data do documento; anote-a como está e, se precisar, indique a conversão
 à parte.
 
@@ -951,7 +951,7 @@ conflitos são aparentes, porque os documentos falam de coisas diferentes.
 
 No caso [Maria da Conceição já estava batizada?](https://github.com/TomasVSantos/genealogia-pt/blob/main/casos/sinal.md) há duas inscrições na mesma
 peça. Uma parece dizer que a criança «está batizada com o nome de Maria da Conceição». A outra,
-numa tira sobreposta, diz «Não está baptizada», com uma data lida como 12 de Outubro de 1790.
+numa tira sobreposta, diz «Não está baptizada», com uma data lida como 12 de outubro de 1790.
 
 A leitura preguiçosa escolhe uma. A leitura correta pergunta:
 
@@ -1039,7 +1039,7 @@ cópia enviada ao juiz de fora, o traslado na mitra, a habilitação, o processo
 
 Três frases, nesta ordem. Se não conseguir escrever as três, ainda não tem conclusão.
 
-> **Facto.** João foi batizado a 15 de Janeiro de 1900 na freguesia de Oleiros, filho de Ana de
+> **Facto.** João foi batizado a 15 de janeiro de 1900 na freguesia de Oleiros, filho de Ana de
 > Jesus, do lugar de Vale dos Pinheiros.
 > **Fonte.** Arquivo Distrital de Castelo Branco, Paróquia de Oleiros, Livro de registo de
 > baptismos de 1900, `PT/ADCTB/PRQ/POLR08/001/00012`, fl. 1v, assento n.º 2; imagem em
@@ -1490,7 +1490,7 @@ A segunda situação resolve-se. A primeira também, por correio.
 
 ## Tipos de bloqueio
 
-Estes são os que encontrámos a verificar fontes para este projeto, em Dezembro de 2026. Não são
+Estes são os que encontrámos a verificar fontes para este projeto, em dezembro de 2026. Não são
 teóricos.
 
 | Tipo | Como se reconhece | Exemplo observado |
@@ -1564,7 +1564,7 @@ vagos; responde primeiro aos que consegue satisfazer sem investigação.
 > - **Código de referência:** `PT/ADCTB/PRQ/POLR08/001/00012`
 > - **Cota:** `POLR08/1/Liv12B Cx 10`
 > - **Assento:** n.º 2, fólio 1 verso (a confirmar)
-> - **Conteúdo procurado:** batismo de João, nascido a 26 de Novembro de 1899, filho de Ana de
+> - **Conteúdo procurado:** batismo de João, nascido a 26 de novembro de 1899, filho de Ana de
 >   Jesus, do lugar de Vale dos Pinheiros
 >
 > Perguntas concretas:
@@ -1799,7 +1799,7 @@ Se o ramo é insular, há caminhos próprios e melhores do que os do continente.
 A Madeira e os Açores têm caminhos melhores do que o continente em duas coisas — há índices por
 nome — e piores noutras — menos arquivos, mais dispersão, e populações que emigraram em massa.
 
-Este módulo tem data de verificação: Dezembro de 2026. As ilhas mudam de sítio com frequência.
+Este módulo tem data de verificação: dezembro de 2026. As ilhas mudam de sítio com frequência.
 
 ## Madeira
 
@@ -1809,7 +1809,7 @@ Este módulo tem data de verificação: Dezembro de 2026. As ilhas mudam de sít
 | --- | --- | --- |
 | Travessa · pesquisa integrada | `travessa-abm.madeira.gov.pt` | Pesquisa conjunta dos Arquivos e Bibliotecas da Madeira: arquivos, bibliotecas, fundo local, genealogia, iconografia. |
 | DRABL · casamentos | `drabl.madeira.gov.pt/pesquisa/casamento/` | Índice de casamentos por marido, mulher, paróquia, data e livro. |
-| Tombo.pt · região Madeira | `tombo.pt` | 8 849 registos listados (contador do próprio sítio, em Dezembro de 2026). |
+| Tombo.pt · região Madeira | `tombo.pt` | 8 849 registos listados (contador do próprio sítio, em dezembro de 2026). |
 
 A Travessa descreve a área de genealogia como «registos de batismo, nascimento e casamento,
 processos de passaportes». A menção aos **processos de passaportes** é importante: é a porta para a
@@ -1843,7 +1843,7 @@ de genealogia portuguesa ignora isto.
 
 ### O que falhou
 
-Registe-se, porque evita perdas de tempo: em Dezembro de 2026, `abm.madeira.gov.pt` não resolvia em
+Registe-se, porque evita perdas de tempo: em dezembro de 2026, `abm.madeira.gov.pt` não resolvia em
 DNS, e `repositoriohistorico.pt` apresentava erro de certificado. A Travessa e o DRABL funcionavam.
 
 ## Açores
@@ -1852,7 +1852,7 @@ DNS, e `repositoriohistorico.pt` apresentava erro de certificado. A Travessa e o
 
 - **Três instituições regionais** — Ponta Delgada, Angra do Heroísmo e Horta — cada uma com o seu
   acervo e o seu Archeevo. A divisão por ilha deve ser confirmada na instituição; não a assuma.
-- `arquivos.azores.gov.pt` é o portal agregador. Em Dezembro de 2026 apresentava verificação de
+- `arquivos.azores.gov.pt` é o portal agregador. Em dezembro de 2026 apresentava verificação de
   segurança («Just a moment»), que impede o acesso automatizado mas não o acesso por uma pessoa
   num navegador normal.
 - O **Tombo.pt** lista 5 588 registos para a região Açores, com ligação aos visualizadores.

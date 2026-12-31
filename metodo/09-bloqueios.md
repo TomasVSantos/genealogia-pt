@@ -8,7 +8,7 @@ A segunda situação resolve-se. A primeira também, por correio.
 
 ## Tipos de bloqueio
 
-Estes são os que encontrámos a verificar fontes para este projeto, em Dezembro de 2026. Não são
+Estes são os que encontrámos a verificar fontes para este projeto, em dezembro de 2026. Não são
 teóricos.
 
 | Tipo | Como se reconhece | Exemplo observado |
@@ -82,7 +82,7 @@ vagos; responde primeiro aos que consegue satisfazer sem investigação.
 > - **Código de referência:** `PT/ADCTB/PRQ/POLR08/001/00012`
 > - **Cota:** `POLR08/1/Liv12B Cx 10`
 > - **Assento:** n.º 2, fólio 1 verso (a confirmar)
-> - **Conteúdo procurado:** batismo de João, nascido a 26 de Novembro de 1899, filho de Ana de
+> - **Conteúdo procurado:** batismo de João, nascido a 26 de novembro de 1899, filho de Ana de
 >   Jesus, do lugar de Vale dos Pinheiros
 >
 > Perguntas concretas:
