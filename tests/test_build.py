@@ -140,6 +140,14 @@ class BuildTests(unittest.TestCase):
                 self.assertIn('<meta name="description"', text)
                 self.assertRegex(text, r'<html lang="(pt-PT|en)"')
 
+    def test_description_is_in_the_language_of_the_page(self):
+        for page in sorted((DOCS / 'metodo').rglob('*.html')):
+            with self.subTest(page=str(page.relative_to(DOCS))):
+                text = page.read_text(encoding='utf-8')
+                english = '<html lang="en"' in text
+                self.assertEqual(3 * english, text.count('Portuguese genealogy method.">'))
+                self.assertEqual(3 * (not english), text.count('método de genealogia portuguesa.">'))
+
     def test_translations_link_to_each_other(self):
         """Search engines ignore the pair unless both pages exist and name each other."""
         found = {}
@@ -157,6 +165,19 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual({'pt-PT', 'en'}, set(links))
                 for other in links.values():
                     self.assertEqual(links, found[other])
+
+    def test_menu_switches_language_on_the_same_page(self):
+        for page, link in {
+            'index.html': '<a href="en/index.html" lang="en">English</a>',
+            'en/index.html': '<a href="../index.html" lang="pt-PT">Português</a>',
+            'metodo/01-entrevista.html': '<a href="en/01-entrevista.html" lang="en">English</a>',
+            'metodo/en/01-entrevista.html': '<a href="../01-entrevista.html" lang="pt-PT">Português</a>',
+            'metodo/en/index.html': '<a href="../index.html" lang="pt-PT">Português</a>',
+            # A page with no translation still offers the English home page.
+            'casos/oleiros.html': '<a href="../en/index.html" lang="en">English</a>',
+        }.items():
+            with self.subTest(page=page):
+                self.assertIn(link, (DOCS / page).read_text(encoding='utf-8'))
 
     def test_canonical_version_of_an_index_is_the_folder(self):
         """One page, one address: it is what a share card identifies itself by."""

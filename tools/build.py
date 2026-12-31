@@ -151,10 +151,10 @@ def page(shell: str, *, title: str, description: str, body: str, depth: int,
         shell = shell.replace('genealogia portuguesa, sem nomes inventados', 'Portuguese family history')
         shell = re.sub(r'(<nav .*?>).*?</nav>', r"""\1
       <a href="{{root}}en/index.html#comecar">Start</a>
-      <a href="{{root}}en/index.html#investigar">Research</a>
-      <a href="{{root}}en/index.html#continuar">Continue</a>
+      <a href="{{root}}en/index.html#investigar">Archives</a>
+      <a href="{{root}}en/index.html#continuar">Notebook</a>
       <a href="{{root}}metodo/en/index.html">Method</a>
-      <a href="{{root}}index.html" lang="pt-PT">Português</a></nav>""", shell, flags=re.S)
+      <a href="{{translation}}" lang="pt-PT">Português</a></nav>""", shell, flags=re.S)
         shell = re.sub(r'<footer .*?</footer>', """<footer class="site"><div class="wrap">
       <a href="{{root}}metodo/en/08-privacidade.html">Privacy</a> ·
       <a href="{{root}}metodo/en/12-roteiro.html">First hour</a> ·
@@ -180,15 +180,25 @@ def address(rel: str) -> str:
     return BASE_URL + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
 
 
+# Each Portuguese page that has an English one.
+TRANSLATIONS = {'index.html': 'en/index.html', 'metodo/index.html': 'metodo/en/index.html',
+                **{f'metodo/{slug}.html': f'metodo/en/{slug}.html' for slug, _ in MODULES}}
+
+
 def alternates(rel: str) -> str:
     """Links between a page and its translation. A page with no translation gets none."""
-    pairs = {'index.html': 'en/index.html', 'metodo/index.html': 'metodo/en/index.html'}
-    pairs.update({f'metodo/{slug}.html': f'metodo/en/{slug}.html' for slug, _ in MODULES})
-    for portuguese, english in pairs.items():
+    for portuguese, english in TRANSLATIONS.items():
         if rel in (portuguese, english):
             return (f'<link rel="alternate" hreflang="pt-PT" href="{address(portuguese)}">\n'
                     f'<link rel="alternate" hreflang="en" href="{address(english)}">\n')
     return ''
+
+
+def translation(rel: str) -> str:
+    """Relative link to the same page in the other language, or to the English home page."""
+    to_portuguese = {english: portuguese for portuguese, english in TRANSLATIONS.items()}
+    other = to_portuguese.get(rel) or TRANSLATIONS.get(rel, 'en/index.html')
+    return posixpath.relpath(other, posixpath.dirname(rel) or '.')
 
 
 # --------------------------------------------------------------------------- guide
@@ -380,7 +390,7 @@ def sources_page(shell: str, sources: list[dict]) -> str:
   pesquisa, o que impede o acesso, o que fazer quando falha, e o que se conseguiu ler na data da
   verificação.</p>
 
-  <div class="notice"><strong>Um código 200 não prova acesso.</strong> Em Dezembro de 2026, várias
+  <div class="notice"><strong>Um código 200 não prova acesso.</strong> Em dezembro de 2026, várias
   fichas do DigitArq devolveram apenas «A atualizar dados». Isso está registado como
   <code>bloqueado</code>, com data, em vez de ser escondido.</div>
 
@@ -413,18 +423,12 @@ def start_page(shell: str, characters: int) -> str:
   <h1>Começar em três minutos</h1>
   <p>Copie a mensagem e cole-a numa conversa nova no assistente que preferir. Basta uma pista sobre alguém já falecido. Deixe de fora pessoas vivas e menores.</p>
   <div class="promptbox"><button class="copy" data-copy="#starter">Copiar</button><pre id="starter">{PT}</pre></div>
-  <p>Se o assistente não abrir um documento, envie apenas um excerto sem dados privados. Peça a Caderneta no fim e <a href="../index.html#continuar">guarde as notas</a>.</p>
+  <p>Se quiser guardar notas, use a <a href="../index.html#continuar">Caderneta</a>.</p>
   <details><summary>Para assistentes com acesso ao GitHub</summary>
   <div class="promptbox"><button class="copy" data-copy="#bloco-arranque">Copiar</button>
   <pre id="bloco-arranque">{html.escape(start_block(), quote=False)}</pre></div></details>
-  <h2>Depois disso</h2>
-  <p>Se já sabe a paróquia e um ano aproximado, mas não consegue ler a letra antiga, siga
-  <a href="../exemplos/ler-um-assento.html">o percurso até uma transcrição conferida</a>, feito com o
-  caso de Oleiros.</p>
-  <p>Siga o <a href="../metodo/12-roteiro.html">roteiro da primeira hora</a>: dez passos, uma hora, e
-  no fim tem um nome documentado e um próximo passo escrito. Se quiser o método completo antes de
-  começar, o <a href="../metodo/index.html">método</a> tem catorze módulos, e o
-  <a href="../PROTOCOLO.html">protocolo</a> é o que o assistente segue.</p>
+  <p><a href="../metodo/12-roteiro.html">Roteiro da primeira hora</a> ·
+  <a href="../metodo/index.html">Método</a> · <a href="../PROTOCOLO.html">Protocolo</a></p>
 </section>
 '''
     return page(shell, title='Começar · Raízes',
@@ -544,7 +548,8 @@ def build(destination: Path = DOCS) -> dict:
 
     def emit(rel: str, text: str) -> None:
         path = destination / rel
-        write(path, text.replace('{{absolute}}', address(rel)).replace('{{alternates}}', alternates(rel)))
+        write(path, text.replace('{{absolute}}', address(rel)).replace('{{alternates}}', alternates(rel))
+              .replace('{{translation}}', translation(rel)))
         generated.append(path)
 
     if destination.exists():
@@ -597,14 +602,14 @@ def build(destination: Path = DOCS) -> dict:
         body = render(text, rel)
         depth = rel.count('/')
         if rel.startswith('metodo/en/'):
-            lang, locale = 'en', 'en_GB'
+            lang, locale, subject = 'en', 'en_GB', 'Portuguese genealogy method'
         else:
-            lang, locale = 'pt-PT', 'pt_PT'
+            lang, locale, subject = 'pt-PT', 'pt_PT', 'método de genealogia portuguesa'
         output = rel[:-3] + '.html'
         if output.endswith('README.html'):
             output = output.replace('README.html', 'index.html')
         emit(output, page(shell, title=title + ' · Raízes',
-                           description=f'{title} — método de genealogia portuguesa.',
+                           description=f'{title} — {subject}.',
                            body=f'<section class="wrap doc">{body}</section>',
                            depth=depth, lang=lang, locale=locale))
 

@@ -86,7 +86,7 @@ Duas cautelas:
 
 `https://www.familysearch.org` tem uma parte grande dos registos paroquiais portugueses em
 microfilme, com coleções por distrito (por exemplo Braga, registos paroquiais 1530–1911, e
-processos de habilitação sacerdotal 1596–1911). Registo gratuito. Muitas imagens só se vêem
+processos de habilitação sacerdotal 1596–1911). Registo gratuito. Muitas imagens só se veem
 dentro de um centro de história familiar ou com sessão iniciada.
 
 Serve para três coisas: anos que faltam nos arquivos portugueses, coleções que o arquivo

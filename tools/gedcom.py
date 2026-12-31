@@ -22,7 +22,7 @@ MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN',
          'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
 
 # EVEN says nothing about what happened: GEDCOM 5.5.1 asks for a TYPE below it.
-EVENT_TYPES = {'exposure': 'exposição', 'other': 'outro'}
+EVENT_TYPES = {'marriage': 'casamento', 'exposure': 'exposição', 'other': 'outro'}
 
 QUALIFIERS = {
     'exact': '',
@@ -218,8 +218,10 @@ def generate(data: dict) -> str:
         if person.get('sex') in ('M', 'F'):
             lines.append(f'1 SEX {person["sex"]}')
         for event in person.get('events', []):
-            lines.append(f'1 {event["gedcom"]}')
-            if event['gedcom'] == 'EVEN':
+            # In 5.5.1 only a family can have MARR. One read without the couple is a generic event.
+            tag = 'EVEN' if event['gedcom'] == 'MARR' else event['gedcom']
+            lines.append(f'1 {tag}')
+            if tag == 'EVEN':
                 kind = event.get('type', 'other')
                 lines.append(f'2 TYPE {EVENT_TYPES.get(kind, kind)}')
             if event.get('date'):

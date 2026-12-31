@@ -32,13 +32,22 @@ def evaluate(browser, axe, width, directory):
         page.wait_for_selector('[data-state=done]')
         prompt = page.evaluate('navigator.clipboard.readText()')
         assert prompt == page.locator('#starter').text_content()
-        assert 'github' not in prompt.lower()
+        assert 'https://github.com/TomasVSantos/genealogia-pt' in prompt
+        assert page.is_hidden('#archive-finder') and page.is_hidden('#notebook')
+
+        def follow(fragment):
+            page.locator(f'#menu a[href="#{fragment}"]').evaluate('(a) => a.click()')
+            page.wait_for_selector('#' + fragment, timeout=3000)
+
+        follow('investigar')
         for place, year, kind, expected in [
             ('Oleiros', 1900, 'birth', '1842'),
             ('Coimbra', 1845, 'death', 'blocked' if en else 'bloqueado'),
             ('Madeira', 1950, 'marriage', '1860'),
             ('Lisboa', 1880, 'passport', '1839'),
             ('Lisbon', 1880, 'passport', '1839'),
+            ('Sertã, Castelo Branco', 1890, 'birth', '1842'),
+            ('Pico, Açores, Portugal', 1890, 'birth', 'blocked' if en else 'bloqueado'),
             ('<unknown>', 1890, 'birth', 'No reliable' if en else 'Sem correspondência')
         ]:
             page.fill('#finder-place', place)
@@ -53,11 +62,18 @@ def evaluate(browser, axe, width, directory):
                 assert result == lisboa
             assert place in page.text_content('#finder-prompt')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+        follow('continuar')
+        assert page.is_hidden('#note-confirmed')
         page.fill('#note-hypotheses', 'retained')
         page.locator('#menu a[href="#investigar"]').evaluate('(a) => a.click()')
         assert page.input_value('#note-hypotheses') == 'retained'
         page.fill('#note-hypotheses', '')
         if not en:
+            with page.expect_download() as single:
+                page.fill('#note-hypotheses', 'one clue')
+                page.click('#note-save')
+            assert read_download(single.value.path())['hypotheses'] == 'one clue'
+            page.click('#note-more summary')
             for field in page.locator('[data-note]').all():
                 field.fill('João · ' + field.get_attribute('data-note') + '\n? <dados>')
             with page.expect_download() as save:
@@ -72,6 +88,7 @@ def evaluate(browser, axe, width, directory):
         else:
             page.set_input_files('#note-file', notebook)
             page.wait_for_function('document.querySelector("#note-next").value.length > 0')
+            assert page.is_visible('#note-next')
             assert page.is_disabled('#note-copy')
             page.check('#note-private')
             page.click('#note-copy')

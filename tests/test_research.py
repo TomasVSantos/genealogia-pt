@@ -1,6 +1,9 @@
 """Research plans are private leads, never evidence."""
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -61,6 +64,16 @@ class ResearchTests(unittest.TestCase):
                 resume(path, dict(status='found'))
             self.assertEqual(len(resume(path)['history']), 3)
 
+    def test_history_keeps_unusual_line_separators(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'case.json'
+            path.write_bytes(EXAMPLE.read_bytes())
+            note = 'First line\u2028second line\x85third line\nfourth line'
+            resume(path, dict(query='Pasted text', status='searched', note=note))
+            resume(path, dict(query='Another', status='searched', note='No entry in range'))
+            self.assertEqual([note, 'No entry in range'],
+                             [entry['note'] for entry in resume(path)['history']])
+
     def test_privacy(self):
         for flag in (False, None, 'true', 1):
             with self.assertRaises(ValueError):
@@ -72,6 +85,17 @@ class ResearchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 plan(self.case)
             del person['deceased']
+
+    def test_output_does_not_depend_on_the_local_code_page(self):
+        self.case['target']['name'] = 'Иван Петров'
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'case.json'
+            path.write_text(json.dumps(self.case), encoding='utf-8')
+            result = subprocess.run([sys.executable, str(ROOT / 'tools/research.py'), str(path)],
+                                    env=dict(os.environ, PYTHONIOENCODING='cp1252', PYTHONUTF8='0'),
+                                    capture_output=True, timeout=60)
+        self.assertEqual(0, result.returncode, result.stderr.decode('utf-8', 'replace'))
+        self.assertIn('Иван Петров', json.loads(result.stdout.decode('utf-8'))['variants'])
 
     def test_initials_and_ambiguity(self):
         self.assertGreater(similarity('A. Silva', 'Ana Maria Silva'),

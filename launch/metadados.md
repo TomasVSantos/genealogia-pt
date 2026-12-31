@@ -8,12 +8,12 @@ O projeto chama-se **Raízes**. O repositório mantém o nome `genealogia-pt`.
 
 ## Descrição curta (campo About do GitHub)
 
-> Genealogia portuguesa com ChatGPT ou Claude: método verificado, 49 fontes com nível de leitura,
+> Genealogia portuguesa com ChatGPT ou Claude: método verificado, 66 fontes com nível de leitura,
 > casos reais e GEDCOM. Sem API, sem custos.
 
 Versão inglesa, para o campo em inglês:
 
-> Portuguese genealogy with ChatGPT or Claude: a verified method, 49 sources graded by what was
+> Portuguese genealogy with ChatGPT or Claude: a verified method, 66 sources graded by what was
 > actually read, real cases and GEDCOM. No API, no cost.
 
 ## Tópicos

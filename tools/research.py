@@ -5,6 +5,7 @@ from difflib import SequenceMatcher
 import json
 from pathlib import Path
 import re
+import sys
 import unicodedata
 
 # Only expand explicitly selected languages. Preserve the supplied form first.
@@ -193,7 +194,9 @@ def resume(path, entry=None):
     log = path.with_suffix(path.suffix + '.jsonl')
     history = case.setdefault('history', [])
     if log.exists():
-        history.extend(json.loads(line) for line in log.read_text(encoding='utf-8').splitlines())
+        # A note may hold other line separators, such as U+2028, so only newlines end an entry.
+        with log.open(encoding='utf-8') as stream:
+            history.extend(json.loads(line) for line in stream)
     if entry is None:
         return plan(case)
     entry.setdefault('date', date.today().isoformat())
@@ -211,5 +214,7 @@ if __name__ == '__main__':
     parser.add_argument('case', type=Path)
     parser.add_argument('--record', type=Path, help='Private JSON observation file')
     args = parser.parse_args()
+    # On Windows a pipe uses the local code page, which has no Cyrillic or Chinese letters.
+    sys.stdout.reconfigure(encoding='utf-8')
     observation = json.loads(args.record.read_text(encoding='utf-8')) if args.record else None
     print(json.dumps(resume(args.case, observation), indent=2, ensure_ascii=False))

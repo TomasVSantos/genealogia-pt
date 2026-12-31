@@ -3,7 +3,7 @@
 A Madeira e os Açores têm caminhos melhores do que o continente em duas coisas — há índices por
 nome — e piores noutras — menos arquivos, mais dispersão, e populações que emigraram em massa.
 
-Este módulo tem data de verificação: Dezembro de 2026. As ilhas mudam de sítio com frequência.
+Este módulo tem data de verificação: dezembro de 2026. As ilhas mudam de sítio com frequência.
 
 ## Madeira
 
@@ -13,7 +13,7 @@ Este módulo tem data de verificação: Dezembro de 2026. As ilhas mudam de sít
 | --- | --- | --- |
 | Travessa · pesquisa integrada | `travessa-abm.madeira.gov.pt` | Pesquisa conjunta dos Arquivos e Bibliotecas da Madeira: arquivos, bibliotecas, fundo local, genealogia, iconografia. |
 | DRABL · casamentos | `drabl.madeira.gov.pt/pesquisa/casamento/` | Índice de casamentos por marido, mulher, paróquia, data e livro. |
-| Tombo.pt · região Madeira | `tombo.pt` | 8 849 registos listados (contador do próprio sítio, em Dezembro de 2026). |
+| Tombo.pt · região Madeira | `tombo.pt` | 8 849 registos listados (contador do próprio sítio, em dezembro de 2026). |
 
 A Travessa descreve a área de genealogia como «registos de batismo, nascimento e casamento,
 processos de passaportes». A menção aos **processos de passaportes** é importante: é a porta para a
@@ -47,7 +47,7 @@ de genealogia portuguesa ignora isto.
 
 ### O que falhou
 
-Registe-se, porque evita perdas de tempo: em Dezembro de 2026, `abm.madeira.gov.pt` não resolvia em
+Registe-se, porque evita perdas de tempo: em dezembro de 2026, `abm.madeira.gov.pt` não resolvia em
 DNS, e `repositoriohistorico.pt` apresentava erro de certificado. A Travessa e o DRABL funcionavam.
 
 ## Açores
@@ -56,7 +56,7 @@ DNS, e `repositoriohistorico.pt` apresentava erro de certificado. A Travessa e o
 
 - **Três instituições regionais** — Ponta Delgada, Angra do Heroísmo e Horta — cada uma com o seu
   acervo e o seu Archeevo. A divisão por ilha deve ser confirmada na instituição; não a assuma.
-- `arquivos.azores.gov.pt` é o portal agregador. Em Dezembro de 2026 apresentava verificação de
+- `arquivos.azores.gov.pt` é o portal agregador. Em dezembro de 2026 apresentava verificação de
   segurança («Just a moment»), que impede o acesso automatizado mas não o acesso por uma pessoa
   num navegador normal.
 - O **Tombo.pt** lista 5 588 registos para a região Açores, com ligação aos visualizadores.

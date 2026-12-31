@@ -10,7 +10,7 @@ falha**, e **o que se conseguiu ler na data da verificação**.
 | --- | --- | --- |
 | [`nacional.json`](nacional.json) | Instituições e plataformas de âmbito nacional | 14 |
 | [`distritos.json`](distritos.json) | Arquivos distritais e agregadores | 19 |
-| [`colecoes.json`](colecoes.json) | Fundos e colecções específicas, por tema ou região | 18 |
+| [`colecoes.json`](colecoes.json) | Fundos e coleções específicas, por tema ou região | 18 |
 | [`ilhas.json`](ilhas.json) | Madeira e Açores | 7 |
 | [`emigracao.json`](emigracao.json) | Passaportes, reprodução, destinos | 8 |
 
@@ -72,11 +72,11 @@ lista de trabalho, não uma lista de fontes.
 
 ## Como acrescentar uma fonte
 
-1. Escolha o ficheiro certo pelo âmbito. Se for uma colecção temática, `colecoes.json`.
+1. Escolha o ficheiro certo pelo âmbito. Se for uma coleção temática, `colecoes.json`.
 2. Preencha **todos** os campos. Um campo vazio é uma pergunta que fica sem resposta.
 3. Verifique de facto: abra a página, procure uma ficha concreta, tente a pesquisa.
 4. Escreva em `evidence` o que viu, com nomes e datas. «Parece bom» não é evidência.
-5. Se não conseguiu entrar, use `level: "blocked"` e descreva o erro exacto. É uma contribuição
+5. Se não conseguiu entrar, use `level: "blocked"` e descreva o erro exato. É uma contribuição
    tão válida como as outras.
 6. Corra os testes: `python -m unittest discover -s tests`.
 
@@ -84,6 +84,6 @@ lista de trabalho, não uma lista de fontes.
 
 A rede DGLAB mudou de plataforma e os visualizadores dependem de JavaScript. Em várias verificações,
 as fichas devolveram apenas «A atualizar dados» — o catálogo existe, o conteúdo não chega a ser
-servido. É por isso que este projecto usa, como plano B sistemático, as páginas preservadas no
+servido. É por isso que este projeto usa, como plano B sistemático, as páginas preservadas no
 [Arquivo.pt](https://arquivo.pt/): as descrições antigas continuam legíveis em texto e frequentemente
-trazem cotas, datas e referências que a página actual não mostra.
+trazem cotas, datas e referências que a página atual não mostra.

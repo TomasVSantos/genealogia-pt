@@ -62,7 +62,7 @@ conflitos são aparentes, porque os documentos falam de coisas diferentes.
 
 No caso [Maria da Conceição já estava batizada?](../casos/sinal.md) há duas inscrições na mesma
 peça. Uma parece dizer que a criança «está batizada com o nome de Maria da Conceição». A outra,
-numa tira sobreposta, diz «Não está baptizada», com uma data lida como 12 de Outubro de 1790.
+numa tira sobreposta, diz «Não está baptizada», com uma data lida como 12 de outubro de 1790.
 
 A leitura preguiçosa escolhe uma. A leitura correta pergunta:
 
@@ -150,7 +150,7 @@ cópia enviada ao juiz de fora, o traslado na mitra, a habilitação, o processo
 
 Três frases, nesta ordem. Se não conseguir escrever as três, ainda não tem conclusão.
 
-> **Facto.** João foi batizado a 15 de Janeiro de 1900 na freguesia de Oleiros, filho de Ana de
+> **Facto.** João foi batizado a 15 de janeiro de 1900 na freguesia de Oleiros, filho de Ana de
 > Jesus, do lugar de Vale dos Pinheiros.
 > **Fonte.** Arquivo Distrital de Castelo Branco, Paróquia de Oleiros, Livro de registo de
 > baptismos de 1900, `PT/ADCTB/PRQ/POLR08/001/00012`, fl. 1v, assento n.º 2; imagem em

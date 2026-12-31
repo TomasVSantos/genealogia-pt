@@ -54,7 +54,7 @@ registo queimado com cópia na mitra.
 **Porquê:** as edições inglesas são de trabalho. Quem investiga genealogia portuguesa a partir de
 fora do país precisa delas em condições.
 
-**O que fazer:** revisão das treze edições inglesas por alguém com inglês nativo e conhecimento do
+**O que fazer:** revisão das catorze edições inglesas por alguém com inglês nativo e conhecimento do
 tema; e uma terceira língua, se aparecer quem queira — francês e alemão servem comunidades
 portuguesas grandes.
 

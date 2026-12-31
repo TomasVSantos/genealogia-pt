@@ -28,11 +28,12 @@
     const year = Number(get("finder-year").value);
     const type = get("finder-type");
     const kind = type.value;
-    const normalized = normalize(place);
-    const name = normalized === "lisbon" ? "lisboa" : normalized;
+    const name = normalize(place).replace(/\s*,\s*portugal$/, "").replace(/(^|,\s*)lisbon$/, "$1lisboa");
+    // The last part is enough to choose the archive: "Sertã, Castelo Branco", "Pico, Açores".
+    const area = name.split(",").pop().trim();
     const district = Object.values(routes).find(r => r.parish &&
-      [r.region, r.parish, r.parish + ", " + r.region].some(s => normalize(s) === name));
-    const region = district ? normalize(district.region) : name;
+      (normalize(r.region) === area || normalize(r.parish) === name));
+    const region = district ? normalize(district.region) : area;
     const paragraph = text => {
       const p = document.createElement("p");
       p.textContent = text;

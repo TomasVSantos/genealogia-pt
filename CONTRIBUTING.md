@@ -1,6 +1,6 @@
 # Contribuir
 
-Este projecto vive de uma coisa: **fontes verificadas e casos honestos**. Um ficheiro novo que diga
+Este projeto vive de uma coisa: **fontes verificadas e casos honestos**. Um ficheiro novo que diga
 «este arquivo tem registos paroquiais» sem dizer o que se conseguiu ler não ajuda ninguém.
 
 ## O que faz mais falta
@@ -25,7 +25,7 @@ outras.
 
 ## Acrescentar uma fonte
 
-1. Escolha o ficheiro em [`fontes/`](fontes/) pelo âmbito: nacional, distrital, colecções, ilhas,
+1. Escolha o ficheiro em [`fontes/`](fontes/) pelo âmbito: nacional, distrital, coleções, ilhas,
    emigração.
 2. Preencha **todos** os campos do esquema [`schemas/fonte.schema.json`](schemas/fonte.schema.json):
    `id`, `name`, `region`, `category`, `url`, `coverage`, `search`, `access`, `api`, `fallback`,
@@ -34,7 +34,7 @@ outras.
    não é verificação.
 4. Escreva em `evidence` o que viu, com nomes e datas: «Li a lista de 67 locais e o aviso de que os
    registos posteriores a 1860 não estão conferidos». Não escreva «parece bom».
-5. Se não conseguiu entrar, use `level: "blocked"`, descreva o erro exacto e a data. É uma
+5. Se não conseguiu entrar, use `level: "blocked"`, descreva o erro exato e a data. É uma
    contribuição tão válida como as outras.
 
 ## Acrescentar um caso
@@ -54,7 +54,7 @@ existe precisamente porque uma pesquisa automatizada não devolveu resultados.
 
 - **Português europeu**, com o Acordo Ortográfico de 1990, no método e na documentação para
   leitores. As traduções inglesas acompanham o original. Nas transcrições, guarda-se a grafia original.
-- **Nada de adjectivos que os documentos não sustentam.** «Ilustre» e «humilde» são juízos; «jornaleira»
+- **Nada de adjetivos que os documentos não sustentam.** «Ilustre» e «humilde» são juízos; «jornaleira»
   é o que está escrito.
 - **Diga «não encontrei».** Não diga «não existe» sem provas.
 - **Nomes próprios sempre como no documento**, com a forma moderna entre parênteses quando ajudar.
@@ -154,5 +154,5 @@ primeiro e discute-se depois.
 
 ## Licença
 
-Ao contribuir, aceita que o seu contributo seja publicado sob a licença MIT do projecto. Ver
+Ao contribuir, aceita que o seu contributo seja publicado sob a licença MIT do projeto. Ver
 [`LICENSE`](LICENSE).

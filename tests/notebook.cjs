@@ -19,7 +19,12 @@ global.document = {
 };
 global.window = new EventTarget();
 window.confirm = () => true;
-const warns = () => !window.dispatchEvent(new Event("beforeunload", { cancelable: true }));
+const warns = () => {
+  const event = new Event("beforeunload", { cancelable: true });
+  // Browsers let the page set returnValue. In Node before 24 it is read-only.
+  Object.defineProperty(event, "returnValue", { value: "", writable: true });
+  return !window.dispatchEvent(event);
+};
 global.setTimeout = () => {};
 let download;
 URL.createObjectURL = blob => blob;

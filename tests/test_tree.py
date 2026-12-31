@@ -171,6 +171,20 @@ class Views(unittest.TestCase):
         data['sources'] = []
         self.assertTrue(any('F-0001' in problem for problem in tree.validate(data)))
 
+    def test_map_knows_small_countries_and_everyday_names(self):
+        places = {'Praia, Cabo Verde': 'Cabo Verde', 'São Tomé, São Tomé e Príncipe': 'São Tomé e Príncipe',
+                  'Macau': 'Macau', 'Hamilton, Bermudas': 'Bermudas', 'Boston, EUA': 'Estados Unidos',
+                  'Londres, Inglaterra': 'Reino Unido', 'Dublin, Irlanda': 'República da Irlanda'}
+        for place, country in places.items():
+            with self.subTest(place=place):
+                family = {'people': {'1': {'name': 'Ana', 'events': [{'type': 'birth', 'place': place}]}}}
+                atlas = tree.birth_map(family, ['1'])
+                self.assertIn(f'<button data-town="0" aria-label="{country}"', atlas)
+                self.assertNotIn('Sem país identificado', atlas)
+                self.assertNotIn('d=""', atlas)
+        known = {row[0] for row in load_json(ROOT / 'tools' / 'raizes' / 'world.json')}
+        self.assertLessEqual(set(tree.COUNTRIES.values()), known)
+
     def test_map_uses_birthplaces_without_coordinates_or_private_records(self):
         data = load_json(EXAMPLE)
         data['people'].append(dict(id='P-9999', name='Private', events=[

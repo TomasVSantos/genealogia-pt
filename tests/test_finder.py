@@ -35,3 +35,8 @@ class FinderTests(unittest.TestCase):
         self.assertIn('casamento', pt['registo-civil']['marriage'])
         self.assertIn(pt['registo-civil']['marriage'], by_id['registo-civil']['links'])
         self.assertEqual(18, len({pt[key]['region'] for key in PARISHES}))
+
+    def test_islands_are_offered_with_their_region(self):
+        html = finder(all_sources(), False)
+        for place in ('Pico, Açores', 'Santa Maria, Açores', 'Porto Santo, Madeira'):
+            self.assertIn(f'<option value="{place}">', html)

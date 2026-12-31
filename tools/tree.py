@@ -606,10 +606,18 @@ def pedigree(family, show, root):
 </section>"""
 
 
+# Everyday names that differ from the one in world.json.
+COUNTRIES = {'EUA': 'Estados Unidos', 'Estados Unidos da América': 'Estados Unidos',
+             'Holanda': 'Países Baixos', 'Irlanda': 'República da Irlanda',
+             'Inglaterra': 'Reino Unido', 'Escócia': 'Reino Unido', 'País de Gales': 'Reino Unido',
+             'Irlanda do Norte': 'Reino Unido'}
+
+
 def birth_map(family, show):
     """Use only the explicit country at the end of a birthplace."""
     world = json.loads((THEME / 'world.json').read_text(encoding='utf-8'))
     names = {label.casefold(): row[0] for row in world for label in row[:2]}
+    names.update((label.casefold(), country) for label, country in COUNTRIES.items())
     groups, portuguese = {}, []
     for pid in show:
         person = family['people'][pid]
@@ -632,7 +640,8 @@ def birth_map(family, show):
             pins.append(f'<button data-town="{i}" aria-label="{esc(country)}" '
                         f'style="left:{x/14.4:.3f}%;top:{y/7.2:.3f}%">{len(groups[country])}'
                         f'<span>{esc(country)}</span></button>')
-        layers.append(f'<path{attr} d="{path}"/>')
+        if path:
+            layers.append(f'<path{attr} d="{path}"/>')
     for country in places:
         rows.append(f'<details><summary>{esc(country)} <b>{len(groups[country])}</b></summary>'
                     f'{"".join(groups[country])}</details>')

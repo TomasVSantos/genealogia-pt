@@ -9,4 +9,7 @@ round((43 - latitude) * 1000). Points label municipalities, never individual add
 World overview from [Natural Earth 1:110m Admin 0 Countries](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/),
 public domain. Rows contain NAME_PT, NAME_EN, LABEL_X/Y and exterior paths simplified with
 Shapely at 0.55 degrees. Project to round((180 + longitude) * 4), round((90 - latitude) * 4).
+That scale leaves out small countries such as Cape Verde. Rows with an empty path add the inhabited
+countries and territories found only in [Natural Earth 1:50m Admin 0 Countries](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/).
+They get a pin and no outline.
 These are present-day reference outlines, not historical borders.
