@@ -31,7 +31,13 @@ class JourneyTests(unittest.TestCase):
                 readme = ROOT / ('README.en.md' if locale else 'README.md')
                 self.assertEqual(readme.read_text(encoding='utf-8').split('```')[1].strip(), prompt)
                 self.assertIn(f'<pre id="starter">{prompt}</pre>', home)
-                self.assertNotRegex(prompt.lower(), 'https?://|github')
+                readme = DOCS.parent / ('README.en.md' if locale else 'README.md')
+                self.assertEqual(readme.read_text(encoding='utf-8').split('```')[1].strip(), prompt)
+                self.assertIn('https://github.com/TomasVSantos/genealogia-pt', prompt)
+                for reference in ('PROTOCOLO.md', 'metodo/', 'fontes/'):
+                    self.assertIn(reference, prompt)
+                fallback = 'If you cannot access it' if locale else 'Se não conseguires'
+                self.assertIn(fallback, prompt)
                 for rule in requirements:
                     self.assertIn(rule, prompt)
                 for section in ('comecar', 'investigar', 'continuar'):

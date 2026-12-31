@@ -32,7 +32,7 @@ def evaluate(browser, axe, width, directory):
         page.wait_for_selector('[data-state=done]')
         prompt = page.evaluate('navigator.clipboard.readText()')
         assert prompt == page.locator('#starter').text_content()
-        assert 'github' not in prompt.lower()
+        assert 'https://github.com/TomasVSantos/genealogia-pt' in prompt
         assert page.is_hidden('#archive-finder') and page.is_hidden('#notebook')
 
         def follow(fragment):
