@@ -27,6 +27,15 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(len(set(forms)), len(forms))
         self.assertNotIn('John Smith', variants('João Smith'))
 
+    def test_particles_stay_with_their_surname(self):
+        self.assertEqual(['Maria da Silva', 'maria da silva', 'Silva, Maria da', 'Maria Silva'],
+                         variants('Maria da Silva'))
+        forms = variants('João de Sousa e Melo')
+        for expected in ('João Melo', 'João de Sousa', 'João Melo de Sousa'):
+            self.assertIn(expected, forms)
+        self.assertIn('José Maria Pereira da Conceição', variants('José Maria da Conceição Pereira'))
+        self.assertIn('Ana dos Santos Costa', variants('Ana Costa dos Santos'))
+
     def test_family_conflict(self):
         result = plan(self.case)
         first, other = result['candidates']

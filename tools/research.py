@@ -22,6 +22,8 @@ NAMES = [row.split() for row in (
     'Catarina Catalina Catherine Catherine Katharina Caterina Catharina',
     'Isabel Isabel Isabelle Elizabeth Elisabeth Elisabetta Elisabeth',
 )]
+# These belong to the surname that follows them, so they never end a name.
+PARTICLES = 'da das de do dos e del della der di du la las le los van von y'.split()
 FIELDS = ('name', 'year', 'birthplace', 'father', 'mother', 'spouse', 'occupation')
 KIN = ('sibling', 'godparent', 'witness', 'neighbour', 'employer', 'companion', 'compatriot')
 REQUESTS = {
@@ -48,6 +50,16 @@ def romanize(text):
                    for c in text)
 
 
+def surnames(words):
+    """Split into parts, keeping particles with their surname: João / de Sousa / e Melo."""
+    parts = [[]]
+    for word in words:
+        if parts[-1] and parts[-1][-1] not in PARTICLES:
+            parts.append([])
+        parts[-1].append(word)
+    return [' '.join(part) for part in parts]
+
+
 def variants(name, languages=(), aliases=()):
     """Aliases include documented married forms, phonetic readings and transliterations."""
     parts = name.split()
@@ -72,8 +84,11 @@ def variants(name, languages=(), aliases=()):
         if len(words) > 1:
             forms.append(f"{words[-1]}, {' '.join(words[:-1])}")
         if len(words) > 2:
-            forms.extend([f'{words[0]} {words[-1]}', ' '.join(words[:-1]),
-                          ' '.join(words[:-2] + words[-2:][::-1])])
+            forms.append(f'{words[0]} {words[-1]}')
+        names = surnames(words)
+        if len(names) > 2:
+            forms.extend([' '.join(names[:-1]),
+                          ' '.join([*names[:-2], names[-1].removeprefix('e '), names[-2]])])
     return list(dict.fromkeys(forms))
 
 
