@@ -47,13 +47,13 @@ def finder(sources: list[dict], en: bool) -> str:
     data = escape(json.dumps(routes, ensure_ascii=False))
     options = ''.join(f'<option value="{escape(place)}"></option>' for place in sorted(places))
     return f'''
-<p>{tr("Indique uma freguesia, distrito ou região. Se só conhece a aldeia, comece pelo nome que ouviu.", "Enter a parish, district or region. If you only know a village, try the name you heard.")}</p>
+<p>{tr("Indique a freguesia, o distrito ou a região que conhece.", "Enter the parish, district or region you know.")}</p>
 <form id="archive-finder" data-routes="{data}" hidden>
   <label for="finder-place">{tr("Localidade", "Place in Portugal")}</label>
-  <input id="finder-place" required maxlength="90" list="finder-places" placeholder="Oleiros, Castelo Branco" pattern=".*\\S.*">
+  <input id="finder-place" required maxlength="90" list="finder-places" pattern=".*\\S.*">
   <datalist id="finder-places">{options}</datalist>
   <label for="finder-year">{tr("Ano aproximado", "Approximate year")}</label>
-  <input id="finder-year" required inputmode="numeric" pattern="[1-9][0-9]{{3}}" maxlength="4" placeholder="1900">
+  <input id="finder-year" required inputmode="numeric" pattern="[1-9][0-9]{{3}}" maxlength="4">
   <label for="finder-type">{tr("Documento", "Record type")}</label>
   <select id="finder-type">
     <option value="birth">{tr("Nascimento ou batismo", "Birth or baptism")}</option>

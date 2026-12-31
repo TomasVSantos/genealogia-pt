@@ -21,22 +21,24 @@ def notebook(en: bool) -> str:
                             'Conflicts and people with the same name'),
         'next': t('Próximo passo', 'Next step'),
     }
-    inputs = ''.join(
+    inputs = [
         f'<div><label for="note-{key}">{escape(label)}</label>'
         f'<textarea id="note-{key}" autocomplete="off" spellcheck="false" data-note="{key}" rows="2"></textarea></div>'
         for key, label in fields.items()
-    )
+    ]
     return f"""
 <div id="notebook">
-  <h3>{t('Caderneta de investigação', 'Research notebook · Caderneta')}</h3>
-  <p>{t('Abra uma Caderneta ou peça ao assistente «Resume a pesquisa para a Caderneta» e cole cada nota no campo correspondente. Deixe em branco o que não sabe. Exclua pessoas vivas, menores e dados sensíveis.', 'Open a notebook or ask your assistant “Summarise my research for the Caderneta” and paste each note into its field. Leave unknowns blank. Exclude living people, minors and sensitive details.')}</p>
-  <p>{t('O Raízes não envia nem guarda estas notas. Antes de sair, descarregue o ficheiro e guarde-o em privado. Não tem palavra-passe.', 'Raízes never sends or saves these notes. Download the file before leaving and keep it private. It has no password.')}</p>
+  <p>{t('Abra um ficheiro ou escreva uma pista sobre alguém já falecido. Basta uma nota.', 'Open a file or add a clue about a deceased relative. One note is enough.')}</p>
+  <p>{t('O Raízes não guarda as notas. Guarde o ficheiro em privado antes de sair. Não tem palavra-passe.', 'Raízes does not store notes. Save the file privately before leaving. It has no password.')}</p>
   <noscript>{t('Ative o JavaScript para usar a Caderneta.', 'Enable JavaScript to use the notebook.')}</noscript>
   <div hidden id="note-controls">
     <label for="note-file">{t('Abrir Caderneta guardada', 'Open saved notebook')}</label>
     <input type="file" id="note-file" accept=".json,application/json">
     <div id="note-open-status" role="status"></div>
-    {inputs}
+    {inputs[0]}
+    <details id="note-more"><summary>{t('Mais notas (opcional)', 'More notes (optional)')}</summary>
+      {''.join(inputs[1:])}
+    </details>
     <button type="button" class="btn" id="note-save">{t('Guardar ficheiro', 'Save file')}</button>
     <p id="note-download" role="status"></p>
     <button type="button" class="btn btn--ghost" id="note-saved" hidden>{t('Confirmei que o ficheiro foi guardado', 'I verified the file was saved')}</button>

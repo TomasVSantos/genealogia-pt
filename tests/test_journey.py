@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from tools.evaluate_journey import read_download
-from common import DOCS
+from common import DOCS, ROOT
 from tools.journey import EN, PT
 
 
@@ -28,6 +28,8 @@ class JourneyTests(unittest.TestCase):
         ]:
             with self.subTest(locale=locale):
                 home = (DOCS / locale / 'index.html').read_text(encoding='utf-8')
+                readme = ROOT / ('README.en.md' if locale else 'README.md')
+                self.assertEqual(readme.read_text(encoding='utf-8').split('```')[1].strip(), prompt)
                 self.assertIn(f'<pre id="starter">{prompt}</pre>', home)
                 self.assertNotRegex(prompt.lower(), 'https?://|github')
                 for rule in requirements:

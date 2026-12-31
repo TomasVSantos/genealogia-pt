@@ -107,6 +107,7 @@
           !window.confirm(t("Substituir as notas atuais? Perderá alterações por guardar.",
                             "Replace current notes? Unsaved edits will be lost."))) return;
       fields.forEach(field => { field.value = data[field.dataset.note]; });
+      get("more").open = fields.slice(1).some(field => field.value);
       window.removeEventListener("beforeunload", warnIfLeaving);
       refresh();
       opening.textContent = t("Caderneta aberta. Reveja as notas.", "Notebook opened. Review the notes.");

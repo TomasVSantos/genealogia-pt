@@ -2285,16 +2285,11 @@ família?
 
 ---
 
-## Porquê este bloco, e não o do README
+## Quando usar este bloco
 
-O bloco do [README](https://github.com/TomasVSantos/genealogia-pt/blob/main/README.md) manda o assistente ler o repositório. Este ensina-o a comportar-se
-depois de o ler: uma pergunta, três frases por resposta, um nível declarado, e a dúvida dita em voz
-alta. Um sem o outro não chega — o primeiro traz o método, o segundo impede o resumo.
-
-A diferença vê-se no primeiro minuto. Um assistente sem protocolo responde a «quero saber dos meus
-avós» com um resumo do repositório ou uma lista de dez perguntas. Um assistente com protocolo faz
-uma pergunta e espera. Se colar este ficheiro sozinho e receber um resumo, o bloco não foi lido: cole
-outra vez com a linha «não resumas, faz a primeira pergunta».
+A mensagem curta do [README](https://github.com/TomasVSantos/genealogia-pt/blob/main/README.md) basta para começar. Se o assistente resumir o projeto
+ou fizer várias perguntas de uma vez, cole o protocolo acima. Para consultar o método completo,
+use a opção do README para assistentes com acesso ao GitHub.
 
 ## O que ele não faz
 

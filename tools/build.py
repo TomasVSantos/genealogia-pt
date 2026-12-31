@@ -151,8 +151,8 @@ def page(shell: str, *, title: str, description: str, body: str, depth: int,
         shell = shell.replace('genealogia portuguesa, sem nomes inventados', 'Portuguese family history')
         shell = re.sub(r'(<nav .*?>).*?</nav>', r"""\1
       <a href="{{root}}en/index.html#comecar">Start</a>
-      <a href="{{root}}en/index.html#investigar">Research</a>
-      <a href="{{root}}en/index.html#continuar">Continue</a>
+      <a href="{{root}}en/index.html#investigar">Archives</a>
+      <a href="{{root}}en/index.html#continuar">Notebook</a>
       <a href="{{root}}metodo/en/index.html">Method</a>
       <a href="{{root}}index.html" lang="pt-PT">Português</a></nav>""", shell, flags=re.S)
         shell = re.sub(r'<footer .*?</footer>', """<footer class="site"><div class="wrap">
@@ -413,18 +413,12 @@ def start_page(shell: str, characters: int) -> str:
   <h1>Começar em três minutos</h1>
   <p>Copie a mensagem e cole-a numa conversa nova no assistente que preferir. Basta uma pista sobre alguém já falecido. Deixe de fora pessoas vivas e menores.</p>
   <div class="promptbox"><button class="copy" data-copy="#starter">Copiar</button><pre id="starter">{PT}</pre></div>
-  <p>Se o assistente não abrir um documento, envie apenas um excerto sem dados privados. Peça a Caderneta no fim e <a href="../index.html#continuar">guarde as notas</a>.</p>
+  <p>Se quiser guardar notas, use a <a href="../index.html#continuar">Caderneta</a>.</p>
   <details><summary>Para assistentes com acesso ao GitHub</summary>
   <div class="promptbox"><button class="copy" data-copy="#bloco-arranque">Copiar</button>
   <pre id="bloco-arranque">{html.escape(start_block(), quote=False)}</pre></div></details>
-  <h2>Depois disso</h2>
-  <p>Se já sabe a paróquia e um ano aproximado, mas não consegue ler a letra antiga, siga
-  <a href="../exemplos/ler-um-assento.html">o percurso até uma transcrição conferida</a>, feito com o
-  caso de Oleiros.</p>
-  <p>Siga o <a href="../metodo/12-roteiro.html">roteiro da primeira hora</a>: dez passos, uma hora, e
-  no fim tem um nome documentado e um próximo passo escrito. Se quiser o método completo antes de
-  começar, o <a href="../metodo/index.html">método</a> tem catorze módulos, e o
-  <a href="../PROTOCOLO.html">protocolo</a> é o que o assistente segue.</p>
+  <p><a href="../metodo/12-roteiro.html">Roteiro da primeira hora</a> ·
+  <a href="../metodo/index.html">Método</a> · <a href="../PROTOCOLO.html">Protocolo</a></p>
 </section>
 '''
     return page(shell, title='Começar · Raízes',
