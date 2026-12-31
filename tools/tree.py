@@ -644,6 +644,12 @@ def birth_map(family, show):
 <small>Países atuais · Natural Earth · os números indicam pessoas</small></div></div>{local}</section>"""
 
 
+# Lagoa and Calheta are each the name of two municipalities. The district or region written after
+# the name tells them apart: 0 is the Azores, 1 is Madeira, 2 is the mainland, from west to east.
+REGIONS = {'acores': 0, 'angra do heroismo': 0, 'horta': 0, 'ponta delgada': 0,
+           'madeira': 1, 'funchal': 1, 'faro': 2}
+
+
 def municipalities(family, show):
     """Match only named municipalities, never infer a birth from a baptism."""
     import unicodedata
@@ -653,9 +659,9 @@ def municipalities(family, show):
 
     areas = json.loads((THEME / 'municipalities.json').read_text(encoding='utf-8'))
     index = {}
-    for area in areas:
-        index.setdefault(key(area[0]), []).append(area)
-    groups, unknown = {}, []
+    for number, area in enumerate(areas):
+        index.setdefault(key(area[0]), []).append(number)
+    groups, names, unknown = {}, {}, []
     for pid in show:
         person = family['people'][pid]
         birth = event(person, ('birth',)) or {}
@@ -663,40 +669,45 @@ def municipalities(family, show):
         parts = [part.strip() for part in place.split(',')]
         town = (parts[-3] if len(parts) >= 3 and parts[-1] == 'Portugal' else '')
         matches = index.get(key(town), [])
+        label = town
+        if len(matches) > 1:
+            label = f'{town}, {parts[-2]}'
+            matches = [number for number in matches
+                       if (areas[number][1][0] > 8000) + (areas[number][1][0] > 14000)
+                       == REGIONS.get(key(parts[-2]))]
         date = read_date(birth.get('date', ''), birth.get('qualifier', 'exact'))[2]
         link = f'<a href="#{esc(pid)}">{esc(name(person))}<small>{esc(date)}</small></a>'
         if len(matches) == 1:
-            groups.setdefault(town, []).append(link)
+            names.setdefault(matches[0], label)
+            groups.setdefault(matches[0], []).append(link)
         else:
             unknown.append(link)
     places = sorted(groups, key=lambda town: -len(groups[town]))
     layers, pins, rows = [], [], []
     if places:
-        points = [index[key(t)][0][1] for t in places]
+        points = [areas[number][1] for number in places]
         xs, ys = zip(*points)
         span = max(50, max(xs)-min(xs), (max(ys)-min(ys))*1.35) * 1.65
         x, y = (min(xs)+max(xs)-span)/2, (min(ys)+max(ys)-span/1.35)/2
-        selected = {key(t): i for i,t in enumerate(places)}
-        for title, _, rings in areas:
+        for number, (_, _, rings) in enumerate(areas):
             for ring in rings:
                 if not any(x-30 <= a <= x+span+30 and y-30 <= b <= y+span/1.35+30 for a,b in ring):
                     continue
                 path = 'M' + ' '.join(f'{a},{b}' for a,b in ring) + 'Z'
-                region = selected.get(key(title))
-                attr = f' data-region="{region}"' if region is not None else ''
+                attr = f' data-region="{places.index(number)}"' if number in groups else ''
                 layers.append(f'<path{attr} d="{path}"/>')
         for i, (a,b) in enumerate(points):
-            pins.append(f'<button data-town="{i}" aria-label="{esc(places[i])}" '
+            pins.append(f'<button data-town="{i}" aria-label="{esc(names[places[i]])}" '
                         f'style="left:{100*(a-x)/span:.2f}%;top:{135*(b-y)/span:.2f}%">'
-                        f'{len(groups[places[i]])}<span>{esc(places[i])}</span></button>')
+                        f'{len(groups[places[i]])}<span>{esc(names[places[i]])}</span></button>')
         chart = f'<svg viewBox="{x} {y} {span} {span/1.35}">{"".join(layers)}</svg>'
     else:
         chart = '<p>Sem concelhos identificados.</p>'
     if unknown:
-        places.append('Sem concelho identificado')
-        groups[places[-1]] = unknown
-    for i, town in enumerate(places):
-        rows.append(f'<details><summary>{esc(town)} <b>{len(groups[town])}</b></summary>'
+        places.append(None)
+        names[None], groups[None] = 'Sem concelho identificado', unknown
+    for town in places:
+        rows.append(f'<details><summary>{esc(names[town])} <b>{len(groups[town])}</b></summary>'
                     f'{"".join(groups[town])}</details>')
     return f"""<div class="atlas" hidden><aside>{''.join(rows)}</aside>
 <div><div class="terrain">{chart}{''.join(pins)}</div>

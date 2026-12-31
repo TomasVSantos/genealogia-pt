@@ -184,6 +184,23 @@ class Views(unittest.TestCase):
         self.assertNotIn('P-9999', html)
         self.assertIn('Brasil <b>', demo.render())
 
+    def test_map_finds_every_municipality(self):
+        rows = load_json(ROOT / 'tools' / 'raizes' / 'municipalities.json')
+        self.assertEqual(308, len(rows))
+        twice = {'Lagoa', 'Calheta'}
+        self.assertEqual(306, len({row[0] for row in rows}))
+        places = [f'{row[0]}, Distrito, Portugal' for row in rows if row[0] not in twice]
+        places += ['Lagoa, Faro, Portugal', 'Lagoa, Açores, Portugal', 'Calheta, Funchal, Portugal',
+                   'Calheta, Açores, Portugal', 'Setúbal, Setúbal, Portugal', 'Aljezur, Faro, Portugal']
+        family = {'people': {str(i): {'name': 'Ana', 'events': [{'type': 'birth', 'place': place}]}
+                             for i, place in enumerate(places)}}
+        atlas = tree.municipalities(family, list(family['people']))
+        self.assertNotIn('Sem concelho identificado', atlas)
+        # Setúbal and Aljezur are there twice, with and without the accent, and take one pin each.
+        self.assertEqual(308, atlas.count('<button data-town='))
+        family['people'] = {'1': {'name': 'Ana', 'events': [{'type': 'birth', 'place': 'Lagoa, Lisboa, Portugal'}]}}
+        self.assertIn('Sem concelho identificado', tree.municipalities(family, ['1']))
+
 
 class Privacy(unittest.TestCase):
     def test_cover_counts_only_visible_records_and_their_citations(self):

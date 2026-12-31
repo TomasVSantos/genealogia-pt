@@ -5,6 +5,9 @@ PRT-ADM2-2272694, 2020, CC0 1.0.
 Each row stores shapeName, a Shapely representative point and polygon exterior rings without
 the repeated closing point. Project each coordinate to round((longitude + 32) * 750),
 round((43 - latitude) * 1000). Points label municipalities, never individual addresses.
+Seven misspelt names are corrected against the official 2025 list of municipalities (CAOP), and
+Montijo, Ílhavo and Oliveira de Frades, which have detached parts, take one row each. That leaves
+308 rows, one for each municipality.
 
 World overview from [Natural Earth 1:110m Admin 0 Countries](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/),
 public domain. Rows contain NAME_PT, NAME_EN, LABEL_X/Y and exterior paths simplified with
